@@ -66,7 +66,7 @@ void main(){
  gl_FragColor=vec4(toni(col,1.25),1.);}`;
 // ---- cielo visto da chi viaggia: aberrazione, colore e luminosità di corpo nero esatti
 F.cielo=testa+`
-uniform float G,b,em,ez,verso,luceE,off;
+uniform float G,b,em,ez,verso,luceE,off,alz;
 float pl(float T){return 1./(exp(min(26160./max(T,300.),60.))-1.)*90.;}
 void main(){
  vec2 q=(gl_FragCoord.xy-.5*res)/res.y*2.*ez;vec3 n=normalize(vec3(q,1.));
@@ -74,6 +74,7 @@ void main(){
  float s2=.25*dot(n-v,n-v),c=1.-2.*s2;float den=G*b*2.*s2+em,D=1./den;
  float ct=clamp(1.-2.*s2*D/(G*(1.+b)*1.)*1.,-1.,1.);float k=2.*s2*D*(G*(1.+b));ct=clamp(1.-k,-1.,1.);
  vec3 e=n-v*c;float le=length(e);e=le>1e-6?e/le:vec3(0.,1.,0.);vec3 d=v*ct+e*sqrt(max(0.,1.-ct*ct));
+ d=vec3(d.x,d.y*cos(alz)+d.z*sin(alz),-d.y*sin(alz)+d.z*cos(alz));
  d=vec3(d.x*cos(off)-d.z*sin(off),d.y,d.x*sin(off)+d.z*cos(off));
  float s=dot(d,normalize(vec3(.30,.90,.28)));float band=exp(-s*s*13.);float N=ff(d*5.+2.),P=smoothstep(.42,.62,ff(d*7.+1.5*noise(d*4.)))*exp(-s*s*80.);
  float bulge=exp(-7.*(1.-dot(d,normalize(vec3(-.25,-.22,.95)))));
@@ -98,6 +99,30 @@ void main(){
   col=K*(.13+.62*dif)*(.75+.6*v)+e*.22+K*fr*.9+vec3(1.)*sp*.75;}
  float r=length(q);col+=vec3(1.,.86,.60)*lampo*(.05/(r*r+.01)+.7*exp(-r*1.5));
  gl_FragColor=vec4(toni(col,1.35),1.);}`;
+// ---- le mete viste al telescopio: 0 Proxima e Alfa Centauri, 1 centro della galassia, 2 Andromeda, 3 ammasso della Vergine
+F.meta=testa+`
+uniform float tipo,vicino;
+float gal(vec2 q,vec2 c,float r,float s,float a){vec2 d=q-c;d=mat2(cos(a),-sin(a),sin(a),cos(a))*d;d.y/=s;return exp(-pow(length(d)/r,.55)*4.2);}
+void main(){vec2 q=(gl_FragCoord.xy-.5*res)/min(res.x,res.y)*2.;float r=length(q);vec3 col=vec3(0.);
+ if(tipo<.5){col=sf(q*.5)*.9;vec2 a=q-vec2(-.36,.30),b=q-vec2(-.17,.17);
+  col+=vec3(1.,.93,.78)*(.0042/(dot(a,a)+.0009))+vec3(1.,.74,.45)*(.0020/(dot(b,b)+.0007));
+  vec2 p=q-vec2(.26,-.24);float R=.13+.05*vicino,x=length(p);if(x<R){float mu=sqrt(1.-x*x/(R*R));float n=fbm(vec3(p*22.,time*.08));col=vec3(1.,.27,.09)*(.35+.75*mu)*(.65+.7*n)*1.25;}else col+=vec3(1.,.25,.08)*(.42*exp(-(x-R)*13.)+.06/(1.+x*9.));}
+ else if(tipo<1.5){float n=fbm(vec3(q*2.2,3.)),m=fbm(vec3(q*4.6+7.,1.));col=vec3(1.,.60,.26)*.55*exp(-r*2.1)*(.5+n)+vec3(.75,.24,.10)*.30*smoothstep(.45,.75,m);
+  for(int i=0;i<3;i++){float k=16.+float(i)*15.;vec2 g=q*k,c=floor(g),f=fract(g)-.5;float h=h1(vec3(c,float(i)));vec2 o=vec2(h1(vec3(c,9.)),h1(vec3(c,17.)))-.5;float d=length(f-o*.6),z=step(.18+1.0*length(c/k),h+.25);col+=z*mix(vec3(1.,.62,.32),vec3(.72,.84,1.),step(.72,fract(h*7.)))*(.012/(d*d+.012))*(.25+h);}
+  col*=mix(1.,.25,smoothstep(.50,.66,fbm(vec3(q*3.+vec2(4.,9.),5.)))*smoothstep(.12,.5,abs(q.y+.25*q.x)));
+  col*=smoothstep(.075,.10,r);col+=vec3(1.,.70,.36)*1.6*exp(-pow((r-.115)/.017,2.))*(1.+.6*q.x/max(r,.01));}
+ else if(tipo<2.5){float A=.62;vec2 d=mat2(cos(A),-sin(A),sin(A),cos(A))*q;vec2 e=vec2(d.x,d.y/.27);float R=length(e),an=atan(e.y,e.x);
+  float sp=cos(2.*an-7.5*log(R+.12)+1.2),n=fbm(vec3(e*5.,2.)),l=smoothstep(.98,.25,R);col=sf(q*.6)*.8;
+  col+=l*mix(vec3(.62,.60,.72),vec3(.45,.62,1.),smoothstep(.25,.8,R))*(.22+.42*smoothstep(.1,.95,sp)*n*1.7)*exp(-R*1.2)*1.7;
+  col*=1.-.72*smoothstep(.15,.95,cos(2.*an-7.5*log(R+.12)-.5))*smoothstep(.12,.3,R)*l*smoothstep(.35,.6,n)*(d.y<0.?1.:.55);
+  float bu=length(vec2(d.x,d.y/.62));col+=vec3(1.,.83,.56)*1.35*exp(-bu*8.5)+vec3(1.,.8,.5)*.5*exp(-bu*3.6)*l;
+  col+=vec3(1.,.86,.66)*(gal(q,vec2(.18,-.36),.17,.85,.3)*1.1+gal(q,vec2(-.42,.46),.24,.55,1.)*.8);}
+ else{col=vec3(0.);for(int i=0;i<22;i++){float f=float(i);vec2 c=vec2(h1(vec3(f,1.,2.)),h1(vec3(f,5.,3.)))*2.-1.;float k=h1(vec3(f,8.,1.));col+=mix(vec3(1.,.80,.58),vec3(.62,.76,1.),step(.68,k))*gal(q,c,.05+.10*k*k,.35+.6*h1(vec3(f,2.,7.)),f*2.1)*(.7+k);}
+  col+=vec3(1.,.82,.58)*1.9*gal(q,vec2(-.08,.02),.62,.92,.4);vec2 j=q-vec2(-.08,.02);j=mat2(cos(.42),sin(.42),-sin(.42),cos(.42))*j;
+  float no=noise(vec3(j.x*26.,1.,1.));col+=vec3(.42,.62,1.)*1.7*exp(-pow(j.y/(.010+.035*max(j.x,0.)),2.))*smoothstep(0.,.05,j.x)*smoothstep(.56,.12,j.x)*(.35+1.2*no);
+  col+=vec3(1.,.95,.85)*.0012/(dot(j,j)+.0006)+sf(q*.7)*.25;}
+ col*=smoothstep(1.02,.74,r);
+ gl_FragColor=vec4(toni(col,1.15),1.);}`;
 // ---- mare e cielo al tramonto
 F.mare=testa+`
 uniform float oriz,sx,sole;

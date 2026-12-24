@@ -73,8 +73,8 @@ nuovo('levicivita',function(g,w,h,s){
 F.d3=function(g,w,h,s){
  const S=SUP[s.S],n=nor(S,s.P),out=s.cam==='fuori';let E,at,up;
  if(out){const r=S.chiusa?(s.S==='toro'?6.4:3.4):9;at=[0,0,0];E=[r*Math.cos(s.yaw)*Math.cos(s.pit),r*Math.sin(s.yaw)*Math.cos(s.pit),r*Math.sin(s.pit)];up=[0,0,1];s.E=null}
- else{const k=s.S==='sfera'?.95:1.1;E=add(add(s.P,s.H,-1.25*k),n,1.45*k);at=add(s.P,s.H,.12);up=n;if(!s.E||Math.hypot(...add(E,s.E,-1))>3){s.E=E;s.at=at;s.upv=up}else{const q=still?1:.14;s.E=add(s.E,add(E,s.E,-1),q);s.at=add(s.at,add(at,s.at,-1),q);s.upv=un(add(s.upv,add(up,s.upv,-1),q))}E=s.E;at=s.at;up=s.upv}
- const f=un(add(at,E,-1)),rg=un(cr(f,up)),u2=cr(rg,f),z=Math.min(w,h*1.35)*(out?1.05:s.S==='sfera'?1.15:.9),cy=out?h/2:h*.42,M=prosp(E,f,rg,u2,z,cy,w,h),pr=p=>{const q=add(p,E,-1),d=dot(q,f);return[w/2+z*dot(q,rg)/d,cy-z*dot(q,u2)/d,d]};
+ else{const k=s.S==='sfera'?.95:1.1;const oa=s.oy||0,oe=.859+(s.op||0),Hc=add(s.H.map(v=>v*Math.cos(oa)),cr(n,s.H),Math.sin(oa));E=add(add(s.P,Hc,-1.914*k*Math.cos(oe)),n,1.914*k*Math.sin(oe));at=add(s.P,s.H,.12);up=n;if(!s.E||Math.hypot(...add(E,s.E,-1))>3){s.E=E;s.at=at;s.upv=up}else{const q=still?1:.14;s.E=add(s.E,add(E,s.E,-1),q);s.at=add(s.at,add(at,s.at,-1),q);s.upv=un(add(s.upv,add(up,s.upv,-1),q))}E=s.E;at=s.at;up=s.upv}
+ const f=un(add(at,E,-1)),rg=un(cr(f,up)),u2=cr(rg,f),z=Math.min(w,h*1.35)*(out?1.05:s.S==='sfera'?1.15:.9),cy=out?h/2:h*.42,M=prosp(E,f,rg,u2,z,cy,w,h),pr=p=>{const q=add(p,E,-1),d=dot(q,f);return[w/2+z*dot(q,rg)/d,cy-z*dot(q,u2)/d,d]};s.pr=pr;s.cE=E;
  const nu=S.U.length-1,nv=S.V.length-1,m=S.chiusa?3:2,at2=(L,u)=>L[0]+(L[L.length-1]-L[0])*u,lift=p=>add(p,nor(S,p),.012);
  const C=[{fisso:'cam'+s.S,v:()=>pelle((u,v)=>S.X(at2(S.U,u),at2(S.V,v)),nu*m,nv*m,p=>perK(cl(S.K(p)*(s.S==='sfera'?1:3.5),-1,1)),(u,v)=>[u*nu,v*nv])}];
  // la scia: i tratti già fatti si costruiscono una volta sola
@@ -94,8 +94,8 @@ nuovo('nube',function(g,w,h,s){
  const f=(x,y)=>{let r=Math.hypot(x,y),r0=r,v=0,n=160,dt=s.t*13.5/n;for(let i=0;i<n;i++){v-=dt/(r*r);r+=v*dt;if(r<1.2)return 1.2/r0}return r/r0};
  const P=[],Q=[];for(let i=0;i<=40;i++){const a=i/40*2*PI,x=1.15*Math.sin(a),y=7.2+1.15*Math.cos(a),k=f(x,y);P.push([cx+x*z,cy-y*z]);Q.push([cx+x*k*z,cy-y*k*z])}Ln(g,P,K.dim,1.5,[5,5]);
  g.save();g.globalCompositeOperation='lighter';for(let i=0;i<620;i++){const r=1.13*Math.sqrt((i+.5)/620),a=Math.sin(i*12.9898)*43758.5%6.2832,x=r*Math.sin(a),y=7.2+r*Math.cos(a),k=f(x,y),q=(Math.sin(i*91.7)+1)/2;Dot(g,cx+x*k*z,cy-y*k*z,1+1.1*q,`rgba(${150+90*q|0},${185+30*q|0},255,${.16+.3*q})`)}g.restore();Q.forEach((p,i)=>i%2||Dot(g,...p,3,K.ac));alone(g,w,h,.35);const k=f(0,7.2);Dot(g,cx,cy-7.2*k*z,4,K.me);
- this.r=[(Q[0][1]-Q[20][1])/(-2.3*z),(Q[10][0]-Q[30][0])/(2.3*z)]});
+ this.r=s.r=[(Q[0][1]-Q[20][1])/(-2.3*z),(Q[10][0]-Q[30][0])/(2.3*z)]});
 
 // le altre figure restano disegni puliti (niente stelle dietro, si confonderebbero con i dati), con la luce che si diffonde
-for(const[n,c,k]of[['orbita',0,.5],['luce',0,.6],['raggikerr',0,.6],['orologio',0,.5],['michelson',0,.6],['ascensore',0,.45],['coni',0,.4],['onda',0,.4],['riccibola',0,.7],['bianchi',0,.4]])if(FIG[n]){const F=FIG[n],d=F.d;F.d=function(g,w,h,s,t){if(c)frag(g,[0,0,w,h],'fondo',{time:0,a:n.length*.7});d.call(this,g,w,h,s,t);alone(g,w,h,k)}}
+for(const[n,c,k]of[['orbita',0,.5],['luce',0,.6],['raggikerr',0,.6],['orologio',0,.5],['michelson',0,.6],['ascensore',0,.45],['somma',0,.4],['coni',0,.4],['onda',0,.4],['riccibola',0,.7],['bianchi',0,.4]])if(FIG[n]){const F=FIG[n],d=F.d;F.d=function(g,w,h,s,t){if(c)frag(g,[0,0,w,h],'fondo',{time:0,a:n.length*.7});d.call(this,g,w,h,s,t);alone(g,w,h,k)}}
 }

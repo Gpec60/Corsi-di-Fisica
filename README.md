@@ -4,7 +4,7 @@ Corsi interattivi di fisica, una cartella per corso.
 
 | Corso | Cartella | Stato |
 | --- | --- | --- |
-| Relatività 1:1 | [`relativita/`](relativita/) | disponibile, in revisione |
+| Relatività 1:1 | [`relativita/`](relativita/) | disponibile |
 | Meccanica quantistica | `quantistica/` | da iniziare |
 
 ## Come aprire un corso

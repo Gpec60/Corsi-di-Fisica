@@ -112,3 +112,14 @@ figure[data-f] canvas{max-height:max(300px,calc(100vh - 400px))}
 #cop .tit{z-index:1}#cop .tit::before{content:"";position:absolute;z-index:-1;inset:-110px -100vw -40px calc(-1*max(5vw,16px));background:linear-gradient(to top,#000e,#000b 55%,transparent)}#cop small{color:var(--ink)}
 @media(max-width:640px){#vol{display:none}.katex-display{font-size:.92em}}
 .win h3{padding-right:96px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:560px){.win h3{padding-right:0}}
+
+.lega{grid-column:1/-1;margin:-8px 0 0;max-width:none;font-size:19px;color:var(--part)}
+.tocco{margin:8px 0 0;max-width:none;font-size:15.5px;color:var(--dim)}.tocco b{color:var(--ink)}
+.sfida{background:#ffffff14;border-radius:8px;padding:14px 18px;margin:14px 0 0}.sfida h3{margin:0 0 .2em;color:var(--part)}.sfida p{margin:0;max-width:none}.sfida .btn{margin-top:10px;min-height:44px}.sfida.ok{background:#bfe3c01f}.sfida.ok b{color:#bfe3c0}
+.prova .vedi{margin-top:10px;min-height:44px;text-align:center}
+
+.tb{display:inline-block;vertical-align:middle;margin:8px 14px 4px 0;font-size:.92em}.tb .mx{min-width:132px;margin-top:4px}.op{font-size:1.3em;margin-right:14px;vertical-align:middle}
+
+.txt table{border-collapse:collapse;width:100%;margin:14px 0;font-size:16px}.txt td,.txt th{text-align:left;vertical-align:top;padding:7px 14px 7px 0;border-bottom:1px solid var(--line)}.txt th{font-weight:600}
+
+@media(min-width:861px){.les figure[data-f=nabla] canvas,.les figure[data-f=indici] canvas,.les figure[data-f=misti] canvas{max-height:max(270px,calc(100vh - 580px))}}
