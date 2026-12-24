@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Relatività 1:1</title>
+<meta name="claude:search" content="Viaggio guidato nella relatività ristretta e generale, in italiano: la luce, i tensori, le stelle, il buco nero, con soluzioni svolte ed esercizi. Si cammina su sfere e piani iperbolici, si aprono figure in finestre, si vola in un buco nero con più finestre sincronizzate e una musica generata dalla luce. Sfondo notturno, disco luminoso. Detto anche simulatore di buco nero, black hole simulator, corso di fisica.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="css/stile.css">
+</head><body>
+<header><a class="mar" href="#partenza">Relatività 1:1</a><span id="dove"></span>
+<span class="seg due" role="group" aria-label="Percorso"><button type="button" data-via="sem">Semplice</button><button type="button" data-via="com">Completo</button></span><button id="fin" aria-expanded="false">Finestre</button><button id="mus" aria-pressed="false">Musica</button><input id="vol" type="range" min="0" max="1" step=".01" value=".6" aria-label="Volume della musica" hidden></header>
+<main>
+<section id="partenza"><div id="cop"><div id="cophero"></div><div class="tit"><h1>Relatività 1:1</h1><p>Un viaggio guidato dalla luce al buco nero. Si parte da una domanda, si costruiscono le regole una alla volta e si arriva dove la luce non può più uscire.</p><div class="seg"><a class="btn" id="via" data-inizia="sem" href="#zero">Parti da zero</a><a class="btn sec" data-inizia="com" href="#luce1">Percorso completo</a><a class="btn sec" id="ripr" href="#luce1" hidden></a></div><small>«Da zero» spiega ogni parola. «Completo» ha le formule e le dimostrazioni. Puoi cambiare quando vuoi.<br>by Giuseppe Pecoraro</small></div></div>
+<div class="band"><div class="in"><h2>La mappa del viaggio</h2><div id="mappa"></div></div></div></section>
+
+<section id="luce1" hidden>
+<div class="band open"><div class="in"><div><h1>La luce</h1><p>Tutto comincia da qui. La relatività nasce da una domanda che Einstein si faceva a sedici anni: che cosa vedrei se corressi accanto a un raggio di luce? Prima di rispondere bisogna sapere che cos'è la luce, e perché la sua velocità non è una velocità come le altre.</p></div>
+<ol><li><a href="#che-cose">Che cos'è la luce</a></li><li><a href="#uguale">Perché va uguale per tutti</a></li><li><a href="#limite">Perché niente la supera</a></li></ol></div></div>
+
+<div class="band les" id="che-cose"><div class="in"><h2>La luce è un campo che si regge da solo</h2><figure data-f="ondaluce"></figure><div class="txt">
+<p>Un campo elettrico che cambia genera un campo magnetico. Un campo magnetico che cambia genera un campo elettrico. Se ognuno alimenta l'altro, l'oscillazione si stacca dalle cariche e viaggia da sola nel vuoto. Questa è la luce.</p>
+<p>Maxwell, negli anni Sessanta dell'Ottocento, calcolò la velocità di quest'onda usando solo due costanti misurate in laboratorio con pile e magneti:</p>
+$$c=\frac1{\sqrt{\varepsilon_0\mu_0}}=299\,792\,458\ \text{m/s}$$
+<p>Era la velocità della luce, già nota dalle misure. Radio, calore, colori e raggi X sono la stessa onda con lunghezze diverse.</p>
+<div class="uni"><h3>L'equazione delle onde</h3><p>Nel vuoto $\nabla\times\vec E=-\partial_t\vec B$ e $\nabla\times\vec B=\varepsilon_0\mu_0\,\partial_t\vec E$. Si prende il rotore della prima e si inserisce la seconda. Poiché $\nabla\cdot\vec E=0$:</p>$$\nabla^2\vec E=\varepsilon_0\mu_0\,\frac{\partial^2\vec E}{\partial t^2}$$<p>È un'onda di velocità $1/\sqrt{\varepsilon_0\mu_0}$. In nessun punto si è detto <b>rispetto a chi</b>.</p></div>
+<div class="conto"><h3>Conto svolto</h3><p>$\varepsilon_0=8{,}854\cdot10^{-12}$ e $\mu_0=1{,}2566\cdot10^{-6}$ in unità SI. Il prodotto è $1{,}1126\cdot10^{-17}$, la radice $3{,}3356\cdot10^{-9}$, l'inverso $2{,}998\cdot10^8$ m/s.</p></div>
+</div></div></div>
+
+<div class="band les" id="uguale"><div class="in"><h2>Il vento che non c'era</h2><figure data-f="michelson"></figure><div class="txt">
+<p>Le onde del mare viaggiano nell'acqua, il suono nell'aria. Si pensava che la luce viaggiasse in un mezzo, l'<b>etere</b>, e che la Terra ci corresse dentro a 30 km al secondo. Allora un raggio controvento e uno di traverso dovrebbero impiegare tempi diversi.</p>
+<p>Nel 1887 Michelson e Morley misero a confronto i due percorsi. Attesa: uno spostamento di circa 0,4 frange girando lo strumento. Osservato: molto meno di un decimo di quello, compatibile con zero.</p>
+<p>Einstein prese il risultato alla lettera. Se le equazioni di Maxwell valgono per tutti, e contengono una velocità, quella velocità è la stessa per tutti. Chi insegue la luce la vede scappare sempre a <i>c</i>. A dover cambiare sono lo spazio e il tempo.</p>
+<div class="conto"><h3>Conto svolto</h3><p>Bracci di $L=11$ m, $\lambda=550$ nm, $v/c=10^{-4}$. La differenza di tempo fra i bracci è $\approx Lv^2/c^3$, e girando di 90° si raddoppia:</p>$$\Delta N\approx\frac{2L}\lambda\,\frac{v^2}{c^2}=\frac{22}{5{,}5\cdot10^{-7}}\cdot10^{-8}=0{,}4$$</div>
+</div></div></div>
+
+<div class="band les" id="limite"><div class="in"><h2>Più veloce della luce vuol dire prima della causa</h2><figure data-f="causa"></figure><div class="txt">
+<p>Il limite non riguarda solo la luce. <i>c</i> è il tasso di cambio fra spazio e tempo: quanti metri valgono un secondo. Tutto ciò che non ha massa viaggia per forza a <i>c</i>: la luce, e anche le onde gravitazionali. La luce è solo l'esempio che si vede.</p>
+<p>Immagina un segnale più veloce. Premi un interruttore in A, una lampada si accende in B. Per te B viene dopo A. Ma qualcuno che corre abbastanza vede <b>B accendersi prima</b> che tu prema.</p>
+$$\Delta t'=\gamma\,\Delta t\left(1-\frac{u\,v}{c^2}\right)$$
+<p>Se $u\gt c$ basta un osservatore con $v\gt c^2/u$, sempre minore di <i>c</i>, e l'effetto precede la causa. Con due segnali così si potrebbe scrivere al proprio passato. Se la causalità deve valere per tutti, nessun segnale supera <i>c</i>.</p>
+<h3>E allora l'entanglement?</h3>
+<p>Le correlazioni quantistiche sono istantanee, ma nessuna delle due parti può usarle per mandare un messaggio: ciascuna vede solo numeri a caso. Il limite vale per l'informazione, e resta in piedi.</p>
+</div></div></div>
+</section>
+
+<section id="ristretta" hidden>
+<div class="band open"><div class="in"><div><h1>Relatività ristretta</h1><p>Due ipotesi bastano: le leggi della fisica sono uguali per chiunque si muova di moto uniforme, e la luce nel vuoto va a <i>c</i> per tutti. Il resto è geometria. Servono solo il teorema di Pitagora e un po' di algebra.</p></div>
+<ol><li><a href="#moto">Perché il moto è relativo</a></li><li><a href="#orologio">L'orologio a luce</a></li><li><a href="#meno">Un Pitagora con il meno</a></li><li><a href="#foglio">Dal grafico allo spaziotempo</a></li><li><a href="#minkowski">Il diagramma di Minkowski</a></li><li><a href="#treno">Il treno nella galleria</a></li><li><a href="#gemelli">I gemelli</a></li><li><a href="#somma">Sommare le velocità</a></li><li><a href="#cielo">Volare fra le stelle</a></li><li><a href="#quasi-luce">Quasi come la luce</a></li><li><a href="#quadrivettori">I quadrivettori</a></li><li><a href="#energia">Energia e massa</a></li><li><a href="#campo">Il campo elettromagnetico</a></li><li><a href="#wigner">La rotazione di Wigner</a></li><li><a href="#gruppo">Simmetrie e gruppi</a></li><li><a href="#poincare">I gruppi di Lorentz e Poincaré</a></li></ol></div></div>
+
+<div class="band les" id="moto"><div class="in"><h2>Perché il moto è relativo</h2><figure data-f="film"></figure><div class="txt">
+<p>Scegli una scena e guardala come un filmato: puoi fermarla e tornare indietro.</p>
+<p><b>La nave di Galileo.</b> Nel 1632 Galileo propone di chiudersi sotto coperta in una nave. Se il mare è liscio, nessun esperimento dice se la nave è ferma o va: le farfalle volano, le gocce cadono dritte. Una palla lasciata dall'albero cade ai piedi dell'albero. Da riva la si vede fare una parabola. Nessuna delle due descrizioni è quella «vera».</p>
+<p><b>Chi si muove?</b> Nello spazio vuoto due astronauti si incrociano. La domanda non ha risposta, perché non c'è niente a cui appoggiarla. Ha senso solo «rispetto a chi».</p>
+<p>Chi si muove di moto uniforme è un <b>osservatore inerziale</b>. Il principio di relatività dice che le leggi della fisica sono le stesse per tutti loro. Accelerare è diverso: quello si sente.</p>
+<h3>Dove si rompe il buon senso</h3>
+<p>Con le velocità di tutti i giorni le velocità si sommano, $u=u'+v$. Ma la <a href="#uguale">luce non ci sta</a>: è sempre <i>c</i>. Per tenere insieme le due cose bisogna rinunciare a un'altra certezza, che «adesso» sia uguale per tutti.</p>
+<p><b>Il lampo nel vagone.</b> Una lampada al centro si accende. Chi è a bordo vede la luce toccare le due pareti insieme. Da terra la parete di dietro le viene incontro e quella davanti scappa, ma la luce va a <i>c</i> in entrambi i versi, quindi tocca prima quella di dietro. Gli stessi due fatti sono simultanei per uno e non per l'altro.</p>
+<div class="conto"><h3>Conto svolto</h3><p>Vagone lungo $L$ da terra, velocità $v$. Tempo verso dietro $\dfrac{L/2}{c+v}$, verso avanti $\dfrac{L/2}{c-v}$. La differenza è</p>$$\Delta t=\frac{L\,v}{c^2-v^2}$$<p>Per un treno di 25 m a 300 km/h vale $2{,}3\cdot10^{-14}$ s: per questo non ce ne accorgiamo.</p></div></div></div></div>
+
+<div class="band les" id="orologio"><div class="in"><h2>L'orologio che si muove va più piano</h2><figure data-f="orologio"></figure><div class="txt">
+<p>Un orologio a luce è un lampo che rimbalza fra due specchi: ogni arrivo è un tic. Per chi viaggia con l'orologio il lampo sale e scende in verticale. Per chi lo vede passare percorre una diagonale, che è più lunga. Ma la velocità della luce è la stessa per entrambi, quindi fra due tic passa più tempo.</p>
+<h3>Da dove viene γ</h3>
+<p>Chiamiamo $\Delta\tau$ il tempo di una salita misurato a bordo e $\Delta t$ quello misurato da terra. I tre lati formano un triangolo rettangolo:</p>
+$$(c\,\Delta t)^2=(v\,\Delta t)^2+(c\,\Delta\tau)^2$$
+<p>Portando a sinistra i termini con $\Delta t$ si ottiene</p>
+$$\Delta t=\gamma\,\Delta\tau,\qquad \gamma=\frac{1}{\sqrt{1-v^2/c^2}}$$
+<p>Non è un difetto dell'orologio. Qualunque processo a bordo, compreso il battito del cuore, rallenta allo stesso modo, altrimenti confrontando due orologi diversi si potrebbe scoprire chi è fermo «davvero».</p>
+<div class="conto"><h3>Conto svolto</h3><p>A $v=0{,}6\,c$: $1-0{,}36=0{,}64$, la radice è $0{,}8$, quindi $\gamma=1/0{,}8=1{,}25$. Un'ora a bordo dura un'ora e un quarto a terra.</p><p>In autostrada, a 130 km/h, $\gamma-1\approx v^2/2c^2\approx 7\cdot10^{-15}$: per questo non ce ne accorgiamo.</p></div>
+</div></div></div>
+
+<div class="band les" id="meno"><div class="in"><h2>Un Pitagora con il segno meno</h2><figure data-f="meno"></figure><div class="txt">
+<p>Il triangolo dell'orologio a luce dice $(c\,\Delta t)^2=(v\,\Delta t)^2+(c\,\Delta\tau)^2$. La strada percorsa è $\Delta x=v\,\Delta t$. Portiamola a sinistra:</p>
+$$(c\,\Delta t)^2-\Delta x^2=(c\,\Delta\tau)^2$$
+<p>A destra c'è il tempo segnato dall'orologio che viaggia, ed è un fatto su cui non si discute: l'orologio segna quello che segna. A sinistra ci sono $\Delta t$ e $\Delta x$, che ogni osservatore misura diversi. <b>La loro combinazione, però, è uguale per tutti.</b></p>
+<p>Nella figura le altezze sono tutte uguali: cambiare osservatore vuol dire far scorrere la punta su quella riga. È quello che fa una trasformazione di Lorentz, prima ancora di averla scritta.</p>
+<h3>Dove porta</h3>
+<p>Per un raggio di luce $\Delta x=c\,\Delta t$ e il conto dà zero, per chiunque: il secondo postulato è già dentro. Nella prossima parte del corso scriveremo la stessa cosa con il segno opposto, $\Delta s^2=-(c\,\Delta t)^2+\Delta x^2=-(c\,\Delta\tau)^2$. Nei tuoi appunti, con $s^2=(ct)^2-x^2$, è proprio la riga qui sopra.</p>
+<div class="conto"><h3>Conto svolto</h3><p>$\Delta t=5$ s e $\Delta x=3$ secondi luce: $25-9=16$, quindi $\Delta\tau=4$ s. Per un altro osservatore lo stesso tratto ha $\Delta x=7{,}5$ secondi luce: $\Delta t=\sqrt{16+56{,}25}=8{,}5$ s, e di nuovo $72{,}25-56{,}25=16$.</p></div>
+</div></div></div>
+
+<div class="band les" id="foglio"><div class="in"><h2>Lo stesso grafico, girato</h2><figure data-f="foglio"></figure><div class="txt">
+<p>Un moto si disegna di solito con il tempo in orizzontale e la posizione in verticale: la pendenza è la velocità. In relatività si fa il contrario, tempo in verticale e spazio in orizzontale. La storia di un corpo si chiama <b>linea d'universo</b>.</p>
+<p>Girando il foglio le pendenze si rovesciano: ora la pendenza è $c/v$. Chi è fermo è verticale, chi va piano quasi verticale, e nessuno può essere più inclinato della luce.</p>
+<h3>Le unità</h3>
+<p>Sull'asse verticale mettiamo $ct$, non $t$: così i due assi si misurano nella stessa unità e la luce, $x=ct$, sta a 45°. Con metri e secondi la linea della luce sarebbe indistinguibile dall'asse orizzontale, perché in un secondo fa 300 milioni di metri.</p>
+<p>Su questo foglio il conto di prima, $(c\,\Delta t)^2-\Delta x^2$, è la «lunghezza» di un tratto di linea. Non è quella che misureresti con il righello: un tratto a 45° ha lunghezza zero.</p>
+<div class="conto"><h3>Conto svolto</h3><p>Un'auto a 130 km/h ha $v/c=1{,}2\cdot10^{-7}$. Su un foglio alto 30 cm la sua linea si scosta dalla verticale di 36 nanometri, meno di un millesimo dello spessore di un capello.</p></div>
+</div></div></div>
+
+<div class="band les" id="minkowski"><div class="in"><h2>Spazio e tempo su un solo foglio</h2><figure data-f="minkowski"></figure><div class="txt">
+<p>In verticale il tempo, in orizzontale lo spazio, con unità scelte in modo che la luce viaggi a 45°. Un punto è un <b>evento</b>: qualcosa che accade in un luogo e in un istante. Chi si muove usa altri assi, inclinati verso la linea della luce.</p>
+$$t'=\gamma\left(t-\frac{vx}{c^2}\right),\qquad x'=\gamma\,(x-vt)$$
+<p>Sono le trasformazioni di Lorentz. I due osservatori danno all'evento coordinate diverse, però sono d'accordo su una quantità:</p>
+$$\Delta s^2=-c^2\Delta t^2+\Delta x^2$$
+<p>È l'<b>intervallo</b>, il Pitagora dello spaziotempo, con un segno meno. In questo corso la segnatura è $(-,+,+,+)$. Se nei tuoi appunti usi $s^2=(ct)^2-x^2$ è la stessa cosa con il segno opposto.</p>
+<div class="uni"><h3>Il boost è una rotazione iperbolica</h3><p>Con la rapidità $\eta$, definita da $\tanh\eta=v/c$:</p>$$\Lambda=\begin{pmatrix}\cosh\eta&-\sinh\eta&0&0\\-\sinh\eta&\cosh\eta&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix}$$<p>Conserva la metrica, $\Lambda^T\eta_{\mu\nu}\Lambda=\eta_{\mu\nu}$, come una rotazione conserva le distanze.</p></div>
+<h3>Che cosa vuol dire «adesso»</h3>
+<p>Trascina A e B e cambia la velocità. Le linee parallele a $x'$ uniscono eventi contemporanei per l'altro osservatore, e non sono orizzontali. Se $\Delta s^2\lt0$ l'ordine fra A e B è uguale per tutti e uno può causare l'altro. Se $\Delta s^2>0$ l'ordine dipende da chi guarda, e nessun segnale può collegarli.</p>
+<div class="conto"><h3>Conto svolto</h3><p>Evento a $ct=5$, $x=3$, osservatore a $0{,}6\,c$, $\gamma=1{,}25$:</p><p>$ct'=1{,}25\,(5-1{,}8)=4$ e $x'=1{,}25\,(3-3)=0$.</p><p>L'intervallo dall'origine è $-25+9=-16$ prima e $-16+0=-16$ dopo. Per questo viaggiatore l'evento accade proprio a bordo, dopo 4 unità del suo tempo.</p></div>
+</div></div></div>
+
+<div class="band les" id="treno"><div class="in"><h2>Un treno di 100 metri in una galleria di 100</h2><figure data-f="treno"></figure><div class="txt">
+<p>Da fermi il treno e la galleria sono lunghi uguali. Ora il treno corre. Per chi è a terra è accorciato, quindi per un attimo ci sta tutto dentro. Per il macchinista è la galleria a essere accorciata, quindi non ci sta mai. Chi ha ragione?</p>
+$$L=\frac{L_0}{\gamma}$$
+<p>Tutti e due. «Ci sta dentro» significa che la coda è entrata <b>prima</b> che il muso esca. I due fatti accadono in luoghi diversi, e fra loro nessun segnale fa in tempo a passare: il loro ordine dipende da chi guarda.</p>
+<div class="uni"><h3>La contrazione dalle trasformazioni</h3><p>Il treno occupa $x'$ da 0 a $L_0$. Chi è a terra misura i due estremi nello stesso istante $t$. Da $x'=\gamma(x-vt)$, a $t$ fissato, $L_0=\gamma L$. Chi è a bordo obietta che quelle due misure non sono simultanee, e per lui è vero.</p></div>
+<div class="conto"><h3>Conto svolto</h3><p>A $0{,}8\,c$, $\gamma=5/3$: il treno misura $100\cdot0{,}6=60$ m. Resta tutto dentro per $40\text{ m}/0{,}8c\approx0{,}17$ microsecondi.</p></div></div></div></div>
+
+<div class="band les" id="gemelli"><div class="in"><h2>La strada più dritta è la più lunga</h2><figure data-f="gemelli"></figure><div class="txt">
+<p>Un gemello resta a casa, l'altro va fino a una stella e torna. Il tempo che ciascuno vive è la lunghezza della propria linea nello spaziotempo, misurata con l'intervallo:</p>
+$$\tau=\int\sqrt{1-\frac{v^2}{c^2}}\;dt=\sum\sqrt{\Delta t^2-\Delta x^2/c^2}$$
+<p>Nella geometria di Euclide la linea dritta è la più corta. Qui il segno meno ribalta la regola: la linea dritta è quella su cui passa <b>più</b> tempo. Prova tutte le velocità e tutte le distanze: chi viaggia torna sempre più giovane.</p>
+<h3>Perché non è un paradosso</h3>
+<p>«Il moto è relativo, quindi dovrebbero essere pari». Non lo sono: uno dei due ha cambiato direzione, e lo sente nello stomaco. La sua linea ha degli spigoli, l'altra no, e su questo concordano tutti.</p>
+<p>Le righe sottili sono lampi mandati a ogni compleanno. All'andata chi è a casa ne riceve pochi, al ritorno gli arrivano fitti, e alla fine i due conti tornano.</p>
+<div class="conto"><h3>Conto svolto</h3><p>Andata e ritorno a $0{,}8\,c$, 5 anni per tratto: $\Delta x=4$ anni luce. Ogni tratto vale $\sqrt{25-16}=3$ anni. Il viaggiatore torna più vecchio di 6 anni, chi è rimasto di 10.</p></div>
+</div></div></div>
+
+<div class="band les" id="somma"><div class="in"><h2>Le velocità non si sommano</h2><figure data-f="somma"></figure><div class="txt">
+<p>Dalla nave, che va a velocità $v$, parte una sonda a velocità $u'$ misurata a bordo. Che cosa si misura da terra? Si prendono le trasformazioni di Lorentz inverse e si dividono fra loro:</p>
+$$u=\frac{dx}{dt}=\frac{\gamma\,(dx'+v\,dt')}{\gamma\,(dt'+v\,dx'/c^2)}=\frac{u'+v}{1+u'v/c^2}$$
+<p>Il risultato non supera mai <i>c</i>. A velocità ordinarie il denominatore è 1 e torna la somma di Galileo.</p>
+<h3>Che cosa si somma davvero</h3>
+<p>La <b>rapidità</b> $\eta=\operatorname{artanh}\beta$. Posto $\beta=\tanh\eta$, la formula qui sopra è la tangente iperbolica di una somma, $\tanh(\eta_1+\eta_2)$. Una spinta è una rotazione iperbolica, e gli angoli di due rotazioni si sommano.</p>
+<div class="conto"><h3>Conto svolto</h3><p>$0{,}8\,c$ più $0{,}8\,c$: $\dfrac{1{,}6}{1+0{,}64}=0{,}976\,c$.</p><p>E se la sonda è un raggio di luce, $u'=c$: $\dfrac{c+v}{1+v/c}=c$. Il secondo postulato torna da solo.</p></div>
+</div></div></div>
+
+<div class="band les" id="cielo"><div class="in"><h2>Il cielo di chi corre quasi come la luce</h2><figure data-f="nave"></figure><div class="txt">
+<p>Vicino a <i>c</i> il cielo si raccoglie davanti a te, come la pioggia sul parabrezza. È l'<b>aberrazione</b>: una stella vista da fermo all'angolo $\theta$ dalla prua appare a $\theta'$, con</p>
+$$\cos\theta'=\frac{\cos\theta+\beta}{1+\beta\cos\theta},\qquad \beta=\frac vc$$
+<p>Cambia anche il colore, per effetto <b>Doppler</b>:</p>
+$$\frac{\nu'}{\nu}=\gamma\,(1+\beta\cos\theta)$$
+<p>Davanti la luce diventa azzurra e poi ultravioletta, dietro rossa e poi infrarossa. A differenza del suono c'è uno spostamento anche di lato, a 90°: è il rallentamento degli orologi, che si vede a occhio.</p>
+<div class="conto"><h3>Conto svolto</h3><p>A $0{,}8\,c$, $\gamma=5/3$. Davanti $\nu'/\nu=\tfrac53\cdot1{,}8=3$: la luce rossa a 700 nm arriva a 233 nm, ultravioletto. Dietro $\tfrac53\cdot0{,}2=\tfrac13$: il blu a 450 nm diventa infrarosso a 1350 nm.</p></div>
+</div></div></div>
+
+<div class="band les" id="quasi-luce"><div class="in"><h2>Che cosa si prova a viaggiare quasi come la luce</h2><figure data-f="corsa"></figure><div class="txt">
+<p><b>A bordo non senti niente.</b> Il cuore batte normale, il caffè non si rovescia. Se la velocità è costante nessuno strumento interno può dirti che ti muovi. Tutto quello che cambia è fuori dal finestrino.</p>
+<p><b>Le distanze si accorciano.</b> Il centro della galassia è a 26 000 anni luce. Con $\gamma=1000$ per te sono 26 anni luce, e ci arrivi in 26 anni della tua vita.</p>
+<p><b>Il cielo si chiude davanti.</b> Le stelle si raccolgono in un cerchio sempre più stretto, di apertura circa $1/\gamma$, e diventano ultraviolette, cioè invisibili. Resta il fondo cosmico: la luce più fredda dell'universo, a 2,7 kelvin, che ti viene incontro moltiplicata per $2\gamma$. Con $\gamma=1000$ splende come la superficie del Sole.</p>
+<h3>E proprio alla velocità della luce?</h3>
+<p>Qui bisogna essere onesti: la domanda non ha risposta, e si può dire perché. Un fotone non ha un sistema di riferimento in cui sta fermo. Se lo avesse, in quel sistema la luce sarebbe ferma, contro il punto di partenza di tutta la teoria. Matematicamente $\gamma$ diventa infinito e le trasformazioni di Lorentz smettono di esistere.</p>
+<p>Si può dire solo che cosa succede al limite. Lungo il cammino della luce</p>$$d\tau^2=dt^2-\frac{dx^2}{c^2}=0$$
+<p>L'intervallo fra partenza e arrivo è zero. È vero che «per la luce non passa tempo», purché non lo si legga come l'esperienza di qualcuno: su un fotone non c'è orologio né passeggero.</p>
+<div class="conto"><h3>Conto svolto</h3><p>Fondo cosmico davanti: $T'=T\sqrt{\dfrac{1+\beta}{1-\beta}}\approx2\gamma T=2000\cdot2{,}725\approx5450$ K. La superficie del Sole è a 5772 K.</p></div>
+</div></div></div>
+
+<div class="band les" id="quadrivettori"><div class="in"><h2>I quadrivettori: frecce nello spaziotempo</h2><figure data-f="quadri"></figure><div class="txt">
+<p>Se spazio e tempo si mescolano, anche le grandezze fisiche devono avere quattro componenti, che si trasformano tutte con la stessa matrice $\Lambda$. Sono i <b>quadrivettori</b>:</p>
+$$\begin{aligned}A'^\mu&=\Lambda^\mu{}_\nu A^\nu\\A\cdot B&=-A^0B^0+A^1B^1+A^2B^2+A^3B^3\end{aligned}$$
+<p>Trascina le due frecce e cambia osservatore: le componenti cambiano, i prodotti scalari no.</p>
+<h3>Posizione, velocità, impulso</h3>
+$$\begin{aligned}X^\mu&=(ct,\vec x)\\U^\mu&=\frac{dX^\mu}{d\tau}=\gamma(c,\vec v)\\P^\mu&=mU^\mu=\left(\frac Ec,\vec p\right)\end{aligned}$$
+<p>Si deriva rispetto a $\tau$, il tempo dell'orologio di chi viaggia, perché è l'unico su cui tutti concordano. Due conseguenze:</p>
+$$U\cdot U=-c^2,\qquad P\cdot P=-m^2c^2$$
+<p>La prima dice che tutti si muovono nello spaziotempo «alla stessa velocità»: chi è fermo la spende tutta nel tempo. La seconda è $E^2=(pc)^2+(mc^2)^2$, in tre simboli.</p>
+<h3>Il caso della luce</h3>
+$$P\cdot P=0$$
+<p>Il quadrimpulso di un fotone è una freccia non nulla di lunghezza zero, sdraiata sul cono di luce. La sua quadrivelocità invece <b>non esiste</b>: $d\tau=0$, e non si può dividere per zero.</p>
+<div class="uni"><h3>Se nei tuoi appunti il segno è opposto</h3><p>Con $s^2=(ct)^2-x^2$ si scrive $U\cdot U=+c^2$ e $P\cdot P=+m^2c^2$. Cambiano i segni di tutti i prodotti scalari e degli indici abbassati, non la fisica. Qui il segno meno sta sul tempo, così lo spazio resta quello di Pitagora.</p>
+<p>La quadriaccelerazione è sempre perpendicolare alla quadrivelocità: derivando $U\cdot U=-c^2$ si ottiene $2\,U\cdot\dfrac{dU}{d\tau}=0$.</p></div>
+<div class="conto"><h3>Conto svolto: l'energia vista da un altro</h3><p>Un osservatore con quadrivelocità $U$ misura per una particella $E=-P\cdot U$. Fotone che gli viene incontro, $P=\frac Ec(1,-1,0,0)$, con $U=\gamma(c,v,0,0)$:</p><p>$E'=-P\cdot U=\gamma E(1+\beta)=E\sqrt{\dfrac{1+\beta}{1-\beta}}$. È l'effetto Doppler in una riga.</p></div></div></div></div>
+
+<div class="band les" id="energia"><div class="in"><h2>La massa è la lunghezza di una freccia</h2><figure data-f="energia"></figure><div class="txt">
+<p>Energia e quantità di moto sono le componenti di un'unica freccia nello spaziotempo, il <b>quadrimpulso</b> $P^\mu=(E/c,\ \vec p\,)$, dove</p>
+$$E=\gamma mc^2,\qquad p=\gamma mv$$
+<p>Ogni osservatore vede componenti diverse, ma la lunghezza della freccia è la stessa per tutti, ed è la massa:</p>
+$$E^2-(pc)^2=(mc^2)^2$$
+<p>Da ferma la particella ha ancora energia: $E=mc^2$. Con massa zero resta $E=pc$, e la velocità può essere solo <i>c</i>: è il fotone. Con massa diversa da zero la curva dell'energia sale senza fine avvicinandosi a <i>c</i>, e nessun motore basta a raggiungerla.</p>
+<h3>E la formula di Newton?</h3>
+<p>Per velocità piccole $\gamma\approx1+\tfrac12\beta^2$, quindi $E\approx mc^2+\tfrac12mv^2$. L'energia cinetica della scuola è il primo termine di uno sviluppo.</p>
+<div class="conto"><h3>Conto svolto</h3><p>Un protone nell'LHC ha energia $6{,}8$ TeV e massa $0{,}938$ GeV: $\gamma=6800/0{,}938\approx7250$. Allora $1-\beta\approx1/2\gamma^2\approx9{,}5\cdot10^{-9}$: è più lento della luce di circa 2,9 metri al secondo.</p></div>
+</div></div></div>
+<div class="band les" id="campo"><div class="in"><h2>Il magnetismo è elettricità vista di corsa</h2><figure data-f="campo"></figure><div class="txt">
+<p>Campo elettrico e magnetico sono le caselle di un unico tensore antisimmetrico, quello di Faraday. Chi si muove mescola le due cose:</p>
+$$F^{\mu\nu}=\begin{pmatrix}0&E_x/c&E_y/c&E_z/c\\-E_x/c&0&B_z&-B_y\\-E_y/c&-B_z&0&B_x\\-E_z/c&B_y&-B_x&0\end{pmatrix},\qquad F'=\Lambda F\Lambda^T$$
+<p>Lascia solo il campo magnetico e aumenta la velocità: compare un campo elettrico. È la domanda da cui partì Einstein nel 1905, il magnete e la spira.</p>
+<p>Restano uguali per tutti due numeri: $E^2/c^2-B^2$ e $\vec E\cdot\vec B$. Le quattro equazioni di Maxwell diventano due:</p>
+$$\partial_\mu F^{\nu\mu}=\mu_0J^\nu,\qquad\varepsilon^{\alpha\beta\mu\nu}\,\partial_\beta F_{\mu\nu}=0$$
+<p>È il primo tensore che incontri in fisica. Per sapere che cosa sono davvero, passa alla <a href="#tensori">parte sui tensori</a>.</p></div></div></div>
+
+<div class="band les" id="wigner"><div class="in"><h2>Due spinte non fanno una spinta</h2><figure data-f="wigner"></figure><div class="txt">
+<p>Se le due velocità non sono allineate, comporre due boost non dà un boost: dà un boost <b>e una rotazione</b>. Gli assi della nave si ritrovano girati, senza che nessuno li abbia ruotati. È la rotazione di Wigner.</p>
+$$\Lambda(\vec b_2)\,\Lambda(\vec b_1)=R(\theta)\,\Lambda(\vec b)$$
+$$\tan\frac\theta2=\frac{\sin\varphi}{D+\cos\varphi},\qquad D=\sqrt{\frac{(\gamma_1+1)(\gamma_2+1)}{(\gamma_1-1)(\gamma_2-1)}}$$
+<p>I boost da soli non formano un <a href="#gruppo">gruppo</a>: componendone due si esce dall'insieme, servono anche le rotazioni. Con $K_i$ che genera i boost e $J_i$ le rotazioni si scrive così, e lo costruiamo fra due tappe:</p>
+$$[K_i,K_j]=-\varepsilon_{ijk}J_k$$
+<p>Se la direzione cambia di continuo, le piccole rotazioni si sommano: è la <b>precessione di Thomas</b>, che corregge di un fattore ½ l'interazione fra spin e orbita dell'elettrone.</p>
+<p>È anche un'anticipazione. Lo spazio delle velocità relativistiche è un <a href="#cammina">piano iperbolico</a>, e questa rotazione è l'olonomia di un triangolo tracciato su quel piano.</p>
+<div class="fis"><h3>Che cosa significa</h3><p>Un elettrone che gira attorno a un nucleo cambia direzione di continuo, e il suo asse ruota per pura cinematica. Senza questa correzione le righe degli spettri atomici verrebbero sbagliate di un fattore due.</p></div>
+<div class="conto"><h3>Conto svolto</h3><p>Due spinte perpendicolari a $0{,}8\,c$: $\gamma=5/3$, $D=\dfrac{8/3}{2/3}=4$. Allora $\tan(\theta/2)=1/4$ e $\theta\approx28{,}1°$.</p></div></div></div></div>
+
+<div class="band les" id="gruppo"><div class="in"><h2>Le mosse che non si vedono</h2><figure data-f="gruppo"></figure><div class="txt">
+<p>Una <b>simmetria</b> è una mossa che lascia una cosa com'era. Un triangolo equilatero ne ha sei: tre giri (0°, 120°, 240°) e tre specchi. Trovale tutte con i bottoni. Le puoi comporre come vuoi: il risultato è sempre una delle sei. Un insieme così si chiama <b>gruppo</b>.</p>
+<h3>Le quattro regole</h3>
+<ol><li><b>Chiusura.</b> Due mosse di fila fanno una mossa dell'insieme.</li><li><b>Identità.</b> C'è la mossa «non fare niente».</li><li><b>Inversa.</b> Ogni mossa si può disfare.</li><li><b>Associatività.</b> $(ab)c=a(bc)$.</li></ol>
+<p>L'ordine invece può contare: gira e poi specchia non dà lo stesso risultato di specchia e poi gira. Un gruppo in cui l'ordine conta si dice <b>non abeliano</b>.</p>
+<h3>Discreti e continui</h3>
+<p>Il cerchio si può girare di qualunque angolo. Le sue mosse sono infinite e si percorrono con un cursore: è un <b>gruppo di Lie</b>. Una rotazione finita si ottiene ripetendo una minuscola, il <b>generatore</b> $J$:</p>
+$$R(\theta)=e^{\theta J}=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix},\qquad J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$$
+<p>Che cosa conserva? La lunghezza, cioè la metrica: $R^TR=1$. Il gruppo si chiama $SO(2)$ nel piano, $SO(3)$ nello spazio.</p>
+<div class="conto"><h3>Conto svolto</h3><p>$J^2=-1$, quindi la serie dell'esponenziale si divide in due: $1-\frac{\theta^2}2+\dots=\cos\theta$ davanti all'identità, $\theta-\frac{\theta^3}6+\dots=\sin\theta$ davanti a $J$. Nel triangolo: tre specchi e tre giri, $6=3!$, cioè tutti i modi di riordinare tre vertici.</p></div>
+<div class="fis"><h3>Che cosa significa</h3><p>Le leggi della fisica non cambiano se giri il laboratorio, lo sposti, aspetti un'ora o lo metti su un treno. Sono simmetrie anche queste, della natura invece che di un disegno. La relatività ristretta è lo studio del loro gruppo.</p></div>
+</div></div></div>
+
+<div class="band les" id="poincare"><div class="in"><h2>Lorentz e Poincaré: dieci mosse per lo spaziotempo</h2><figure data-f="poincare"></figure><div class="txt">
+<p>Quali mosse lasciano uguale l'intervallo $ds^2=\eta_{\mu\nu}dx^\mu dx^\nu$? Per quelle che tengono ferma l'origine la condizione è</p>
+$$\Lambda^T\eta\,\Lambda=\eta$$
+<p>È la regola delle rotazioni, $R^TR=1$, con il segno meno al posto giusto. Le soluzioni formano il <b>gruppo di Lorentz</b> $O(1,3)$. La matrice ha 16 numeri, la condizione è simmetrica e ne fissa 10: ne restano 6, tre rotazioni e tre boost. Aggiungendo le quattro traslazioni si ha il <b>gruppo di Poincaré</b>:</p>
+$$x'^\mu=\Lambda^\mu{}_\nu x^\nu+a^\mu\qquad\qquad 3+3+4=10$$
+<h3>I generatori</h3>
+<p>Nelle coordinate $(ct,x,y,z)$, il giro attorno a $z$ e la spinta lungo $x$:</p>
+$$J_z=\begin{pmatrix}0&0&0&0\\0&0&-1&0\\0&1&0&0\\0&0&0&0\end{pmatrix},\qquad K_x=\begin{pmatrix}0&1&0&0\\1&0&0&0\\0&0&0&0\\0&0&0&0\end{pmatrix}$$
+<p>$J_z$ è antisimmetrico e dà seno e coseno. $K_x$ è simmetrico e dà seno e coseno iperbolici, perché $K_x^2=+1$ sul piano $(ct,x)$:</p>
+$$e^{\eta K_x}=\begin{pmatrix}\cosh\eta&\sinh\eta&0&0\\\sinh\eta&\cosh\eta&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix},\qquad\tanh\eta=\frac vc$$
+<p>Qui è la bandierina a essere spinta in avanti. Per passare agli assi di chi si muove si usa l'inversa, con $-\sinh\eta$.</p>
+<h3>Quando l'ordine conta</h3>
+<p>La figura fa le stesse due mosse in ordine diverso. Lo scarto fra le due bandierine, per mosse piccole, è il <b>commutatore</b> $[A,B]=AB-BA$:</p>
+$$\begin{aligned}[J_i,J_j]&=\varepsilon_{ijk}J_k&[J_i,K_j]&=\varepsilon_{ijk}K_k&[K_i,K_j]&=-\varepsilon_{ijk}J_k\\{}[J_i,P_j]&=\varepsilon_{ijk}P_k&[K_i,P_j]&=\delta_{ij}P_t&[K_i,P_t]&=P_i\end{aligned}$$
+<p>Tutti gli altri sono zero. $P_t$ e $P_i$ sono le traslazioni di $ct$ e di $x^i$. È tutta la relatività ristretta in sei formule: la terza è la rotazione di Wigner, la quinta la relatività della simultaneità, la sesta dice che aspettare, visto da chi si muove, è anche spostarsi.</p>
+<div class="conto"><h3>Conto svolto</h3><p>Sul blocco $(ct,x,y)$:</p>$$K_xK_y-K_yK_x=\begin{pmatrix}0&0&0\\0&0&1\\0&0&0\end{pmatrix}-\begin{pmatrix}0&0&0\\0&0&0\\0&1&0\end{pmatrix}$$$$=\begin{pmatrix}0&0&0\\0&0&1\\0&-1&0\end{pmatrix}=-J_z$$</div>
+<h3>Una quantità conservata per ogni mossa</h3>
+<table><tr><th>Mossa</th><th>Che cosa si conserva</th></tr><tr><td>aspettare (1)</td><td>l'energia</td></tr><tr><td>spostarsi (3)</td><td>la quantità di moto</td></tr><tr><td>girare (3)</td><td>il momento angolare</td></tr><tr><td>spingere (3)</td><td>il moto rettilineo del centro dell'energia</td></tr></table>
+<p>È il <b>teorema di Noether</b>, del 1918: a ogni simmetria continua dell'azione corrisponde una quantità che si conserva. Lo vedrai al lavoro <a href="#killing">su una collina</a>.</p>
+<div class="uni"><h3>Che cos'è una particella</h3><p>Due combinazioni commutano con tutti e dieci i generatori: $P_\mu P^\mu=-m^2c^2$ e $W_\mu W^\mu$, con $W_\mu=\tfrac12\varepsilon_{\mu\nu\rho\sigma}J^{\nu\rho}P^\sigma$. Tutti gli osservatori sono d'accordo sul loro valore. Wigner mostrò nel 1939 che fissano due etichette: la <b>massa</b> e lo <b>spin</b> (per massa nulla, l'elicità). In questo senso una particella elementare è un modo in cui il gruppo di Poincaré può agire.</p></div>
+<div class="fis"><h3>Che cosa significa</h3><p>Il gruppo dice quali punti di vista sono equivalenti. In relatività generale lo spaziotempo di solito non ha nessuna simmetria, ma in ogni punto, per chi cade libero, il gruppo di Lorentz è ancora lì.</p></div>
+</div></div></div>
+
+</section>
+
+
+<section id="tensori" hidden>
+<div class="band open"><div class="in"><div><h1>I tensori, camminando</h1><p>Prima si cammina su superfici curve e si vede che cosa può misurare chi ci abita. Poi si costruiscono le regole del calcolo tensoriale una dopo l'altra, ognuna perché la precedente non basta. L'ultima porta alle equazioni di campo.</p><p class="dim">Convenzioni: segnatura $(-,+,+,+)$. Un indice ripetuto in alto e in basso è sommato.</p></div>
+<ol><li><a href="#perche-curvo">Perché usciamo dal piano</a></li><li><a href="#cammina">Camminare su un mondo curvo</a></li><li><a href="#componenti">Indici in alto e in basso</a></li><li><a href="#covettori">I covettori</a></li><li><a href="#trasformazione">La legge di trasformazione</a></li><li><a href="#metrica">La metrica</a></li><li><a href="#indici">Alzare e abbassare gli indici</a></li><li><a href="#misti">In alto, in basso, misti</a></li><li><a href="#levicivita">Il tensore di Levi-Civita</a></li><li><a href="#christoffel">I simboli di Christoffel</a></li><li><a href="#derivata">La derivata covariante</a></li><li><a href="#nabla">La derivata covariante con i numeri</a></li><li><a href="#geodetiche">Le geodetiche</a></li><li><a href="#trasporto">Il trasporto parallelo</a></li><li><a href="#riemann">Il tensore di Riemann</a></li><li><a href="#ricci">Il tensore di Ricci</a></li><li><a href="#bianchi">Le identità di Bianchi</a></li><li><a href="#regole">Tutte le regole</a></li></ol></div></div>
+
+<div class="band les" id="perche-curvo"><div class="in"><h2>Due mele, due aerei</h2><figure data-f="mele"></figure><div class="txt">
+<p>Lo spaziotempo della relatività ristretta è piatto: linee d'universo dritte e parallele restano parallele. Con la gravità questo smette di essere vero.</p>
+<p>Due mele lasciate cadere una accanto all'altra puntano entrambe al centro della Terra e si avvicinano, senza che fra loro agisca nulla. Due aerei che partono paralleli dall'equatore verso nord si avvicinano e si incontrano al polo, senza che nessuno sterzi. Se la distanza delle mele dal centro si riduce di un fattore $r/r_0$ e gli aerei arrivano alla latitudine con $\cos\lambda=r/r_0$, le due separazioni si riducono <b>dello stesso fattore</b>.</p>
+<p>L'analogia non è una dimostrazione, ma indica la strada. Il quinto postulato di Euclide fallisce dove c'è curvatura. Se la caduta libera è il moto più dritto possibile, la gravità è la curvatura dello spaziotempo.</p>
+<h3>Che cosa ci serve</h3>
+<p>Un linguaggio che funzioni con qualunque coordinata e su qualunque superficie: vettori e covettori, la metrica, una derivata che non dipenda dalla base, le geodetiche, Riemann. La relazione fra strade vicine e curvatura, l'<b>equazione di deviazione geodetica</b>, è il punto d'arrivo:</p>
+$$\frac{D^2\xi^\mu}{d\tau^2}=-R^\mu{}_{\nu\rho\sigma}\,u^\nu\xi^\rho u^\sigma$$
+<p>Ora è solo una riga di simboli. Alla fine di questa parte saprai leggerla tutta.</p>
+</div></div></div>
+
+<div class="band les walk" id="cammina"><div class="in"><h2>Camminare su un mondo curvo</h2><figure data-f="cammina"></figure><div class="two"><div class="txt">
+<p>Scegli una superficie e cammina: frecce della tastiera, oppure i pulsanti. La freccia gialla è una bussola speciale: non punta a nord, mantiene la direzione che aveva a ogni passo, senza che tu la giri mai. Tutto quello che si può sapere della curvatura lo si scopre da qui, senza uscire dalla superficie.</p>
+<h3>Tre esperimenti</h3>
+<p><b>Il quadrato.</b> Quattro lati uguali e quattro svolte di 90°. Sul piano torni al punto di partenza. Sulla sfera il percorso si incrocia, sul piano iperbolico resta aperto. La differenza è curvatura.</p></div><div class="txt">
+<p><b>Il triangolo.</b> Sulla sfera la somma degli angoli supera 180°, sul piano iperbolico è minore. L'eccesso è uguale alla curvatura per l'area:</p>
+$$\alpha+\beta+\gamma-\pi=\iint K\,dA$$
+<p><b>La bussola.</b> Dopo il giro del triangolo la freccia gialla è ruotata proprio di quell'angolo. Sul cilindro invece non ruota: sembra curvo, ma è un foglio arrotolato, e chi ci cammina non se ne accorge.</p>
+<p class="dim">Sul piano iperbolico vedi la mappa di Poincaré centrata su di te: tutti i pentagoni sono uguali, è la mappa che li rimpicciolisce verso il bordo, infinitamente lontano.</p></div></div></div></div>
+
+<div class="band les" id="componenti"><div class="in"><h2>Regola 1. La freccia resta, i numeri cambiano</h2><figure data-f="basi"></figure><div class="txt">
+<p>Un vettore è una freccia. I suoi numeri dipendono dalle frecce di base che scegli. Trascina le tre punte: quando muovi $e_1$ o $e_2$ la freccia bianca non si sposta, le componenti sì. Con assi obliqui ci sono due letture naturali.</p>
+<p><b>Indice in alto</b>: quanti passi di ciascuna base servono per arrivare alla punta.</p>$$\vec v=v^1e_1+v^2e_2=v^ie_i$$
+<p><b>Indice in basso</b>: il prodotto scalare con ciascuna freccia di base.</p>$$v_i=\vec v\cdot e_i$$
+<p>Se raddoppi $e_1$, $v^1$ si dimezza e $v_1$ raddoppia. Per questo si chiamano <b>contro</b>varianti e <b>co</b>varianti. Con assi perpendicolari di lunghezza 1 coincidono, ed è il motivo per cui a scuola non se ne parla.</p>
+<div class="fis"><h3>Che cosa significa</h3><p>In alto stanno le cose che <b>si percorrono</b>: spostamenti, velocità. In basso quelle che <b>si misurano per metro</b>: pendenze, forze, numeri d'onda. Se passi dai metri ai centimetri i primi numeri crescono di cento, i secondi calano di cento.</p></div>
+<div class="conto"><h3>Conto svolto</h3><p>$e_1=(1,0)$, $e_2=(1,1)$, $\vec v=(3,1)$. Da $\vec v=2e_1+1e_2$ si legge $v^i=(2,1)$. I prodotti scalari danno $v_i=(3,4)$. Somma: $v^iv_i=2\cdot3+1\cdot4=10=3^2+1^2$, la lunghezza al quadrato.</p></div>
+</div></div></div>
+
+<div class="band les" id="covettori"><div class="in"><h2>Regola 2. Un covettore conta le linee attraversate</h2><figure data-f="covettore"></figure><div class="txt">
+<p>Le componenti in basso appartengono a un oggetto diverso dalla freccia. Un <b>covettore</b> $\omega$ è una pila di linee parallele, come le curve di livello su una carta. Applicato a una freccia dà un numero: quante linee la freccia attraversa.</p>
+$$\omega(\vec v)=\omega_iv^i$$
+<p>È il motivo per cui la somma va sempre fatta fra un indice in alto e uno in basso: è un conteggio, e un conteggio non dipende dalla base. Si chiama <b>contrazione</b>.</p>
+<p>L'esempio più comune è il gradiente. Le curve di livello di una funzione $f$ sono le linee, e la pendenza lungo $\vec v$ è $v^i\partial_if$. Dunque $\partial_if$ nasce con l'indice in basso.</p>
+<div class="fis"><h3>Che cosa significa</h3><p>Le linee possono essere le creste di un'onda. La luce ha un covettore $k_\mu$, e la fase $k_\mu x^\mu$ conta quante creste sono passate. Tutti contano le stesse creste: per questo la fase è un invariante.</p></div>
+<div class="conto"><h3>Conto svolto</h3><p>$\omega_i=(1,2)$ e $v^i=(2,1)$: $\omega_iv^i=1\cdot2+2\cdot1=4$ linee. Raddoppia $e_1$. La freccia ha $v^1=1$, il nuovo passo attraversa il doppio delle linee e $\omega_1=2$. Il conto: $2\cdot1+2\cdot1=4$. Uguale.</p></div>
+<table><tr><th></th><th>Controvariante, $v^i$</th><th>Covariante, $\omega_i$</th></tr><tr><td>immagine</td><td>freccia</td><td>pila di linee</td></tr><tr><td>i numeri sono</td><td>passi da fare</td><td>linee attraversate da ogni passo</td></tr><tr><td>passo doppio</td><td>numero dimezzato</td><td>numero doppio</td></tr><tr><td>esempi</td><td>spostamento, velocità</td><td>gradiente, numero d'onda</td></tr></table>
+</div></div></div>
+
+<div class="band les" id="trasformazione"><div class="in"><h2>Regola 3. Un fattore per ogni indice</h2><figure data-f="sforzo"></figure><div class="txt">
+<p>Un tensore è una macchina lineare con alcune fessure: ci metti vettori e covettori, esce un numero o un vettore. Lo sforzo in un pezzo di metallo ne è un esempio. Entra la direzione di un taglio, esce la forza che lo attraversa: $F^i=\sigma^{ij}n_j$. In relatività ne hai già visto uno, il campo elettromagnetico $F^{\mu\nu}$.</p>
+<p>Gira gli assi. I numeri della tabella cambiano, l'ellisse e le tensioni principali restano ferme. Cambiano con una legge precisa:</p>
+$$T'^{\,i}{}_{j}=\frac{\partial x'^i}{\partial x^k}\,\frac{\partial x^l}{\partial x'^j}\;T^k{}_l$$
+<p>Indice in alto: derivata delle nuove coordinate rispetto alle vecchie. Indice in basso: l'inversa.</p>
+<div class="fis"><h3>Che cosa significa</h3><p>In un pezzo sotto carico la rottura non dipende da come hai disegnato gli assi, ma dalle tensioni principali. Il tensore separa quello che sta nel materiale da quello che sta nella tua testa.</p></div>
+<div class="uni"><h3>Da dove viene</h3><p>Uno spostamento si trasforma con la regola della catena, $dx'^i=\frac{\partial x'^i}{\partial x^k}dx^k$. Un gradiente con quella inversa, $\frac{\partial f}{\partial x'^j}=\frac{\partial x^l}{\partial x'^j}\frac{\partial f}{\partial x^l}$. Un tensore si trasforma come un prodotto di questi, perché deve dare lo stesso numero a tutti.</p>
+<p><b>Conseguenza:</b> se un tensore è zero in un sistema di coordinate è zero in tutti, quindi un'equazione fra tensori vera per uno è vera per ogni osservatore. È la ragione per cui le leggi della fisica si scrivono così.</p></div>
+<div class="conto"><h3>Conto svolto</h3><p>Passa dai metri ai centimetri: $x'=100\,x$. Uno spostamento di $v^x=2$ m diventa $v'^x=\frac{\partial x'}{\partial x}v^x=200$. Una pendenza di temperatura $\omega_x=3$ gradi al metro diventa $\omega'_x=\frac{\partial x}{\partial x'}\omega_x=0{,}03$ gradi al centimetro. Il prodotto, quanto si scalda lungo la strada, resta $6$ gradi per tutti.</p></div>
+<h3>Che cosa si può fare</h3>
+<p>Sommare tensori con gli stessi indici, moltiplicarli ($A^iB_j$), contrarre un indice alto con uno basso ($T^i{}_i$). Il rango conta le fessure: scalare 0, vettore 1, metrica 2, Riemann 4.</p>
+</div></div></div>
+
+<div class="band les" id="metrica"><div class="in"><h2>Regola 4. La metrica è il righello di ogni punto</h2><figure data-f="regoli"></figure><div class="txt">
+<p>Una mappa mente sempre un po': un centimetro sulla carta vale distanze diverse in punti e direzioni diverse. La metrica è la tabella che corregge la mappa, punto per punto:</p>$$ds^2=g_{ij}\,dx^i\,dx^j,\qquad g_{ij}=e_i\cdot e_j$$
+<p>Serve anche a spostare gli indici. La sua inversa $g^{ij}$ fa il contrario:</p>$$v_i=g_{ij}v^j,\qquad v^i=g^{ij}v_j,\qquad g^{ik}g_{kj}=\delta^i_j$$
+<div class="fis"><h3>Che cosa significa</h3><p>È ciò che misurano regoli e orologi. Le caselle dello spazio dicono quanti metri vale un passo di coordinata, $g_{tt}$ dice quanti secondi segna un orologio fermo. In relatività generale la metrica <b>è</b> il campo gravitazionale: il potenziale di Newton è nascosto in $g_{tt}=-(1+2\Phi/c^2)$.</p></div>
+<h3>Le metriche che useremo</h3>
+$$\text{sfera: }\begin{pmatrix}R^2&0\\0&R^2\sin^2\theta\end{pmatrix}\qquad\text{iperbolica: }\frac{1}{y^2}\begin{pmatrix}1&0\\0&1\end{pmatrix}$$
+$$\text{Minkowski: }\begin{pmatrix}-1&0&0&0\\0&1&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix}$$
+<div class="conto"><h3>Conto svolto: la sfera</h3><p>$\vec X=R(\sin\theta\cos\varphi,\ \sin\theta\sin\varphi,\ \cos\theta)$. Le derivate $\partial_\theta\vec X$ e $\partial_\varphi\vec X$ sono perpendicolari e lunghe $R$ e $R\sin\theta$. I loro prodotti scalari sono le quattro caselle qui sopra.</p></div>
+</div></div></div>
+
+<div class="band les" id="indici"><div class="in"><h2>Regola 5. Alzare e abbassare un indice</h2><figure data-f="indici"></figure><div class="txt">
+<p>La metrica fa anche un secondo lavoro: traduce una freccia nella sua pila di linee. Prendi $\vec v$ e fissala in una delle due fessure di $g$. Quello che resta aspetta ancora un vettore e restituisce un numero: è un covettore.</p>
+$$v_i=g_{ij}\,v^j,\qquad v^i=g^{ij}\,v_j,\qquad g^{ik}g_{kj}=\delta^i{}_j$$
+<p>Nella figura le linee calde sono il covettore associato alla freccia bianca. $v_1$ è il numero di linee che attraversa $e_1$, $v_2$ quelle che attraversa $e_2$. Freccia e linee contengono la stessa informazione, e la metrica è il dizionario. <b>Senza metrica il dizionario non c'è</b>, e vettori e covettori restano due mondi separati.</p>
+<div class="conto"><h3>Conto svolto</h3><p>Con $e_1=(1,0)$ ed $e_2=(1,1)$, e $v^i=(2,1)$:</p>$$g_{ij}=\begin{pmatrix}1&1\\1&2\end{pmatrix},\qquad g^{ij}=\begin{pmatrix}2&-1\\-1&1\end{pmatrix}$$<p>Si abbassa: $v_1=1\cdot2+1\cdot1=3$ e $v_2=1\cdot2+2\cdot1=4$. Si rialza: $v^1=2\cdot3-1\cdot4=2$ e $v^2=-3+4=1$. Tornano i numeri di partenza.</p></div>
+<h3>Nello spaziotempo</h3>
+$$v_\mu=\eta_{\mu\nu}v^\nu=\begin{pmatrix}-1&0&0&0\\0&1&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix}\begin{pmatrix}v^0\\v^1\\v^2\\v^3\end{pmatrix}=\begin{pmatrix}-v^0\\v^1\\v^2\\v^3\end{pmatrix}$$
+<p>Cambia segno solo la parte di tempo. Passa a «Spaziotempo» nella figura: le linee non sono più perpendicolari alla freccia nel senso di Euclide, si inclinano verso di lei.</p>
+<div class="fis"><h3>Che cosa significa</h3><p>Se la freccia è la quadrivelocità di un osservatore, le linee di $u_\mu$ sono i suoi istanti «adesso», le stesse rette inclinate del diagramma di Minkowski. E la quantità di moto in basso, $p_\mu=(-E/c,\vec p)$, conta le creste dell'onda associata alla particella: $p_\mu=\hbar k_\mu$.</p></div>
+<p>Con la segnatura opposta, $s^2=(ct)^2-x^2$, il segno passa alla parte di spazio. Il contenuto è lo stesso.</p>
+</div></div></div>
+
+<div class="band les" id="misti"><div class="in"><h2>Regola 6. In alto, in basso, misti</h2><figure data-f="misti"></figure><div class="txt">
+<p>Un tensore a due indici si può scrivere in tre modi. Prendi una macchina lineare $T$: entra una freccia, esce una freccia. La figura mostra dove finiscono $e_1$ ed $e_2$.</p>
+<table><tr><th>Forma</th><th>Come si legge</th><th>Che macchina è</th></tr>
+<tr><td>$T^i{}_j$</td><td>componente $i$ di $T(e_j)$</td><td>entra un vettore, esce un vettore</td></tr>
+<tr><td>$T_{ij}$</td><td>$e_i\cdot T(e_j)$</td><td>entrano due vettori, esce un numero</td></tr>
+<tr><td>$T^{ij}$</td><td>$T^i{}_k\,g^{kj}$</td><td>entrano due covettori, esce un numero</td></tr></table>
+<p>Si passa dall'una all'altra con la metrica, un indice alla volta: $T_{ij}=g_{ik}T^k{}_j$ e $T^{ij}=T^i{}_kg^{kj}$. Le tabelle sono diverse, l'oggetto è uno.</p>
+<div class="conto"><h3>Conto svolto</h3><p>La macchina raddoppia ciò che è orizzontale. Base $e_1=(1,0)$, $e_2=(1,1)$, come all'apertura della figura. $T(e_1)=(2,0)=2e_1$. $T(e_2)=(2,1)=1e_1+1e_2$. Le due immagini sono le <b>colonne</b>:</p>$$T^i{}_j=\begin{pmatrix}2&1\\0&1\end{pmatrix}$$$$T_{ij}=\begin{pmatrix}1&1\\1&2\end{pmatrix}\begin{pmatrix}2&1\\0&1\end{pmatrix}=\begin{pmatrix}2&2\\2&3\end{pmatrix}$$$$T^{ij}=\begin{pmatrix}2&1\\0&1\end{pmatrix}\begin{pmatrix}2&-1\\-1&1\end{pmatrix}=\begin{pmatrix}3&-1\\-1&1\end{pmatrix}$$</div>
+<h3>Un fattore per indice, con i numeri</h3>
+<p>Raddoppia $e_1$ e guarda la casella in alto a sinistra. Ogni indice in basso porta un fattore 2, ogni indice in alto un fattore ½:</p>
+$$T'^1{}_1=\tfrac12\cdot2\;T^1{}_1=T^1{}_1$$$$T'_{11}=2\cdot2\;T_{11},\qquad T'^{11}=\tfrac12\cdot\tfrac12\;T^{11}$$
+<h3>Quello che non cambia</h3>
+<p>Contraendo un indice alto con uno basso i fattori si cancellano e resta uno scalare, la <b>traccia</b> $T^i{}_i=2+1=3$. Sommare la diagonale di $T_{ij}$ non ha significato: cambia con la base. Si deve prima alzare un indice, $g^{ij}T_{ij}=2\cdot2-2-2+3=3$.</p>
+<div class="fis"><h3>Che cosa significa</h3><p>La macchina che non fa niente ha tabella mista $\delta^i{}_j$, uguale in ogni base. Abbassandole un indice diventa $g_{ij}$, alzandolo $g^{ij}$: la metrica è l'identità, vista con gli indici tutti dalla stessa parte. In relatività lo scalare di Ricci è una traccia, $R=g^{\mu\nu}R_{\mu\nu}$, e per il fluido $T^\mu{}_\mu=-\rho c^2+3p$.</p></div>
+<div class="uni"><h3>L'ordine degli indici</h3><p>$T^i{}_j$ e $T_j{}^i$ sono cose diverse se $T$ non è simmetrico: per questo gli indici non si mettono uno sopra l'altro. Un tensore qualunque si divide in parte simmetrica e antisimmetrica, $T_{ij}=T_{(ij)}+T_{[ij]}$, con $T_{(ij)}=\tfrac12(T_{ij}+T_{ji})$ e $T_{[ij]}=\tfrac12(T_{ij}-T_{ji})$. La divisione vale in ogni base, purché i due indici stiano alla stessa altezza.</p></div>
+</div></div></div>
+
+<div class="band les" id="levicivita"><div class="in"><h2>Regola 7. Levi-Civita misura aree e volumi</h2><figure data-f="levicivita"></figure><div class="txt">
+<p>Tullio Levi-Civita, padovano, ha dato il nome a due cose diverse. La prima è questa: un tensore che cambia segno ogni volta che scambi due indici.</p>
+$$\varepsilon_{ijk}=\sqrt{|g|}\;[ijk],\qquad[123]=+1$$
+<p>Delle 27 caselle ne restano sei: tre valgono $+1$, tre $-1$, e tutte quelle con un indice ripetuto sono zero. Nel cubo le vedi tutte insieme.</p>
+<p>Dà l'area con segno di un parallelogramma, il volume di un parallelepipedo e il prodotto vettoriale:</p>
+$$V=\varepsilon_{ijk}\,a^ib^jc^k,\qquad(a\times b)_i=\varepsilon_{ijk}\,a^jb^k$$
+<div class="fis"><h3>Che cosa significa</h3><p>È il volume, quindi serve ogni volta che si conta quanto di qualcosa c'è in una regione. È anche la regola della mano destra: momento angolare, forza di Lorentz e campo magnetico passano tutti da qui.</p></div>
+<div class="uni"><h3>Perché la radice di g</h3><p>Il simbolo $[ijk]$ fatto solo di 0, 1 e −1 non si trasforma come un tensore: cambiando coordinate esce un fattore $\det(\partial x/\partial x')$. Ma anche $\sqrt{|g|}$ guadagna quel fattore, e il prodotto torna a essere un tensore (a parte il segno, se la trasformazione è una riflessione).</p>
+<p>Con due copie si ottiene l'identità più usata:</p>$$\varepsilon^{ijk}\varepsilon_{ilm}=\delta^j_l\delta^k_m-\delta^j_m\delta^k_l$$<p>In quattro dimensioni con segno di Lorentz $\varepsilon_{\mu\nu\rho\sigma}$ ha 24 caselle non nulle su 256, e $d^4V=\sqrt{-g}\,d^4x$ è il volume che compare nell'azione di Hilbert.</p></div>
+</div></div></div>
+
+<div class="band les" id="christoffel"><div class="in"><h2>Regola 8. I simboli di Christoffel: come gira la base</h2><figure data-f="christoffel"></figure><div class="txt">
+<p>In coordinate polari le frecce di base cambiano da un punto all'altro: $e_r$ punta sempre fuori, quindi gira mentre giri tu. Trascina il punto, fai un piccolo passo e confronta la base nuova con la vecchia. La differenza è una freccia. Scomponila lungo la base di partenza: quei numeri, divisi per il passo, sono i <b>simboli di Christoffel</b>.</p>
+$$\partial_je_k=\Gamma^i{}_{jk}\,e_i$$
+<p>Tre indici, tre domande: mi muovo lungo $j$, guardo la freccia $e_k$, quanto cambia nella direzione $e_i$?</p>
+<div class="fis"><h3>Che cosa significa</h3><p>Sono le <b>forze apparenti</b>. Una palla libera va dritta, ma in coordinate polari le sue equazioni sono $\ddot r=r\dot\theta^2$ e $\ddot\theta=-\frac2r\dot r\dot\theta$: la centrifuga e la Coriolis, che nascono dai $\Gamma$ e non da una spinta.</p><p>Per Einstein il peso è la stessa cosa. Un corpo lento vicino a una massa obbedisce a</p>$$\frac{d^2r}{dt^2}\approx-c^2\,\Gamma^r{}_{tt}=-\frac{GM}{r^2}$$<p>$\Gamma$ è il <b>campo gravitazionale</b> $\vec g$. E come il peso, sparisce se ti lasci cadere.</p></div>
+<h3>A mano, in coordinate polari</h3>
+<p>$e_r=(\cos\theta,\sin\theta)$ ed $e_\theta=(-r\sin\theta,r\cos\theta)$. Si deriva:</p>
+$$\partial_\theta e_r=\frac1r\,e_\theta,\qquad\partial_re_\theta=\frac1r\,e_\theta,\qquad\partial_\theta e_\theta=-r\,e_r$$
+<p>Quindi $\Gamma^\theta{}_{\theta r}=\Gamma^\theta{}_{r\theta}=\dfrac1r$ e $\Gamma^r{}_{\theta\theta}=-r$. Tutti gli altri sono zero.</p>
+<div class="uni"><h3>Dalla sola metrica</h3><p>Chi vive sulla superficie non vede le frecce $e_i$ da fuori, ma conosce $g_{ij}=e_i\cdot e_j$. Basta. Si deriva il prodotto scalare:</p>
+$$\partial_lg_{ij}=\Gamma^m{}_{li}g_{mj}+\Gamma^m{}_{lj}g_{im}$$
+<p>Poiché $e_i=\partial_i\vec X$, l'ordine delle derivate non conta: $\Gamma^m{}_{ij}=\Gamma^m{}_{ji}$. Ora si scrive la stessa riga tre volte, girando gli indici:</p>
+$$\begin{aligned}\partial_ig_{jl}&=\Gamma^m{}_{ij}g_{ml}+\Gamma^m{}_{il}g_{jm}\\\partial_jg_{il}&=\Gamma^m{}_{ji}g_{ml}+\Gamma^m{}_{jl}g_{im}\\\partial_lg_{ij}&=\Gamma^m{}_{li}g_{mj}+\Gamma^m{}_{lj}g_{im}\end{aligned}$$
+<p>Prima più seconda meno terza: quattro termini si cancellano a coppie, restano due uguali, $2\,\Gamma^m{}_{ij}g_{ml}$. Si moltiplica per $\tfrac12g^{kl}$:</p></div>
+$$\Gamma^k{}_{ij}=\tfrac12\,g^{kl}\left(\partial_ig_{jl}+\partial_jg_{il}-\partial_lg_{ij}\right)$$
+<p>È la <b>connessione di Levi-Civita</b>, l'unica simmetrica e fedele al righello.</p>
+<div class="uni"><h3>Perché non è un tensore</h3><p>Cambiando coordinate compare un pezzo in più, che non dipende da $\Gamma$:</p>$$\Gamma'^k{}_{ij}=\frac{\partial x'^k}{\partial x^c}\frac{\partial x^a}{\partial x'^i}\frac{\partial x^b}{\partial x'^j}\Gamma^c{}_{ab}+\frac{\partial x'^k}{\partial x^c}\frac{\partial^2x^c}{\partial x'^i\partial x'^j}$$<p>Il secondo termine può creare $\Gamma$ dal niente, su un foglio piatto, o annullarli in un punto. Quest'ultima cosa è il principio di equivalenza.</p></div>
+</div></div></div>
+
+<div class="band les" id="derivata"><div class="in"><h2>Regola 9. Derivare correggendo la base</h2><figure data-f="polari"></figure><div class="txt">
+<p>Il vettore bianco è lo stesso dappertutto, eppure in coordinate polari le sue componenti cambiano da punto a punto. La derivata normale vede un cambiamento che non c'è. Per avere quello vero si deriva la freccia intera, componenti <b>e</b> base:</p>
+$$\partial_j(v^ie_i)=(\partial_jv^i)\,e_i+v^k\,\partial_je_k=\left(\partial_jv^i+\Gamma^i{}_{jk}v^k\right)e_i$$
+<p>La parentesi è la <b>derivata covariante</b>:</p>
+$$\nabla_jv^i=\partial_jv^i+\Gamma^i{}_{jk}v^k,\qquad\nabla_jw_i=\partial_jw_i-\Gamma^k{}_{ji}w_k$$
+<p>Un $+\Gamma$ per ogni indice in alto, un $-\Gamma$ per ogni indice in basso. Per la metrica dà sempre zero, $\nabla_kg_{ij}=0$: il righello non cambia mentre lo trasporti.</p>
+<div class="fis"><h3>Che cosa significa</h3><p>È il cambiamento reale, tolto quello che dipende solo dal modo di descrivere. Le leggi di conservazione si scrivono così: $\nabla_\mu T^{\mu\nu}=0$ dice che energia e quantità di moto non spariscono, in qualunque gravità.</p></div>
+<div class="conto"><h3>Conto svolto</h3><p>Vettore costante di lunghezza 1 lungo $x$: $v^r=\cos\theta$, $v^\theta=-\dfrac{\sin\theta}r$. Allora</p><p>$\nabla_\theta v^r=\partial_\theta v^r+\Gamma^r{}_{\theta\theta}v^\theta=-\sin\theta+(-r)\left(-\dfrac{\sin\theta}r\right)=0.$</p><p>Costante davvero, come doveva essere.</p></div>
+</div></div></div>
+
+<div class="band les" id="nabla"><div class="in"><h2>Regola 10. La derivata covariante, casella per casella</h2><figure data-f="nabla"></figure><div class="txt">
+<p>Un campo assegna una freccia a ogni punto. Fai un passo e confronta la freccia che trovi con quella da cui sei partito, portata lì senza girarla. La differenza, in oro, è $\nabla_u\vec v=u^j\nabla_jv^i\,e_i$: un vettore vero. In due dimensioni $\nabla_jv^i$ ha quattro caselle, due direzioni per due componenti.</p>
+<h3>Una correzione per ogni indice</h3>
+$$\begin{aligned}\nabla_kf&=\partial_kf\\\nabla_kv^i&=\partial_kv^i+\Gamma^i{}_{km}v^m\\\nabla_kw_j&=\partial_kw_j-\Gamma^m{}_{kj}w_m\\\nabla_kT^i{}_j&=\partial_kT^i{}_j+\Gamma^i{}_{km}T^m{}_j-\Gamma^m{}_{kj}T^i{}_m\end{aligned}$$
+<p>Il primo indice in basso di $\Gamma$ è la direzione del passo. Il più va agli indici in alto, il meno a quelli in basso.</p>
+<div class="uni"><h3>Perché il segno meno</h3><p>$w_iv^i$ è un numero, e per un numero la derivata è quella normale. Con la regola del prodotto:</p>$$\partial_k(w_iv^i)=(\nabla_kw_i)v^i+w_i(\partial_kv^i+\Gamma^i{}_{km}v^m)$$<p>A sinistra c'è $(\partial_kw_i)v^i+w_i\partial_kv^i$. Si semplifica, si scambiano i nomi degli indici sommati e resta $(\nabla_kw_m)v^m=(\partial_kw_m-\Gamma^i{}_{km}w_i)v^m$ per ogni $v$. Il meno serve a cancellare il più.</p></div>
+<div class="conto"><h3>Conto svolto: la sorgente</h3><p>Il vento $\vec v=(x,y)$ in coordinate polari è $v^r=r$, $v^\theta=0$. Con $\Gamma^r{}_{\theta\theta}=-r$ e $\Gamma^\theta{}_{\theta r}=1/r$:</p><p>$\nabla_rv^r=\partial_rr=1$</p><p>$\nabla_\theta v^\theta=\partial_\theta v^\theta+\Gamma^\theta{}_{\theta r}v^r=0+\frac1r\cdot r=1$</p><p>La divergenza è $\nabla_iv^i=1+1=2$, la stessa di $\partial_xx+\partial_yy$. La sola derivata normale avrebbe dato 1: sbagliato.</p>
+<p><b>Con l'indice in basso.</b> $w_r=r$, $w_\theta=0$. Allora $\nabla_\theta w_\theta=0-\Gamma^r{}_{\theta\theta}w_r=r^2$. Alzando l'indice con $g^{\theta\theta}=1/r^2$ si ritrova $1$.</p>
+<p><b>Con due indici.</b> $\nabla_rg_{\theta\theta}=\partial_rr^2-2\,\Gamma^\theta{}_{r\theta}\,g_{\theta\theta}=2r-\frac2r\,r^2=0$. Il righello è costante, come promesso, e per questo si può alzare e abbassare indici anche dentro una $\nabla$.</p></div>
+<h3>La divergenza in fretta</h3>
+$$\nabla_iv^i=\frac1{\sqrt{|g|}}\,\partial_i\!\left(\sqrt{|g|}\,v^i\right)$$
+<p>In polari $\sqrt g=r$, e $\frac1r\partial_r(r\cdot r)=2$. Il fattore $\sqrt g$ è quello di Levi-Civita: tiene conto che le caselle della griglia si allargano andando in fuori.</p>
+<div class="fis"><h3>Che cosa significa</h3><p>$\nabla_\mu J^\mu=0$ dice che la carica che esce da una regione è quella che manca dentro. $\nabla_\mu T^{\mu\nu}=0$ dice lo stesso, in ogni punto, di energia e quantità di moto. Prova il vortice con l'indice in basso: $\nabla_jv_i$ ha solo due caselle opposte. È un movimento che non deforma niente, e nella parte sulla gravità sarà la definizione di simmetria.</p></div>
+</div></div></div>
+
+<div class="band les" id="geodetiche"><div class="in"><h2>Regola 11. Andare dritti dove dritto non esiste</h2><figure data-f="geodetiche"></figure><div class="txt">
+<p>Undici formiche partono parallele e nessuna gira mai lo sterzo. La loro strada è una <b>geodetica</b>: il vettore velocità trasporta sé stesso, $u^j\nabla_ju^k=0$, cioè</p>
+$$\frac{d^2x^k}{d\lambda^2}+\Gamma^k{}_{ij}\,\frac{dx^i}{d\lambda}\frac{dx^j}{d\lambda}=0$$
+<p>Sul piano restano parallele. Sulla collina si incrociano, sulla sella si allontanano. La curvatura si vede dal comportamento di chi va dritto.</p>
+<div class="fis"><h3>Che cosa significa</h3><p>È la prima legge di Newton nello spaziotempo curvo: un corpo lasciato a sé stesso segue una geodetica. La mela e la Luna non sono tirate, vanno dritte. Chi non segue una geodetica sei tu in piedi: il pavimento ti spinge, e quella spinta è il peso.</p></div>
+<div class="uni"><h3>La stessa equazione dalla lunghezza</h3><p>Se si cerca il cammino che rende stazionaria $\int g_{ij}\dot x^i\dot x^j\,d\lambda$, le equazioni di Eulero-Lagrange danno $\frac{d}{d\lambda}(2g_{kj}\dot x^j)=\partial_kg_{ij}\dot x^i\dot x^j$. Svolgendo la derivata e alzando l'indice ricompaiono proprio i $\Gamma$ di sopra. Dritto e «di lunghezza estrema» sono la stessa cosa.</p></div>
+<div class="conto"><h3>Conto svolto: superficie $z=h(x,y)$</h3><p>Con $h_i=\partial_ih$ si ha $g_{ij}=\delta_{ij}+h_ih_j$. Inserendo nella formula quasi tutto si cancella:</p>$$\Gamma^k{}_{ij}=\frac{h_k\,h_{ij}}{1+h_x^2+h_y^2}$$<p>La figura integra proprio questa espressione.</p></div>
+</div></div></div>
+
+<div class="band les" id="trasporto"><div class="in"><h2>Regola 12. Una freccia fa il giro e torna ruotata</h2><figure data-f="sfera"></figure><div class="txt">
+<p>Trasportare una freccia «senza ruotarla» vuol dire derivata covariante nulla lungo il cammino:</p>
+$$u^j\nabla_jv^i=0$$
+<p>La freccia parte dal polo, scende all'equatore, lo percorre per un tratto, risale. Non è mai stata girata, eppure al polo non coincide con quella di partenza. L'angolo si chiama <b>olonomia</b> ed è l'area racchiusa divisa per $R^2$.</p>
+<div class="fis"><h3>Che cosa significa</h3><p>Un giroscopio in orbita fa proprio questo. Il satellite Gravity Probe B ha misurato la rotazione dell'asse attorno alla Terra, circa 6,6 secondi d'arco all'anno, in accordo con la previsione.</p></div>
+<div class="conto"><h3>Conto svolto</h3><p>Un quarto di equatore: tre angoli retti, somma 270°. L'area è un ottavo della sfera, $4\pi R^2/8=\tfrac\pi2R^2$. La freccia torna girata di $\pi/2$, cioè 90°, proprio l'eccesso sui 180° della scuola.</p></div>
+<h3>La rotta di un aereo</h3><p>Sulla carta geografica una geodetica sembra curva. Non è lei a curvare, è la carta: <button data-apri="rotta">Apri la rotta in una finestra</button></p>
+</div></div></div>
+
+<div class="band les" id="riemann"><div class="in"><h2>Regola 13. Riemann, la curvatura in un punto</h2><figure data-f="superficie"></figure><div class="txt">
+<p>Rimpicciolisci il giro: la rotazione diventa proporzionale all'area, e il coefficiente è la curvatura in quel punto. Per un parallelogramma di lati $a$ e $b$:</p>
+$$\delta v^\rho=-R^\rho{}_{\sigma\mu\nu}\,v^\sigma a^\mu b^\nu$$
+<p>Quattro indici per quattro informazioni: quale componente cambia, quale freccia porti, i due lati del giro. Se è zero ovunque, lo spazio è piatto in qualunque coordinata tu lo scriva.</p>
+<div class="fis"><h3>Che cosa significa</h3><p>È la <b>marea</b>: quanto accelerano l'uno rispetto all'altro due corpi vicini in caduta libera. A differenza dei $\Gamma$ non si può cancellare cadendo. È la parte della gravità che c'è davvero.</p></div>
+<div class="uni"><h3>Costruirlo dalle derivate</h3><p>Due derivate covarianti in ordine diverso non danno lo stesso risultato. Nella differenza tutte le derivate di $v$ si cancellano, e quel che resta moltiplica $v$ e basta:</p>
+$$[\nabla_\mu,\nabla_\nu]\,v^\rho=R^\rho{}_{\sigma\mu\nu}\,v^\sigma$$
+$$R^\rho{}_{\sigma\mu\nu}=\partial_\mu\Gamma^\rho{}_{\nu\sigma}-\partial_\nu\Gamma^\rho{}_{\mu\sigma}+\Gamma^\rho{}_{\mu\lambda}\Gamma^\lambda{}_{\nu\sigma}-\Gamma^\rho{}_{\nu\lambda}\Gamma^\lambda{}_{\mu\sigma}$$
+<h3>Le simmetrie</h3><p>Con tutti gli indici in basso:</p>$$R_{\rho\sigma\mu\nu}=-R_{\sigma\rho\mu\nu}=-R_{\rho\sigma\nu\mu}=R_{\mu\nu\rho\sigma},\qquad R_{\rho[\sigma\mu\nu]}=0$$<p>Delle $n^4$ caselle ne restano indipendenti $n^2(n^2-1)/12$: 1 in due dimensioni (la $K$ di Gauss), 6 in tre, 20 in quattro.</p></div>
+<div class="conto"><h3>Conto svolto: la sfera di raggio 1</h3><p>$\Gamma^\theta{}_{\varphi\varphi}=-\sin\theta\cos\theta$, $\Gamma^\varphi{}_{\theta\varphi}=\cot\theta$. Allora</p><p>$R^\theta{}_{\varphi\theta\varphi}=\partial_\theta(-\sin\theta\cos\theta)-(-\sin\theta\cos\theta)\cot\theta=\sin^2\theta-\cos^2\theta+\cos^2\theta=\sin^2\theta.$</p></div>
+<p><a href="#officina">Nell'officina</a> puoi scrivere una metrica tua e avere tutte le componenti.</p>
+</div></div></div>
+
+<div class="band les" id="ricci"><div class="in"><h2>Regola 14. Ricci dice come cambia il volume</h2><figure data-f="riccibola"></figure><div class="txt">
+<p>Lascia cadere una palla di granelli fermi l'uno rispetto all'altro. Ognuno segue la sua geodetica, e la distanza $\xi$ fra due vicini obbedisce a</p>
+$$\frac{D^2\xi^\mu}{d\tau^2}=-R^\mu{}_{\alpha\nu\beta}\,u^\alpha u^\beta\,\xi^\nu$$
+<p>È la <b>marea</b>, la parte di gravità che non si cancella lasciandosi cadere. Riemann si divide in due.</p>
+<p><b>Ricci</b>, dal nome di Gregorio Ricci-Curbastro, è la contrazione che raccoglie il cambiamento di volume:</p>
+$$R_{\mu\nu}=R^\alpha{}_{\mu\alpha\nu},\quad R=g^{\mu\nu}R_{\mu\nu},\quad\left.\frac{\ddot V}{V}\right|_0=-R_{\mu\nu}u^\mu u^\nu$$
+<p><b>Weyl</b> è quel che resta: cambia la forma senza toccare, all'inizio, il volume. Vive anche nel vuoto, ed è fatto di maree e onde gravitazionali.</p>
+<div class="fis"><h3>Che cosa significa</h3><p>Ricci dice se lì, in quel punto, c'è materia: è lei che fa convergere le traiettorie. Weyl porta l'effetto della materia lontana. La Terra gira attorno al Sole in un vuoto dove Ricci è zero e Weyl no.</p></div>
+<div class="uni"><p>Weyl si ottiene togliendo a Riemann tutte le sue tracce. In quattro dimensioni:</p>$$C_{\rho\sigma\mu\nu}=R_{\rho\sigma\mu\nu}-\left(g_{\rho[\mu}R_{\nu]\sigma}-g_{\sigma[\mu}R_{\nu]\rho}\right)+\tfrac13R\,g_{\rho[\mu}g_{\nu]\sigma}$$<p>10 componenti a Ricci, 10 a Weyl: insieme le 20 di Riemann.</p></div>
+<div class="conto"><h3>Conto svolto: la sfera di raggio 1</h3><p>$R_{\theta\theta}=1$ e $R_{\varphi\varphi}=\sin^2\theta$, cioè $R_{ij}=g_{ij}$. Lo scalare è $R=1+1=2$, il doppio della curvatura di Gauss. Per il piano iperbolico $R=-2$.</p></div>
+</div></div></div>
+
+<div class="band les" id="bianchi"><div class="in"><h2>Regola 15. Il bordo di un bordo è zero</h2><figure data-f="bianchi"></figure><div class="txt">
+<p>Prendi un cubetto e fai fare a una freccia il giro di ogni faccia. Ogni spigolo viene percorso due volte, una per verso, quindi tutto si cancella. Scritto con Riemann:</p>
+$$\nabla_\lambda R_{\rho\sigma\mu\nu}+\nabla_\mu R_{\rho\sigma\nu\lambda}+\nabla_\nu R_{\rho\sigma\lambda\mu}=0$$
+<p>Sono le <b>identità di Bianchi</b>. Non sono una legge fisica: valgono per qualunque geometria.</p>
+<div class="fis"><h3>Che cosa significa</h3><p>È il motivo per cui la gravità non può creare energia dal nulla: la geometria ha una conservazione incorporata, e la materia deve rispettarla.</p></div>
+<div class="uni"><h3>Contrarre due volte</h3><p>Moltiplichiamo per $g^{\rho\mu}$, poi per $g^{\sigma\lambda}$. La metrica attraversa le derivate, e resta</p>
+$$\begin{gathered}\nabla^\sigma R_{\sigma\nu}-\nabla_\nu R+\nabla^\rho R_{\rho\nu}=0\\\Rightarrow\ \nabla^\mu\!\left(R_{\mu\nu}-\tfrac12g_{\mu\nu}R\right)=0\end{gathered}$$</div>
+<p>La combinazione fra parentesi è il <b>tensore di Einstein</b>:</p>
+$$G_{\mu\nu}=R_{\mu\nu}-\tfrac12R\,g_{\mu\nu},\qquad\nabla^\mu G_{\mu\nu}=0$$
+<p>È un pezzo di pura geometria che si conserva da solo, proprio come l'energia. Manca un solo passo: <a href="#equazioni">metterli uguali</a>.</p>
+</div></div></div>
+
+<div class="band" id="regole"><div class="in"><h2>Tutte le regole, in ordine</h2><div class="reg">
+<div><b>Vettore</b>$\vec v=v^ie_i$</div><div><b>Contrazione</b>$\omega_iv^i$ è uguale per tutti</div><div><b>Trasformazione</b>$T'^i{}_j=\frac{\partial x'^i}{\partial x^k}\frac{\partial x^l}{\partial x'^j}T^k{}_l$</div><div><b>Metrica</b>$ds^2=g_{ij}dx^idx^j$</div><div><b>Alzare e abbassare</b>$v_i=g_{ij}v^j$</div><div><b>Tre forme</b>$T_{ij}=g_{ik}T^k{}_j,\ T^{ij}=T^i{}_kg^{kj}$</div><div><b>Traccia</b>$T^i{}_i=g^{ij}T_{ij}$</div><div><b>Levi-Civita</b>$\varepsilon_{ijk}=\sqrt{|g|}\,[ijk]$</div><div><b>Christoffel</b>$\partial_je_k=\Gamma^i{}_{jk}e_i$</div><div><b>Dalla metrica</b>$\Gamma^k{}_{ij}=\tfrac12g^{kl}(\partial_ig_{jl}+\partial_jg_{il}-\partial_lg_{ij})$</div><div><b>Derivata covariante</b>$\nabla_jv^i=\partial_jv^i+\Gamma^i{}_{jk}v^k$</div><div><b>Con l'indice in basso</b>$\nabla_jw_i=\partial_jw_i-\Gamma^k{}_{ji}w_k$</div><div><b>Divergenza</b>$\nabla_iv^i=\frac1{\sqrt{|g|}}\partial_i(\sqrt{|g|}v^i)$</div><div><b>Geodetica</b>$u^j\nabla_ju^i=0$</div><div><b>Riemann</b>$[\nabla_\mu,\nabla_\nu]v^\rho=R^\rho{}_{\sigma\mu\nu}v^\sigma$</div><div><b>Ricci e scalare</b>$R_{\mu\nu}=R^\alpha{}_{\mu\alpha\nu},\ R=R^\mu{}_\mu$</div><div><b>Einstein</b>$\nabla^\mu(R_{\mu\nu}-\tfrac12Rg_{\mu\nu})=0$</div>
+</div><p style="margin-top:28px"><a href="#equazioni">Vai alle equazioni di campo</a></p></div></div>
+</section>
+
+<section id="generale" hidden>
+<div class="band open"><div class="in"><div><h1>Relatività generale</h1><p>La gravità non è una forza che tira: è la forma dello spaziotempo. La materia dice alla geometria come curvarsi, la geometria dice alla materia come muoversi (la frase è di John Wheeler). Qui usiamo i tensori della parte precedente e il segno $(-,+,+,+)$.</p></div>
+<ol><li><a href="#ascensore">L'ascensore di Einstein</a></li><li><a href="#marea">La marea</a></li><li><a href="#equazioni">Le equazioni di campo</a></li><li><a href="#killing">Simmetrie e quantità conservate</a></li><li><a href="#orbite">Schwarzschild e le orbite</a></li><li><a href="#luce">La luce che si piega</a></li><li><a href="#coni">L'orizzonte</a></li><li><a href="#kerr">Kerr, il buco nero che gira</a></li><li><a href="#onde">Le onde gravitazionali</a></li><li><a href="#universo">L'universo</a></li></ol></div></div>
+
+<div class="band les" id="ascensore"><div class="in"><h2>Chi cade non sente il proprio peso</h2><figure data-f="ascensore"></figure><div class="txt">
+<p>Chiuso in una cabina senza finestre, senti i piedi premere sul pavimento. Sei fermo sulla Terra o su un razzo che accelera nel vuoto? Nessun esperimento fatto dentro una cabina abbastanza piccola può dirtelo. È il <b>principio di equivalenza</b>.</p>
+<p>La conseguenza arriva subito. Un raggio di luce attraversa la cabina che accelera: da fuori va dritto, ma il pavimento gli sale incontro, quindi da dentro si vede curvo. Se accelerazione e gravità sono indistinguibili, <b>anche la gravità piega la luce</b>.</p>
+<h3>E gli orologi</h3>
+<p>Manda un lampo dal pavimento al soffitto, alto $H$. Mentre la luce sale il soffitto ha preso velocità $gH/c$, e la riceve più rossa:</p>
+$$\frac{\Delta\nu}{\nu}=-\frac{gH}{c^2}$$
+<p>Meno oscillazioni al secondo, con lo stesso numero di creste in viaggio: in basso il tempo scorre più piano.</p>
+<div class="conto"><h3>Conto svolto</h3><p>Nella torre di Harvard, alta 22,5 m, Pound e Rebka misurarono $gH/c^2=\dfrac{9{,}81\cdot22{,}5}{(3{,}00\cdot10^8)^2}\approx2{,}5\cdot10^{-15}$.</p></div>
+<p>La cabina però deve essere piccola. Che cosa succede se è grande lo vediamo subito.</p>
+</div></div></div>
+
+<div class="band les" id="marea"><div class="in"><h2>La gravità che non si può cancellare</h2><figure data-f="nube"></figure><div class="txt">
+<p>In caduta libera la gravità sparisce, ma solo in una cabina piccola. Una nube di granelli grande si deforma: si allunga verso il pianeta e si stringe di lato. È la <b>marea</b>, ed è la parte della gravità che nessun ascensore può togliere.</p>
+<p>Nella teoria di Newton due granelli separati da $\vec\xi$, a distanza $r$ da una massa $M$, accelerano l'uno rispetto all'altro così:</p>
+$$\ddot\xi_\parallel=+\frac{2GM}{r^3}\,\xi_\parallel,\qquad \ddot\xi_\perp=-\frac{GM}{r^3}\,\xi_\perp$$
+<p>In relatività generale è l'equazione di deviazione geodetica incontrata con le due mele. La tabella delle maree $E_{ij}=\partial_i\partial_j\Phi$ è, per campi deboli, un pezzo di Riemann: $E_{ij}=c^2R_{0i0j}$.</p>
+<h3>Il passo verso le equazioni</h3>
+<p>Sommiamo i tre numeri della marea: $-2+1+1=0$. Nel vuoto la nube cambia forma ma all'inizio non volume. Quella somma è la traccia, cioè Ricci: $\nabla^2\Phi=c^2R_{00}$. Dentro la materia Newton dice $\nabla^2\Phi=4\pi G\rho$. Mettendo insieme le due righe:</p>
+$$R_{00}=\frac{4\pi G}{c^2}\,\rho$$
+<p>La geometria da una parte, la materia dall'altra. Resta da scriverlo in una forma che valga per tutti gli osservatori.</p>
+<div class="conto"><h3>Conto svolto</h3><p>Fra la testa e i piedi, $\xi\approx1{,}7$ m sulla superficie della Terra: $2GM\xi/r^3\approx5\cdot10^{-6}$ m/s². All'orizzonte di un buco nero di 10 Soli sono circa $1{,}8\cdot10^8$ m/s².</p></div>
+</div></div></div>
+
+<div class="band les" id="equazioni"><div class="in"><h2>A sinistra la geometria, a destra la materia</h2><figure data-f="materia"></figure><div class="txt">
+$$R_{\mu\nu}-\tfrac12R\,g_{\mu\nu}+\Lambda g_{\mu\nu}=\frac{8\pi G}{c^4}\,T_{\mu\nu}$$
+<p>A sinistra curvatura, a destra il <b>tensore energia-impulso</b>: densità di energia, flussi, pressioni e sforzi, tutto ciò che pesa. $\Lambda$ è la costante cosmologica. Muoviti rispetto alla materia e guarda i numeri mescolarsi: il tensore è lo stesso.</p>
+<div class="fis"><h3>Che cosa significa</h3><p>A sinistra c'è la geometria, cioè come cadono le cose. A destra c'è la materia, cioè che cosa le fa cadere. Il numero $8\pi G/c^4\approx2\cdot10^{-43}$ in unità SI è minuscolo: lo spaziotempo è rigidissimo, serve una stella intera per piegarlo un poco.</p></div>
+<h3>Ci si arriva in quattro passi</h3>
+<p><b>Newton.</b> La gravità obbedisce a $\nabla^2\Phi=4\pi G\rho$: derivate seconde del potenziale a sinistra, materia a destra. Nel limite debole $g_{00}=-(1+2\Phi/c^2)$, quindi a sinistra serve qualcosa con le derivate seconde della metrica: la curvatura.</p>
+<p><b>La sorgente.</b> $\rho c^2$ da sola dipende da chi guarda. È la casella $T_{00}$ di un tensore simmetrico, quindi a destra va tutto $T_{\mu\nu}$. Energia e quantità di moto si conservano: $\nabla^\mu T_{\mu\nu}=0$.</p>
+<p><b>Il primo tentativo.</b> $R_{\mu\nu}=\kappa T_{\mu\nu}$. Einstein lo provò nel novembre 1915, e non funziona: la divergenza di Ricci in generale non è zero.</p>
+<p><b>Quello giusto.</b> Le <a href="#bianchi">identità di Bianchi</a> dicono quale combinazione si conserva da sola: $G_{\mu\nu}=R_{\mu\nu}-\tfrac12Rg_{\mu\nu}$. Dunque $G_{\mu\nu}=\kappa T_{\mu\nu}$. Si può aggiungere solo $\Lambda g_{\mu\nu}$, perché $\nabla g=0$.</p>
+<div class="uni"><h3>Quanto vale κ</h3><p>Si prende la traccia: $-R=\kappa T$, e si riscrive $R_{\mu\nu}=\kappa\left(T_{\mu\nu}-\tfrac12Tg_{\mu\nu}\right)$. Per polvere ferma $T_{00}=\rho c^2$ e $T=-\rho c^2$, quindi $R_{00}=\tfrac12\kappa\rho c^2$. In campo debole $R_{00}\approx\nabla^2\Phi/c^2=4\pi G\rho/c^2$. Confrontando, $\kappa=8\pi G/c^4$.</p><p class="dim">Attenzione se confronti con Weinberg: definisce Ricci con il segno opposto e scrive $-8\pi G$. <a href="#libri">Le convenzioni dei libri</a>.</p>
+<h3>La via di Hilbert</h3><p>Le stesse equazioni nascono chiedendo che sia stazionaria l'azione più semplice possibile:</p>$$S=\int\left[\frac{c^4}{16\pi G}(R-2\Lambda)+\mathcal L_{\rm materia}\right]\sqrt{-g}\;d^4x$$<p>Sono 10 equazioni distinte, alle derivate seconde e non lineari. Le quattro identità $\nabla^\mu G_{\mu\nu}=0$ ne lasciano 6 davvero indipendenti: le altre 4 libertà sono la scelta delle coordinate.</p></div>
+<h3>In parole povere</h3>
+<p>Per una palla di polvere piccola, ferma, dentro la materia, le dieci equazioni equivalgono a una frase sola, valida in ogni sistema in caduta libera:</p>
+$$\frac{\ddot V}{V}=-4\pi G\left(\rho+\frac{P_x+P_y+P_z}{c^2}\right)$$
+<p>Anche la pressione attira. Nel vuoto il volume all'inizio non cambia: $R_{\mu\nu}=0$.</p>
+</div></div></div>
+
+<div class="band les" id="killing"><div class="in"><h2>Ogni simmetria conserva qualcosa</h2><figure data-f="killing"></figure><div class="txt">
+<p>Una pallina va sempre dritta su una collina rotonda. La strada piega, ma c'è un numero che non cambia mai: la quantità di giro attorno alla cima. Poi schiaccia la collina con il cursore. Il numero comincia a cambiare. La conservazione veniva dalla forma, non dalla pallina.</p>
+<h3>Quando uno spazio è simmetrico</h3>
+<p>Il modo più semplice di accorgersene: la metrica non dipende da una coordinata, per esempio $\varphi$. Allora ci si può spostare lungo $\varphi$ senza che cambi niente. La freccia che indica quello spostamento, $\xi=\partial_\varphi$, si chiama <b>vettore di Killing</b>. In coordinate qualunque la condizione è</p>
+$$\nabla_\mu\xi_\nu+\nabla_\nu\xi_\mu=0$$
+<p>La parte simmetrica di $\nabla\xi$ dice quanto il flusso allunga le distanze. Se è zero, chi si lascia trasportare non viene deformato.</p>
+<h3>La quantità che si conserva</h3>
+$$\frac{d}{d\lambda}(\xi_\nu u^\nu)=u^\mu\nabla_\mu(\xi_\nu u^\nu)$$$$=\underbrace{u^\mu u^\nu\nabla_\mu\xi_\nu}_{\text{solo la parte simmetrica: }0}+\;\xi_\nu\underbrace{u^\mu\nabla_\mu u^\nu}_{\text{geodetica: }0}=0$$
+<p>Due righe, e il risultato vale per ogni geodetica e ogni simmetria. È il teorema di Noether per chi cade libero.</p>
+<div class="conto"><h3>Conto svolto: girare nel piano</h3><p>In polari $\xi^i=(0,1)$, quindi $\xi_i=(0,r^2)$. Allora</p><p>$\nabla_r\xi_\theta=\partial_rr^2-\Gamma^\theta{}_{r\theta}\,r^2=2r-r=r$</p><p>$\nabla_\theta\xi_r=0-\Gamma^\theta{}_{\theta r}\,r^2=-r$</p><p>Somma zero: è di Killing. Quello che si conserva è $\xi_iu^i=r^2\dot\theta$, il momento angolare. È il vortice della <a href="#nabla">regola 10</a>.</p></div>
+<h3>Attorno a una massa</h3>
+<p>La metrica di Schwarzschild, che incontri nella prossima tappa, non dipende da $t$ né da $\varphi$. Due simmetrie, due costanti, per unità di massa e sul piano $\theta=\pi/2$:</p>
+$$E=\left(1-\frac{r_s}r\right)c^2\,\frac{dt}{d\tau},\qquad L=r^2\,\frac{d\varphi}{d\tau}$$
+<p>Bastano per trovare tutte le orbite senza risolvere le equazioni delle geodetiche.</p>
+<h3>Quante simmetrie può avere uno spazio</h3>
+<p>Al massimo $\frac{n(n+1)}2$, con $n$ dimensioni: 3 per le superfici, 10 per lo spaziotempo.</p>
+<table><tr><th>Spazio</th><th>Simmetrie</th><th>Quali</th></tr><tr><td>piano</td><td>3</td><td>due traslazioni, una rotazione</td></tr><tr><td>sfera</td><td>3</td><td>tre rotazioni</td></tr><tr><td>Minkowski</td><td>10</td><td>il gruppo di Poincaré</td></tr><tr><td>universo in espansione</td><td>6</td><td>tre traslazioni, tre rotazioni; non il tempo</td></tr><tr><td>Schwarzschild</td><td>4</td><td>tempo, tre rotazioni</td></tr><tr><td>Kerr</td><td>2</td><td>tempo, un giro attorno all'asse</td></tr></table>
+<div class="fis"><h3>Che cosa significa</h3><p>In un universo che si espande manca la simmetria nel tempo, e infatti l'energia della luce non si conserva: i fotoni arrossano. Dove invece c'è una simmetria, c'è una legge di conservazione. Vicino a Kerr ne restano due, più una nascosta scoperta da Carter nel 1968, un tensore $K_{\mu\nu}$ con $\nabla_{(\lambda}K_{\mu\nu)}=0$: per questo anche lì le orbite si calcolano.</p></div>
+</div></div></div>
+
+<div class="band les" id="orbite"><div class="in"><h2>Orbite che non si chiudono</h2><figure data-f="orbita"></figure><div class="txt">
+<p>Fuori da una massa sferica la soluzione è una sola. La trovò Karl Schwarzschild poche settimane dopo le equazioni:</p>
+$$g_{\mu\nu}=\begin{pmatrix}-\left(1-\frac{r_s}r\right)&0&0&0\\0&\frac1{1-r_s/r}&0&0\\0&0&r^2&0\\0&0&0&r^2\sin^2\theta\end{pmatrix}$$
+<p>nelle coordinate $(ct,r,\theta,\varphi)$, con $r_s=2GM/c^2$. Per il Sole sono 2,95 km, per la Terra 8,9 millimetri. <a href="#sol-schwarzschild">Qui trovi come si ricava</a>.</p>
+<p>Una fetta di spazio attorno alla massa ha la forma di un imbuto, $z=2\sqrt{r_s(r-r_s)}$. Non è «il motivo» per cui si cade: quello sta soprattutto nella parte temporale della metrica. <button data-apri="imbuto">Apri l'imbuto in una finestra</button></p>
+<h3>Il potenziale efficace</h3><p>La metrica non dipende da $t$ e $\varphi$, quindi <a href="#killing">energia $E$ e momento angolare $L$</a> restano costanti lungo l'orbita. Sostituiti in $u_\mu u^\mu=-c^2$ lasciano una sola equazione, per $r$:</p>
+$$\dot r^2+V(r)=\frac{E^2}{c^2},\qquad V=c^2\left(1-\frac{r_s}{r}\right)\left(1+\frac{L^2}{c^2r^2}\right)$$
+<p>Sviluppando il prodotto compaiono i termini di Newton più uno nuovo, $-r_sL^2/r^3$. Vicino al centro vince lui: la barriera centrifuga cede e si cade. Più lontano fa ruotare l'ellisse, e nasce la rosetta.</p>
+<div class="conto"><h3>Conto svolto: l'ultima orbita stabile</h3><p>Con $c=r_s=1$, $V'=0$ dà $r^2-2L^2r+3L^2=0$, cioè $r=L^2\pm L\sqrt{L^2-3}$. Le due soluzioni si fondono per $L^2=3$: allora $r=3$, cioè $3r_s$. Più dentro non c'è orbita circolare stabile, ed è lì che finisce il disco del viaggio.</p></div>
+</div></div></div>
+
+<div class="band les" id="luce"><div class="in"><h2>La luce che si piega</h2><figure data-f="luce"></figure><div class="txt">
+<h3>Perché si piega, se non ha massa?</h3><p>Perché la gravità non tira le masse: curva lo spaziotempo, e la luce va dritta in uno spaziotempo curvo. Una forza ha bisogno di qualcosa su cui agire, una geometria no. Era già nel principio di equivalenza: nell'<a href="#ascensore">ascensore</a> il raggio si piega senza che nessuno lo tocchi.</p><p>Per la luce $ds^2=0$. Con $u=1/r$ la sua traiettoria obbedisce a</p>
+$$\frac{d^2u}{d\varphi^2}+u=\tfrac32\,r_s\,u^2$$
+<p>Senza il termine di destra la soluzione è una retta. Con quello, un raggio che passa lontano, a distanza $b$, piega di</p>
+$$\alpha\approx\frac{2r_s}{b}=\frac{4GM}{c^2b}$$
+<p>È il doppio di quanto darebbe la gravità di Newton: metà viene dal tempo, metà dallo spazio curvo.</p>
+<h3>Il bordo dell'ombra</h3>
+<p>Sotto un valore critico la luce non esce più. L'orbita circolare della luce sta a $r=\tfrac32r_s$, è instabile, e corrisponde a</p>
+$$b_c=\frac{3\sqrt3}{2}\,r_s\approx2{,}598\,r_s$$
+<p>Porta il raggio chiaro appena sopra: gira più volte prima di andarsene. Per questo l'ombra di un buco nero appare 2,6 volte più larga del suo orizzonte.</p>
+</div></div></div>
+
+<div class="band les" id="coni"><div class="in"><h2>Dentro, il centro è nel futuro</h2><figure data-f="coni"></figure><div class="txt">
+<p>In ogni evento il cono di luce contiene tutto ciò che puoi raggiungere. Vicino al buco nero i coni cambiano. Come cambiano dipende dalle coordinate: provale entrambe.</p>
+<p>Nelle coordinate di <b>Schwarzschild</b> i coni si stringono fino a chiudersi: sembra che nulla arrivi mai all'orizzonte. È un difetto della mappa, come i poli del planisfero.</p>
+<p>In quelle di <b>Eddington</b>, che seguono la luce in caduta, i coni si inclinano e basta. A $r=r_s$ il lato esterno è verticale: la luce che punta fuori resta ferma lì. Più dentro anche quel lato va verso il centro.</p>
+$$\left.\frac{dr}{d\bar t}\right|_{\text{entra}}=-c,\qquad\left.\frac{dr}{d\bar t}\right|_{\text{esce}}=c\,\frac{r-r_s}{r+r_s}$$
+<h3>Quale singolarità è vera</h3>
+<p>Per distinguere si usa uno scalare, uguale in ogni coordinata. Quello di Kretschmann vale</p>
+$$R_{\alpha\beta\gamma\delta}R^{\alpha\beta\gamma\delta}=\frac{12\,r_s^2}{r^6}$$
+<p>All'orizzonte è finito, $12/r_s^4$: chi cade non nota nulla di speciale. A $r=0$ diverge, e lì la teoria smette di dare risposte.</p>
+</div></div></div>
+
+<div class="band les" id="kerr"><div class="in"><h2>Il buco nero che trascina lo spazio</h2><figure data-f="raggikerr"></figure><div class="txt">
+<p>Le stelle ruotano, e i buchi neri che ne nascono anche. La soluzione con rotazione arrivò solo nel 1963, da Roy Kerr. Bastano due numeri: la massa $M$ e il momento angolare, espresso da $a$ fra 0 e $M$ (qui $G=c=1$).</p>
+$$\begin{aligned}r_+&=M+\sqrt{M^2-a^2}\\r_{\text{ergo}}(\theta)&=M+\sqrt{M^2-a^2\cos^2\theta}\end{aligned}$$
+<p>Fra le due superfici c'è l'<b>ergosfera</b>: lì restare fermi è impossibile, anche la luce è portata in giro. Nella metrica è il termine misto $g_{t\varphi}=-2Ma\sin^2\!\theta\,r/\Sigma$, con $\Sigma=r^2+a^2\cos^2\theta$, che mescola tempo e rotazione.</p>
+<p><button data-apri="kerr">Apri la sezione di Kerr</button></p><p>Guarda i raggi: quelli che passano nel verso della rotazione sfuggono anche da molto vicino, gli altri vengono catturati da lontano. L'ombra diventa asimmetrica.</p>
+<h3>Energia dal buco nero</h3>
+<p>L'orbita stabile più interna, da $6M$, scende verso $M$ se si gira nello stesso verso. La materia che ci arriva libera fino al 42% della sua energia a riposo, contro lo 0,7% della fusione dell'idrogeno. Per questo i quasar brillano più di intere galassie.</p>
+</div></div></div>
+
+<div class="band les" id="onde"><div class="in"><h2>Lo spaziotempo che suona</h2><figure data-f="chirp"></figure><div class="txt">
+<p>Lontano dalle sorgenti la metrica è quasi piatta, $g_{\mu\nu}=\eta_{\mu\nu}+h_{\mu\nu}$ con $h$ piccolissimo. Le equazioni di Einstein nel vuoto diventano un'equazione delle onde:</p>
+$$\Box\,\bar h_{\mu\nu}=0$$
+<p>Viaggiano a <i>c</i>, sono trasversali e hanno due polarizzazioni, «più» e «per». Una palla di polvere si allunga e si stringe a turno, come vedi qui: <button data-apri="onda">Apri le due polarizzazioni</button></p>
+<h3>Il cinguettio</h3>
+<p>Due buchi neri che si girano intorno perdono energia in onde, si avvicinano, accelerano. La frequenza sale con una legge precisa:</p>
+$$f(\tau)=\frac1\pi\left(\frac{5}{256\,\tau}\right)^{3/8}\left(\frac{G\mathcal M}{c^3}\right)^{-5/8}$$
+<p>$\tau$ è il tempo che manca alla fusione e $\mathcal M=\dfrac{(m_1m_2)^{3/5}}{(m_1+m_2)^{1/5}}$ la massa di chirp. Da come sale la nota si ricava la massa. Premi «Ascolta»: le frequenze sono quelle reali, perché cadono proprio nell'intervallo dell'udito.</p>
+<div class="conto"><h3>Conto svolto</h3><p>GW150914, circa 36 e 29 Soli: $\mathcal M=\dfrac{(1044)^{0{,}6}}{65^{0{,}2}}\approx28$ Soli. I bracci di LIGO, lunghi 4 km, cambiarono di circa $10^{-21}\cdot4000\approx4\cdot10^{-18}$ m, meno di un centesimo di un protone.</p></div>
+</div></div></div>
+
+<div class="band les" id="universo"><div class="in"><h2>L'universo intero è una soluzione</h2><figure data-f="universo"></figure><div class="txt">
+<p>Su grandi scale la materia è distribuita in modo uniforme. Allora la metrica ha una sola funzione da trovare, il fattore di scala $a(t)$:</p>
+$$ds^2=-c^2dt^2+a(t)^2\left(\frac{dr^2}{1-kr^2}+r^2d\Omega^2\right)$$
+<p>Le equazioni di Einstein si riducono a quella di Friedmann:</p>
+$$\left(\frac{\dot a}{a}\right)^2=H_0^2\left(\frac{\Omega_m}{a^3}+\frac{\Omega_k}{a^2}+\Omega_\Lambda\right),\quad\Omega_k=1-\Omega_m-\Omega_\Lambda$$
+<p>Le galassie non volano via da un centro: è la distanza fra loro che cresce. La luce si allunga con lo spazio, e il suo arrossamento misura quanto era piccolo l'universo quando partì: $1+z=1/a$.</p>
+<p>Con i valori misurati, circa 0,31 di materia e 0,69 di energia oscura, l'espansione ha smesso di rallentare circa 6 miliardi di anni fa. Prova a togliere $\Lambda$ e a esagerare con la materia: tutto torna indietro.</p>
+<div class="conto"><h3>Conto svolto: quando comincia ad accelerare</h3><p>$\ddot a\propto-\dfrac{\Omega_m}{2a^2}+\Omega_\Lambda a=0$ dà $a^3=\dfrac{\Omega_m}{2\Omega_\Lambda}=\dfrac{0{,}31}{1{,}38}$, cioè $a\approx0{,}61$: l'universo era al 61% della grandezza di oggi.</p></div>
+</div></div></div>
+</section>
+
+<section id="stelle" hidden>
+<div class="band open"><div class="in"><div><h1>Vita e morte delle stelle</h1><p>Una stella è una gara fra la gravità, che stringe, e la pressione, che resiste. La fusione compra tempo trasformando massa in energia. Quando il combustibile finisce, decide la relatività.</p></div>
+<ol><li><a href="#nascita">La nascita</a></li><li><a href="#fusione">Dall'idrogeno all'elio</a></li><li><a href="#elementi">Dall'elio al ferro</a></li><li><a href="#vita">Una vita intera</a></li><li><a href="#morte">Nane, neutroni, buchi neri</a></li><li><a href="#collasso">Il collasso visto da fuori e da dentro</a></li></ol></div></div>
+
+<div class="band les" id="nascita"><div class="in"><h2>Una nube cade su sé stessa</h2><figure data-f="nascita"></figure><div class="txt">
+<p>Una nube di idrogeno freddo resiste alla gravità finché l'agitazione delle molecole basta a sostenerla. Se è troppo massiccia, o troppo fredda, crolla. Il confine è la <b>massa di Jeans</b>:</p>
+$$M_J=\left(\frac{5k_BT}{G\mu m_H}\right)^{3/2}\left(\frac{3}{4\pi\rho}\right)^{1/2}$$
+<p>Il tempo del crollo dipende solo dalla densità:</p>$$t_{\rm ff}=\sqrt{\frac{3\pi}{32\,G\rho}}$$
+<p>Cadendo, la nube conserva il momento angolare e si appiattisce in un disco, dove nasceranno i pianeti. Il centro si scalda: il gas perde energia gravitazionale, metà diventa luce, metà calore (<b>teorema del viriale</b>, $2K+U=0$). A circa dieci milioni di gradi si accende la fusione.</p>
+<div class="uni"><h3>Da dove viene la massa di Jeans</h3><p>Sfera uniforme: $U=-\dfrac{3GM^2}{5R}$ e $K=\dfrac{3Mk_BT}{2\mu m_H}$. Crolla se $2K\lt|U|$, cioè $\dfrac{5k_BT}{\mu m_H}\lt\dfrac{GM}{R}$. Si sostituisce $R=(3M/4\pi\rho)^{1/3}$ e si ricava $M$.</p></div>
+<div class="conto"><h3>Conto svolto</h3><p>$T=10$ K, $10^4$ molecole per cm³, $\mu=2{,}3$: $\rho=3{,}8\cdot10^{-17}$ kg/m³, $M_J\approx5{,}5$ Soli, $t_{\rm ff}\approx340\,000$ anni.</p></div>
+</div></div></div>
+
+<div class="band les" id="fusione"><div class="in"><h2>Dall'idrogeno all'elio</h2><figure data-f="fusione"></figure><div class="txt">
+<p>Nel Sole quattro protoni diventano un nucleo di elio-4, in tre passi. È la catena protone-protone:</p>
+$$\begin{aligned}{}^1\mathrm H+{}^1\mathrm H&\to{}^2\mathrm H+e^++\nu_e&&1{,}44\text{ MeV}\\{}^2\mathrm H+{}^1\mathrm H&\to{}^3\mathrm{He}+\gamma&&5{,}49\text{ MeV}\\{}^3\mathrm{He}+{}^3\mathrm{He}&\to{}^4\mathrm{He}+2\,{}^1\mathrm H&&12{,}86\text{ MeV}\end{aligned}$$
+<p class="dim">Il primo valore comprende l'annichilazione del positrone con un elettrone.</p>
+<h3>E l'elio-2?</h3>
+<p>Due protoni che si toccano formano davvero un ${}^2\mathrm{He}$, ma non sta insieme: si spezza subito. Solo in casi rarissimi, mentre sono vicini, uno dei due diventa neutrone per interazione debole, e resta il deuterio ${}^2\mathrm H$. Un protone nel cuore del Sole aspetta in media miliardi di anni. È questa lentezza che tiene acceso il Sole così a lungo.</p>
+<h3>Dove va la massa</h3>
+$$4\,{}^1\mathrm H\to{}^4\mathrm{He}:\quad\Delta m\,c^2=26{,}73\text{ MeV},\qquad\frac{\Delta m}{m}\approx0{,}7\%$$
+<div class="conto"><h3>Conto svolto: quanto dimagrisce il Sole</h3><p>$L=3{,}83\cdot10^{26}$ W, quindi $\dot m=L/c^2=4{,}3\cdot10^9$ kg al secondo.</p><p>Se fonde il 10% della massa: $t\approx\dfrac{0{,}1\cdot0{,}007\,Mc^2}{L}\approx3{,}3\cdot10^{17}$ s, cioè 10 miliardi di anni.</p></div>
+<p>Per superare la repulsione elettrica servirebbero temperature mille volte più alte: i protoni passano per <b>effetto tunnel</b>, con probabilità $e^{-\sqrt{E_G/E}}$. Stelle sopra 1,3 Soli usano un'altra strada, il ciclo CNO, con lo stesso bilancio finale.</p>
+</div></div></div>
+
+<div class="band les" id="elementi"><div class="in"><h2>Dall'elio al ferro, e poi basta</h2><figure data-f="legame"></figure><div class="txt">
+<p>La curva mostra quanto è legato ogni nucleone. Fondere conviene finché si sale. In cima ci sono ferro e nichel: oltre, la fusione costa energia invece di darne.</p>
+$$B=\left[Zm_p+Nm_n-m_{\rm nucleo}\right]c^2$$
+<p>Una stella di 25 Soli brucia un elemento dopo l'altro, sempre più in fretta. I tempi sono indicativi:</p>
+<div class="fasi" id="fasi"></div>
+<p>L'elio brucia con il processo tre alfa. Funziona solo perché il carbonio ha uno stato eccitato all'energia giusta, che Fred Hoyle previde prima che fosse misurato: senza, non ci sarebbe il carbonio di cui siamo fatti.</p>
+<p>Gli elementi più pesanti del ferro nascono catturando neutroni, nelle giganti rosse, nelle supernove e nelle fusioni di stelle di neutroni.</p>
+</div></div></div>
+
+<div class="band les" id="vita"><div class="in"><h2>Una vita intera, scelta la massa</h2><figure data-f="vita"></figure><div class="txt">
+<p>La massa alla nascita decide quasi tutto. Più una stella è pesante, più deve bruciare per reggersi, e meno vive:</p>
+$$\frac{L}{L_\odot}\approx\left(\frac{M}{M_\odot}\right)^{3{,}5},\qquad t\approx10^{10}\text{ anni}\left(\frac{M}{M_\odot}\right)^{-2{,}5}$$
+<p>L'equilibrio, strato per strato, è</p>$$\frac{dP}{dr}=-\frac{G\,m(r)\,\rho}{r^2},\qquad L=4\pi R^2\sigma T^4$$
+<p>Nel riquadro c'è il <b>diagramma di Hertzsprung-Russell</b>: temperatura in orizzontale (il caldo a sinistra), luminosità in verticale. Guarda la stella spostarsi mentre invecchia.</p>
+<p>Sotto circa 8 Soli la fine è quieta: gigante rossa, nebulosa planetaria, nana bianca. Sopra, il nucleo di ferro crolla e la stella esplode. Le soglie fra stella di neutroni e buco nero dipendono anche dalla composizione e dalla rotazione: qui sono indicative.</p>
+</div></div></div>
+
+<div class="band les" id="morte"><div class="in"><h2>Tre modi di resistere, e poi nessuno</h2><figure data-f="morte"></figure><div class="txt">
+<p>Finita la fusione, resta la meccanica quantistica: due elettroni non possono stare nello stesso stato, e schiacciandoli acquistano velocità. È la <b>pressione di degenerazione</b>, che non ha bisogno di calore. Regge la nana bianca:</p>$$P\propto\rho^{5/3}\quad\Rightarrow\quad R\propto M^{-1/3}$$
+<p>Più massa, più piccola. Ma quando gli elettroni si avvicinano a <i>c</i> la pressione cresce solo come $\rho^{4/3}$, esattamente come la gravità. Da lì non c'è più equilibrio. È il <b>limite di Chandrasekhar</b>:</p>
+$$M_{\rm Ch}\approx\frac{3{,}1}{(\mu_em_H)^2}\left(\frac{\hbar c}{G}\right)^{3/2}\approx1{,}4\,M_\odot$$
+<p>Ci sono dentro $\hbar$, $c$ e $G$ insieme.</p>
+<p>Oltre, gli elettroni entrano nei protoni, $p+e^-\to n+\nu_e$, e il nucleo crolla in meno di un secondo fino a una <b>stella di neutroni</b> di circa 12 km. Si liberano circa $3\cdot10^{46}$ J, il 99% in neutrini.</p>
+<div class="uni"><h3>L'equilibrio in relatività generale</h3>$$\frac{dP}{dr}=-\frac{G\left(\rho+P/c^2\right)\left(m+4\pi r^3P/c^2\right)}{r^2\left(1-2Gm/rc^2\right)}$$<p>È l'equazione di Tolman, Oppenheimer e Volkoff. La pressione compare a destra: anche lei pesa, e aumentarla per resistere peggiora le cose. Per questo esiste una massa massima, fra 2 e 3 Soli. Più su c'è solo il buco nero.</p></div>
+</div></div></div>
+
+<div class="band les" id="collasso"><div class="in"><h2>Il collasso visto da fuori e da dentro</h2><figure data-f="collasso"></figure><div class="txt">
+<p>Nel 1939 Oppenheimer e Snyder risolsero il caso più semplice, una palla di polvere senza pressione. La superficie cade come un sasso lanciato in su che ricade, e si scrive con un parametro $\eta$ da 0 a $\pi$:</p>
+$$R=\frac{R_0}2(1+\cos\eta),\qquad\tau=\frac{R_0}{2c}\sqrt{\frac{R_0}{r_s}}\,(\eta+\sin\eta)$$
+<p>Per chi sta sulla superficie tutto finisce in un tempo $\tau$ finito e breve, e l'orizzonte passa senza segnali.</p>
+<p>Da lontano è un'altra storia. Ogni lampo partito vicino all'orizzonte ci mette sempre di più ad arrivare. La stella sembra rallentare e fermarsi, mentre la luce si arrossa e si spegne in fretta:</p>
+$$\frac{\nu_{\rm oss}}{\nu}\sim e^{-t\,c/2r_s}$$
+<p>Per un buco nero di 10 Soli quel tempo, $2r_s/c$, è 0,2 millesimi di secondo. Prima del nome «buco nero» si parlava di <b>stelle congelate</b>.</p>
+<p>Ora puoi <a href="#viaggio">andare a vederlo</a>.</p>
+</div></div></div>
+</section>
+
+<section id="viaggio" hidden>
+<div id="top"><canvas id="view" tabindex="0" aria-label="Il buco nero visto da te. Trascina per guardarti intorno, frecce su e giù per avvicinarti e allontanarti."></canvas>
+<div id="head"><h1>Viaggio nel buco nero</h1></div><p id="sayv" aria-live="polite"></p></div>
+<div id="guidav"><div class="in"><p id="tdice" aria-live="polite"></p><div class="seg" id="tappe"></div><p class="fac" style="max-width:80ch;margin:16px 0 0">Tutto quello che hai imparato è qui dentro. Premi le tappe in ordine e leggi una riga per volta. Le distanze sono in «raggi»: un raggio è la distanza fra il centro e l'orizzonte. Il <b>disco</b> è gas che gira, caldo perché si strofina. Sotto, ogni finestra mostra la stessa scena in un altro modo.</p></div></div>
+<div id="wins"></div>
+<div class="band" style="padding-top:28px"><div class="in">
+<div id="ctl">
+<div><h3>Come viaggi</h3><div class="seg"><button id="m0">Fermo</button><button id="m1">In orbita</button><button id="m2">In caduta</button></div>
+<div class="seg" style="margin-top:8px"><button id="go">Lasciati cadere</button><button id="home">Ricomincia</button></div>
+<label style="margin-top:12px"><span class="row"><span>Velocità del tempo</span><span id="vs"></span></span><input id="speed" type="range" min="-2" max="2" step=".1" value="0"></label></div>
+<div><label><span class="row"><span>Distanza dal centro</span><span id="vr"></span></span><input id="dist" type="range" min="-1.3" max="1.48" step=".002" value="1.08"></label>
+<label><span class="row"><span>Altezza sul disco</span><span id="vi"></span></span><input id="inc" type="range" min="0" max="90" step=".5" value="8"></label>
+<label><span class="row"><span>Campo visivo</span><span id="vf"></span></span><input id="fov" type="range" min="25" max="120" step="1" value="62"></label></div>
+<div><label for="mass">Quale buco nero</label><select id="mass" style="width:100%;margin:4px 0 12px"><option value="10">Stellare, 10 Soli</option><option value="4.3e6">Sagittarius A*, 4,3 milioni di Soli</option><option value="6.5e9" selected>M87*, 6,5 miliardi di Soli</option></select>
+<div class="seg"><button id="disk">Disco</button><button id="dop">Effetto Doppler</button><button id="grid">Griglia del cielo</button></div>
+<h3 style="margin-top:16px">Finestre aperte</h3><div class="seg" id="chips"></div></div>
+</div><div id="num"></div></div></div>
+<div class="band" style="background:var(--blu)"><div class="in"><h2>Quanto è vero</h2><div class="fac txt"><p>L'immagine non è disegnata a mano. Per ogni punto dello schermo la pagina segue un raggio di luce all'indietro, usando le equazioni di Einstein, e vede dove è partito. Anche i cambi di colore e di luminosità del gas sono calcolati.</p><p>Sono scelte grafiche il colore del gas (quello vero brillerebbe soprattutto in luce che non vediamo) e le stelle dello sfondo. Questo buco nero non gira su sé stesso: quello che gira è nella <a href="#kerr">lezione su Kerr</a>.</p><h3>La musica</h3><p>Nasce dall'immagine. Lo schermo è diviso in otto colonne, ognuna è una nota. Più luce c'è in una colonna, più la nota è forte. Più la luce è azzurra, più il suono è brillante. La nota di fondo scende mentre ti avvicini all'orizzonte, perché visto da lontano il tuo tempo rallenta.</p></div><div class="two com">
+<p>Ogni punto dell'immagine è un raggio di luce seguito all'indietro con l'equazione esatta delle orbite della luce nello spazio di Schwarzschild, $u''+u=3Mu^2$. Sono calcolati anche l'aberrazione di chi si muove, lo spostamento dei colori e il disco che gira a velocità relativistica. Se scendi nella parte <a href="#generale">Generale</a> trovi da dove viene ogni formula.</p>
+<p>Sono scelte grafiche la temperatura del disco (quello vero brillerebbe soprattutto nell'ultravioletto e nei raggi X), le striature, le stelle e la luminosità, che si adatta come fa l'occhio. Questo buco nero non ruota: per quello che ruota c'è la <a href="#kerr">lezione su Kerr</a>.</p>
+<p>La musica nasce dall'immagine. Lo schermo è diviso in otto colonne, ognuna è una nota: più luce c'è, più la nota è forte, e più la luce è azzurra, più il timbro è brillante. Il lato del disco che ti viene incontro si sente quindi più forte dell'altro.</p>
+<p>La nota di fondo segue il tuo orologio visto da lontano: scende mentre ti avvicini all'orizzonte e lì tace. Nelle lezioni la musica legge la figura che hai davanti.</p>
+</div></div></div>
+</section>
+
+<section id="officina" hidden><div class="band"><div class="in"><h1>L'officina dei tensori</h1><p>Scrivi una metrica, scegli un punto e ottieni connessione, Riemann, Ricci, scalare ed Einstein. Le derivate sono esatte, non approssimate. Puoi usare <code>sin cos tan sinh cosh exp log sqrt</code>, le potenze con <code>^</code> e i parametri <code>M</code> e <code>a</code>.</p>
+<div class="seg" id="pre"></div><div class="off"><div><h3>Coordinate e punto</h3><div id="ocoo"></div><h3>Metrica <span id="ogt"></span></h3><div id="ogm"></div><p id="oerr" role="alert"></p></div><div id="oout" aria-live="polite"></div></div></div></div></section>
+
+<section id="soluzioni" hidden>
+<div class="band"><div class="in"><h1>Soluzioni svolte</h1><p>Otto problemi veri, passaggio per passaggio. A fianco di ognuno puoi cambiare i dati e rifare il conto.</p></div></div>
+
+<div class="band sol" id="sol-schwarzschild"><div class="in"><h2>Ricavare la metrica di Schwarzschild</h2><ol>
+<li>Cerchiamo la geometria fuori da una sfera ferma: niente dipendenza dal tempo, simmetria sferica. La forma più generale, scegliendo $r$ in modo che la sfera abbia area $4\pi r^2$, è (con $c=1$) $$ds^2=-A(r)\,dt^2+B(r)\,dr^2+r^2(d\theta^2+\sin^2\!\theta\,d\varphi^2)$$ Restano due funzioni da trovare.</li>
+<li>Fuori c'è il vuoto, quindi $R_{\mu\nu}=0$. Calcolando i $\Gamma$ e poi Ricci, le componenti non nulle sono (l'apice è $d/dr$) $$R_{tt}=\frac{A''}{2B}-\frac{A'}{4B}\left(\frac{A'}A+\frac{B'}B\right)+\frac{A'}{rB}$$ $$R_{rr}=-\frac{A''}{2A}+\frac{A'}{4A}\left(\frac{A'}A+\frac{B'}B\right)+\frac{B'}{rB}$$ $$R_{\theta\theta}=1-\frac1B-\frac{r}{2B}\left(\frac{A'}A-\frac{B'}B\right)$$</li>
+<li>Combiniamo le prime due in modo che le derivate seconde si cancellino: $$B\,R_{tt}+A\,R_{rr}=\frac{A'B+AB'}{rB}=0$$ Dunque $(AB)'=0$ e $AB$ è costante. Lontano dalla massa lo spazio è piatto, $A=B=1$, quindi $B=1/A$.</li>
+<li>Sostituiamo in $R_{\theta\theta}=0$: $$1-A-rA'=0\quad\Longrightarrow\quad(rA)'=1\quad\Longrightarrow\quad A=1+\frac kr$$</li>
+<li>La costante $k$ si trova confrontando con Newton. Per campi deboli $g_{tt}=-(1+2\Phi/c^2)$ con $\Phi=-GM/r$, quindi $k=-2GM/c^2=-r_s$. Fine: $$A=1-\frac{r_s}r,\qquad B=\frac1{1-r_s/r}$$</li>
+</ol><aside data-s="rs"></aside></div></div>
+
+<div class="band sol" id="sol-mercurio"><div class="in"><h2>I 43 secondi d'arco di Mercurio</h2><ol>
+<li>Dalla conservazione di $E$ e $L$, con $u=1/r$, l'orbita di un pianeta obbedisce a $$\frac{d^2u}{d\varphi^2}+u=\frac{GM}{L^2}+\frac{3GM}{c^2}u^2$$ L'ultimo termine è la correzione di Einstein.</li>
+<li>Senza correzione la soluzione è l'ellisse $u_0=\dfrac{GM}{L^2}(1+e\cos\varphi)$, che si richiude dopo $2\pi$.</li>
+<li>Inseriamo $u_0$ nel termine piccolo. Di $u_0^2$ conta la parte $2e\cos\varphi$, perché oscilla come la soluzione libera ed entra in risonanza: produce un termine che cresce, $\varphi\sin\varphi$.</li>
+<li>Sommandolo all'ellisse si ottiene, al primo ordine, $$u\approx\frac{GM}{L^2}\left[1+e\cos\big((1-\epsilon)\varphi\big)\right],\qquad\epsilon=\frac{3G^2M^2}{c^2L^2}$$</li>
+<li>Il perielio torna quando $(1-\epsilon)\varphi=2\pi$. L'anticipo per orbita, usando $L^2=GMa(1-e^2)$, è $$\Delta\varphi=2\pi\epsilon=\frac{6\pi GM}{c^2a(1-e^2)}$$</li>
+<li>Per Mercurio $a=5{,}791\cdot10^{10}$ m, $e=0{,}2056$: $\Delta\varphi=5{,}02\cdot10^{-7}$ radianti per orbita. In un secolo sono 415 orbite, quindi 43 secondi d'arco, esattamente quanto mancava ai conti di Newton.</li>
+</ol><aside data-s="mercurio"></aside></div></div>
+
+<div class="band sol" id="sol-luce"><div class="in"><h2>Una stella spostata dal Sole</h2><ol>
+<li>L'equazione della luce è $u''+u=\tfrac32r_su^2$. All'ordine zero è una retta: $u_0=\dfrac{\sin\varphi}b$.</li>
+<li>Mettiamo $u_0$ a destra e cerchiamo la correzione: $$u_1''+u_1=\frac{3r_s}{2b^2}\sin^2\!\varphi\quad\Longrightarrow\quad u_1=\frac{r_s}{2b^2}\left(1+\cos^2\!\varphi\right)$$ Si verifica derivando due volte.</li>
+<li>La luce arriva dall'infinito e ci torna: lì $u=0$. Vicino a $\varphi=0$ poniamo $\varphi=-\delta$, con $\sin\varphi\approx-\delta$ e $\cos\varphi\approx1$: $$-\frac\delta b+\frac{r_s}{b^2}=0\quad\Longrightarrow\quad\delta=\frac{r_s}b$$</li>
+<li>Dall'altra parte succede lo stesso, quindi in totale $\alpha=2\delta=\dfrac{2r_s}b$.</li>
+<li>Al bordo del Sole $b=6{,}96\cdot10^8$ m e $r_s=2953$ m: $\alpha=8{,}49\cdot10^{-6}$ rad, cioè 1,75 secondi d'arco.</li>
+</ol><aside data-s="luce"></aside></div></div>
+
+<div class="band sol" id="sol-gps"><div class="in"><h2>I 38 microsecondi del GPS</h2><ol>
+<li>Un orologio in orbita circolare o fermo in un campo debole batte a un ritmo $$\frac{d\tau}{dt}\approx1-\frac{GM}{c^2r}-\frac{v^2}{2c^2}$$ Il primo termine è la gravità, il secondo la velocità.</li>
+<li>Per il satellite $r=26\,560$ km e $v^2=GM/r$. A terra $r=6371$ km, e la velocità di rotazione è trascurabile.</li>
+<li>Gravità: il satellite sta più in alto, quindi il suo orologio corre. $$\frac{GM}{c^2}\left(\frac1{R}-\frac1r\right)=5{,}29\cdot10^{-10}$$ In un giorno, 86 400 s, sono circa <b>+45,7 µs</b>.</li>
+<li>Velocità: si muove a 3,87 km/s, quindi rallenta. $\dfrac{v^2}{2c^2}=8{,}35\cdot10^{-11}$, cioè circa <b>−7,2 µs</b> al giorno.</li>
+<li>Totale circa +38,5 µs al giorno. La luce in quel tempo fa più di 11 km: senza correzione il navigatore sarebbe inutile entro poche ore.</li>
+</ol><aside data-s="gps"></aside></div></div>
+
+<div class="band sol" id="sol-caduta"><div class="in"><h2>Quanto tempo resta oltre l'orizzonte</h2><ol>
+<li>Cadi da molto lontano, partendo da fermo: $E=mc^2$. Per un moto radiale la metrica di Schwarzschild dà $$\left(\frac{dr}{d\tau}\right)^2=c^2\,\frac{r_s}r$$ È la stessa forma di Newton, ma $\tau$ è il tempo del tuo orologio.</li>
+<li>Separiamo le variabili e integriamo da $r$ fino al centro: $$c\,\tau=\int_0^{r}\sqrt{\frac{r'}{r_s}}\,dr'=\frac23\,\frac{r^{3/2}}{r_s^{1/2}}$$</li>
+<li>Dall'orizzonte, $r=r_s$, resta $\tau=\dfrac{2r_s}{3c}$. È proporzionale alla massa: per un buco nero di 10 Soli sono 66 milionesimi di secondo, per M87* quasi mezza giornata.</li>
+<li>Chi guarda da lontano usa $t$, e per lui $$\frac{dr}{dt}=-c\left(1-\frac{r_s}r\right)\sqrt{\frac{r_s}r}$$ che si annulla all'orizzonte: non ti vedrà mai attraversarlo, solo diventare sempre più rosso e più buio.</li>
+</ol><aside data-s="caduta"></aside></div></div>
+
+<div class="band sol" id="sol-muoni"><div class="in"><h2>I muoni che non dovrebbero arrivare</h2><ol>
+<li>I raggi cosmici creano muoni a circa 15 km di quota. A riposo vivono in media $\tau_0=2{,}2$ µs.</li>
+<li>Anche alla velocità della luce, senza relatività farebbero $c\tau_0=660$ m. Al suolo ne arriverebbe una frazione $e^{-15000/660}\approx10^{-10}$, cioè nessuno. Invece ne passa circa uno al minuto per centimetro quadrato.</li>
+<li><b>Visto da terra</b> il loro orologio è lento. Con $\beta=0{,}998$, $\gamma=15{,}8$: in media percorrono $\gamma\beta c\tau_0\approx10{,}4$ km.</li>
+<li><b>Visto dal muone</b> la vita è sempre 2,2 µs, ma l'atmosfera è contratta: $15/15{,}8=0{,}95$ km.</li>
+<li>Entrambi trovano la stessa frazione di sopravvissuti, $$N/N_0=\exp\left(-\frac{h}{\gamma\beta c\tau_0}\right)\approx24\%$$ Le descrizioni sono diverse, il numero contato dal rivelatore è uno.</li>
+</ol><aside data-s="muoni"></aside></div></div>
+
+<div class="band sol" id="sol-razzo"><div class="in"><h2>Attraversare la galassia a 1 <i>g</i></h2><ol>
+<li>Un razzo accelera in modo che a bordo si senta sempre il peso normale, $g=9{,}81$ m/s². In termini di rapidità è semplice: ogni istante di bordo aggiunge $d\eta=g\,d\tau/c$, quindi $\eta=g\tau/c$.</li>
+<li>La velocità è $\beta=\tanh\eta$ e il fattore $\gamma=\cosh\eta$. Integrando $dt=\gamma\,d\tau$ e $dx=\beta c\,dt$: $$t=\frac cg\sinh\frac{g\tau}c,\qquad x=\frac{c^2}g\left(\cosh\frac{g\tau}c-1\right)$$</li>
+<li>Si ha $(x+c^2/g)^2-c^2t^2=(c^2/g)^2$: un'iperbole, la stessa curva dell'intervallo costante.</li>
+<li>In anni e anni luce $c/g\approx0{,}97$. Accelerando per metà strada e frenando per l'altra metà, una distanza $D$ richiede a bordo $$\tau=\frac{2c}g\operatorname{arcosh}\left(1+\frac{gD}{2c^2}\right)$$</li>
+<li>Per il centro della Via Lattea, 26 000 anni luce, bastano circa 20 anni di vita. A casa ne passano 26 000.</li>
+</ol><aside data-s="razzo"></aside></div></div>
+
+<div class="band sol" id="sol-friedmann"><div class="in"><h2>Un universo di sola materia</h2><ol>
+<li>Con $\Omega_m=1$ e nient'altro, l'equazione di Friedmann è $\dot a^2=H_0^2/a$.</li>
+<li>Separiamo: $\sqrt a\,da=H_0\,dt$, e integriamo dal Big Bang, $a(0)=0$: $$\tfrac23a^{3/2}=H_0t\quad\Longrightarrow\quad a(t)=\left(\tfrac32H_0t\right)^{2/3}$$</li>
+<li>Oggi $a=1$, quindi l'età è $t_0=\dfrac{2}{3H_0}$.</li>
+<li>Con $H_0=67{,}7$ km/s/Mpc, $1/H_0=14{,}4$ miliardi di anni e $t_0=9{,}6$. Ma ci sono stelle più vecchie di 12 miliardi di anni: l'universo non può essere fatto di sola materia.</li>
+<li>Aggiungendo $\Lambda$ con spazio piatto l'integrale si fa ancora: $$t_0=\frac{2}{3H_0\sqrt{\Omega_\Lambda}}\operatorname{arsinh}\sqrt{\frac{\Omega_\Lambda}{\Omega_m}}$$ e con 0,31 e 0,69 dà 13,8 miliardi di anni.</li>
+</ol><aside data-s="friedmann"></aside></div></div>
+</section>
+
+<section id="esercizi" hidden><div class="band"><div class="in"><h1>Esercizi</h1><p>Scrivi il numero, anche con la virgola: è accettato uno scarto del 2%. Se ti blocchi, apri la soluzione un passo alla volta o prova con la figura. Le risposte giuste restano segnate in questo browser.</p><p id="punti" aria-live="polite"></p><div id="prog"><i></i></div><div id="exs"></div></div></div></section>
+
+<section id="storia" hidden><div class="band"><div class="in"><h1>Un po' di storia</h1><p>Quasi quattro secoli per capire che cosa vuol dire cadere. Due nomi italiani sono decisivi: senza il calcolo tensoriale di Ricci-Curbastro e Levi-Civita, Einstein non avrebbe avuto la lingua in cui scrivere le sue equazioni.</p><div id="anni" style="margin-top:32px"></div></div></div></section>
+
+<section id="libri" hidden><div class="band"><div class="in"><h1>I libri</h1><p>Il corso segue le convenzioni di Misner-Thorne-Wheeler, Carroll e Schutz: segnatura $(-,+,+,+)$ e $G_{\mu\nu}=+\dfrac{8\pi G}{c^4}T_{\mu\nu}$. <b>Weinberg</b> usa la stessa segnatura ma definisce Riemann e Ricci con il segno opposto, quindi da lui trovi $-8\pi G$. La fisica è la stessa: quando confronti una formula con la sua, cambia segno a $R^\rho{}_{\sigma\mu\nu}$, $R_{\mu\nu}$ e $R$.</p><div class="lib">
+<h3>I quattro principali</h3>
+<div><b>B. Schutz</b><i>A First Course in General Relativity</i><small>Cambridge University Press, terza edizione, 2022. Il più adatto per cominciare: costruisce i tensori con calma.</small></div>
+<div><b>S. Carroll</b><i>Spacetime and Geometry</i><small>Cambridge University Press, 2019. Moderno e chiaro, ottimo secondo libro.</small></div>
+<div><b>C. Misner, K. Thorne, J. A. Wheeler</b><i>Gravitation</i><small>Freeman, 1973, ristampato da Princeton University Press nel 2017. Enorme, pieno di figure: la geometria prima delle formule.</small></div>
+<div><b>S. Weinberg</b><i>Gravitation and Cosmology</i><small>Wiley, 1972. La strada opposta: parte dalla fisica e dal principio di equivalenza, non dalla geometria.</small></div>
+<h3>Per approfondire</h3>
+<div><b>E. F. Taylor, J. A. Wheeler</b><i>Spacetime Physics</i><small>Freeman, seconda edizione. Relatività ristretta. <a href="https://www.eftaylor.com/spacetimephysics/">Si legge sul sito di Taylor</a>.</small></div>
+<div><b>T. Levi-Civita</b><i>Lezioni di calcolo differenziale assoluto</i><small>1925, raccolte da Enrico Persico. Il calcolo tensoriale raccontato da chi l'ha costruito, in italiano.</small></div>
+<div><b>R. M. Wald</b><i>General Relativity</i><small>University of Chicago Press, 1984. Rigoroso, da dottorato.</small></div>
+<div><b>S. Chandrasekhar</b><i>The Mathematical Theory of Black Holes</i><small>Oxford University Press. Tutti i conti sui buchi neri, fino in fondo.</small></div>
+<div><b>R. Kippenhahn, A. Weigert, A. Weiss</b><i>Stellar Structure and Evolution</i><small>Springer, seconda edizione. Per la parte sulle stelle.</small></div>
+<h3>Per leggere senza formule</h3>
+<div><b>A. Einstein</b><i>Relatività. Esposizione divulgativa</i><small>La spiegazione dell'autore.</small></div>
+<div><b>K. Thorne</b><i>Buchi neri e salti temporali. L'eredità di Einstein</i><small>La storia e le persone, raccontate da uno dei protagonisti.</small></div>
+</div></div></div></section>
+</main>
+<footer id="passo" hidden><a class="btn sec" id="ind">Indietro</a><div><span id="qui"></span><div class="bar"><i></i></div></div><a class="btn" id="ava">Avanti</a></footer>
+<div id="menu" hidden></div><div id="deck"></div>
+<script id="fs" type="x-shader/x-fragment">
+precision highp float;
+uniform vec2 res; uniform float r0,tanf,time,Tm,expo; uniform int mode,uDisk,uDop,uGrid;
+uniform vec3 er,et,cx,cy,cz;
+const float PI=3.14159265;
+float h1(vec3 p){p=fract(p*.3183099+vec3(.1,.17,.13));p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float noise(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+ return mix(mix(mix(h1(i),h1(i+vec3(1,0,0)),f.x),mix(h1(i+vec3(0,1,0)),h1(i+vec3(1,1,0)),f.x),f.y),mix(mix(h1(i+vec3(0,0,1)),h1(i+vec3(1,0,1)),f.x),mix(h1(i+vec3(0,1,1)),h1(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fbm(vec3 p){return .5*noise(p)+.25*noise(p*2.03)+.125*noise(p*4.1)+.0625*noise(p*8.2);}
+vec3 bb(float T){T=clamp(T,800.,40000.)/100.;vec3 c;
+ c.r=T<=66.?1.:1.2929*pow(T-60.,-.1332);
+ c.g=T<=66.?.39008*log(T)-.63184:1.1299*pow(T-60.,-.0755);
+ c.b=T>=66.?1.:(T<=19.?0.:.54321*log(T-10.)-1.19625);
+ c=clamp(c,0.,1.);return c*c;}
+vec3 stars(vec3 d,float g){vec3 col=vec3(0.);
+ for(int k=0;k<2;k++){float N=k==0?34.:78.;vec3 p=d*N,c=floor(p);float h=h1(c+float(k)*31.);
+  if(h>.90){vec3 q=c+.25+.5*vec3(h1(c+3.1),h1(c+7.7),h1(c+1.9));float w=length(normalize(q)-d)*N;
+   float b=pow(h1(c+5.5),6.)*5.+.25;col+=bb((3000.+14000.*h1(c+9.2))*g)*b*exp(-w*w*(k==0?150.:75.));}}
+ float s=dot(d,normalize(vec3(.35,.86,.3)));float band=exp(-s*s*16.);float n=fbm(d*5.+2.);
+ col+=band*(.05+.34*n*n)*bb(5200.*g)*(1.-.75*smoothstep(.42,.6,fbm(d*8.))*exp(-s*s*90.));
+ return col*min(pow(g,3.),14.);}
+vec3 lines(vec3 d,float g){float la=asin(clamp(d.y,-1.,1.))/PI*12.,lo=atan(d.z,d.x)/PI*12.;
+ float a=abs(fract(la+.5)-.5),b=abs(fract(lo+.5)-.5)*max(.05,cos(la*PI/12.));
+ float l=max(smoothstep(.03,.01,a),smoothstep(.03,.01,b)*smoothstep(.05,.3,cos(la*PI/12.)));
+ vec3 c=mix(vec3(.25,.5,1.),vec3(1.,.45,.3),step(0.,dot(d,er)));return c*l*.8;}
+vec4 disk(vec3 p,float R,float E,vec3 L){
+ float Om=sqrt(.5/(R*R*R)),sh=pow(max(0.,(1.-sqrt(3./R))/(R*R*R)),.25)/.214;
+ float w=(E-Om*L.y)/sqrt(1.-1.5/R),g=uDop==1?1./max(w,.02):1.;
+ float a=atan(p.z,p.x),lr=log(R)*7.,s=0.;
+ for(int k=0;k<2;k++){float ph=fract(time/40.+.5*float(k)),t=ph*40.,an=a+Om*t+float(k)*2.;
+  s+=(1.-abs(2.*ph-1.))*fbm(vec3(cos(an)*2.2,sin(an)*2.2,lr+float(k)*9.));}
+ float T=Tm*sh*g,edge=smoothstep(12.,8.5,R)*smoothstep(3.,3.25,R);
+ float I=pow(sh*g,4.)*(.35+1.5*s*s*2.2);
+ vec3 c=bb(T);c=pow(c,vec3(1.,1.25,1.5));return vec4(c*I*edge,edge*(.82+.16*s));}
+void main(){
+ vec2 q=(gl_FragCoord.xy-.5*res)/res.y*2.*tanf;vec3 n=normalize(cz+q.x*cx+q.y*cy);
+ float nr=dot(n,er);vec3 v;float E,f=1.-1./r0;
+ if(mode==0){float s=sqrt(f);E=s;v=n+er*nr*(s-1.);}
+ else if(mode==1){float s=sqrt(f),b=sqrt(.5/(r0-1.)),y=1./sqrt(1.-b*b),pt=-dot(n,et);
+  E=s*y*(1.+b*pt);vec3 p=-n+et*(y*(pt+b)-pt);v=-(p+er*dot(p,er)*(s-1.));}
+ else{float b=inversesqrt(r0);E=1.+b*nr;v=n+er*b;}
+ vec3 x=er*r0,h=cross(x,v),L=-h;float h2=dot(h,h),r=r0;vec3 col=vec3(0.);float tr=1.;bool out_=false;
+ float far=max(45.,r0*2.5);
+ if(E>0.){vec3 a=-1.5*h2*x/(r*r*r*r*r);
+ for(int i=0;i<300;i++){
+  float dl=.055*r/length(v);vec3 y=x+v*dl+.5*a*dl*dl;float ry=length(y);
+  vec3 a2=-1.5*h2*y/(ry*ry*ry*ry*ry);v+=.5*(a+a2)*dl;
+  if(uDisk==1&&x.y*y.y<0.){float k=x.y/(x.y-y.y);vec3 p=mix(x,y,k);float R=length(p);
+   if(R>3.&&R<12.){vec4 d=disk(p,R,E,L);col+=tr*d.rgb;tr*=1.-d.a;if(tr<.03)break;}}
+  x=y;r=ry;a=a2;float o=dot(x,v);
+  if(r<1.&&o<0.)break;if(r<.02)break;if(r>far&&o>0.){out_=true;break;}}}
+ if(out_){vec3 d=normalize(v);float g=uDop==1?1./E:1.;col+=tr*(uGrid==1?lines(d,g)+.25*stars(d,g):stars(d,g));}
+ col=1.-exp(-col*expo);gl_FragColor=vec4(pow(col,vec3(1./2.2)),1.);}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="js/guida.js"></script>
+<script src="js/motore.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/figure.js"></script>
+<script src="js/tensori.js"></script>
+<script src="js/cammina.js"></script>
+<script src="js/nuove.js"></script>
+<script src="js/stelle.js"></script>
+<script src="js/solide.js"></script>
+<script src="js/ponti.js"></script>
+<script src="js/indici.js"></script>
+<script src="js/officina.js"></script>
+<script src="js/viaggio.js"></script>
+<script src="js/esercizi.js"></script>
+<script src="js/musica.js"></script>
+<script src="js/semplice.js"></script>
+<script src="js/prove.js"></script>
+<script src="js/lezioni2.js"></script>
+<script src="js/monta.js"></script>
+<script src="js/avvio.js"></script>
+</body></html>

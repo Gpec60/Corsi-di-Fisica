@@ -1,0 +1,45 @@
+// Officina: metrica scritta dall'utente, derivate esatte con serie di Taylor al secondo ordine (valore, gradiente, matrice delle derivate seconde)
+'use strict';
+{
+const $=i=>document.getElementById(i);
+const J=(n,v)=>({v,g:Array(n).fill(0),h:Array.from({length:n},()=>Array(n).fill(0))});
+const uno=(a,f,f1,f2)=>({v:f,g:a.g.map(x=>f1*x),h:a.h.map((r,i)=>r.map((x,j)=>f1*x+f2*a.g[i]*a.g[j]))});
+const som=(a,b,k=1)=>({v:a.v+k*b.v,g:a.g.map((x,i)=>x+k*b.g[i]),h:a.h.map((r,i)=>r.map((x,j)=>x+k*b.h[i][j]))});
+const per=(a,b)=>({v:a.v*b.v,g:a.g.map((x,i)=>x*b.v+a.v*b.g[i]),h:a.h.map((r,i)=>r.map((x,j)=>x*b.v+a.g[i]*b.g[j]+a.g[j]*b.g[i]+a.v*b.h[i][j]))});
+const rec=a=>uno(a,1/a.v,-1/a.v**2,2/a.v**3);
+const FN={sin:a=>uno(a,Math.sin(a.v),Math.cos(a.v),-Math.sin(a.v)),cos:a=>uno(a,Math.cos(a.v),-Math.sin(a.v),-Math.cos(a.v)),tan:a=>{const t=Math.tan(a.v),q=1+t*t;return uno(a,t,q,2*t*q)},sinh:a=>uno(a,Math.sinh(a.v),Math.cosh(a.v),Math.sinh(a.v)),cosh:a=>uno(a,Math.cosh(a.v),Math.sinh(a.v),Math.cosh(a.v)),exp:a=>{const e=Math.exp(a.v);return uno(a,e,e,e)},log:a=>uno(a,Math.log(a.v),1/a.v,-1/a.v**2),sqrt:a=>{const q=Math.sqrt(a.v);return uno(a,q,.5/q,-.25/q**3)}};
+function calcola(txt,V,n){const tk=txt.replace(/,/g,'.').replace(/−/g,'-').match(/\d+\.?\d*|\.\d+|[A-Za-zθφπ]+|[-+*/^()]|\S/g)||[];let i=0;const err=m=>{throw new Error(m)};
+  const E=()=>{let a=M();while(tk[i]==='+'||tk[i]==='-'){const o=tk[i++];a=som(a,M(),o==='+'?1:-1)}return a},M=()=>{let a=U();while(tk[i]==='*'||tk[i]==='/'){const o=tk[i++],b=U();a=per(a,o==='*'?b:rec(b))}return a},U=()=>{if(tk[i]==='-'){i++;return som(J(n,0),U(),-1)}if(tk[i]==='+'){i++;return U()}return P()},
+  P=()=>{const a=A();if(tk[i]==='^'){i++;const b=U();if(b.g.some(Boolean))err('l\'esponente deve essere un numero');const p=b.v;return uno(a,a.v**p,p===0?0:p*a.v**(p-1),p===0||p===1?0:p*(p-1)*a.v**(p-2))}return a},
+  A=()=>{const t=tk[i++];if(t===undefined)err('espressione incompleta');if(/^[\d.]/.test(t))return J(n,+t);if(t==='('){const a=E();if(tk[i++]!==')')err('manca una parentesi chiusa');return a}if(Object.hasOwn(FN,t)){if(tk[i++]!=='(')err('dopo '+t+' ci vuole una parentesi');const a=E();if(tk[i++]!==')')err('manca una parentesi chiusa');return FN[t](a)}if(t==='pi'||t==='π')return J(n,Math.PI);if(Object.hasOwn(V,t))return V[t];err('non conosco «'+t+'»')};
+  const r=E();if(i<tk.length)err('non capisco «'+tk[i]+'»');return r}
+function inversa(A){const n=A.length,M=A.map((r,i)=>[...r,...r.map((_,j)=>+(i===j))]);for(let c=0;c<n;c++){let p=c;for(let r=c;r<n;r++)if(Math.abs(M[r][c])>Math.abs(M[p][c]))p=r;if(Math.abs(M[p][c])<1e-13)throw new Error('in questo punto la metrica non si può invertire');[M[c],M[p]]=[M[p],M[c]];const d=M[c][c];M[c]=M[c].map(x=>x/d);for(let r=0;r<n;r++)if(r!==c){const k=M[r][c];M[r]=M[r].map((x,j)=>x-k*M[c][j])}}return M.map(r=>r.slice(n))}
+function geometria(G){const n=G.length,N=[...Array(n).keys()],S=f=>N.reduce((a,i)=>a+f(i),0),g=G.map(r=>r.map(x=>x.v)),u=inversa(g),d=(i,j,k)=>G[i][j].g[k],dd=(i,j,k,l)=>G[i][j].h[k][l];
+  const L=N.map(l=>N.map(i=>N.map(j=>.5*(d(j,l,i)+d(i,l,j)-d(i,j,l))))),dL=(l,i,j,m)=>.5*(dd(j,l,i,m)+dd(i,l,j,m)-dd(i,j,l,m)),du=N.map(k=>N.map(l=>N.map(m=>-S(a=>S(b=>u[k][a]*d(a,b,m)*u[b][l])))));
+  const Ga=N.map(k=>N.map(i=>N.map(j=>S(l=>u[k][l]*L[l][i][j])))),dG=N.map(k=>N.map(i=>N.map(j=>N.map(m=>S(l=>du[k][l][m]*L[l][i][j]+u[k][l]*dL(l,i,j,m))))));
+  const Ru=N.map(r=>N.map(s=>N.map(m=>N.map(v=>dG[r][v][s][m]-dG[r][m][s][v]+S(l=>Ga[r][m][l]*Ga[l][v][s]-Ga[r][v][l]*Ga[l][m][s])))));
+  const Rd=N.map(r=>N.map(s=>N.map(m=>N.map(v=>S(a=>g[r][a]*Ru[a][s][m][v]))))),Ric=N.map(i=>N.map(j=>S(a=>Ru[a][i][a][j]))),R=S(i=>S(j=>u[i][j]*Ric[i][j])),Ei=Ric.map((r,i)=>r.map((x,j)=>x-.5*R*g[i][j]));
+  let T=Rd;const alza=(T,p)=>N.map(a=>N.map(b=>N.map(c=>N.map(e=>S(k=>{const q=[a,b,c,e],x=q[p];q[p]=k;return u[x][k]*T[q[0]][q[1]][q[2]][q[3]]})))));for(let p=0;p<4;p++)T=alza(T,p);let K=0;for(const a of N)for(const b of N)for(const c of N)for(const e of N)K+=T[a][b][c][e]*Rd[a][b][c][e];return{g,u,Ga,Rd,Ric,R,Ei,K}}
+window.officina={calcola,geometria,J};
+const PRE={Schwarzschild:{x:['t','r','th','ph'],p:[0,6,1.2,0],M:1,a:0,g:{'0,0':'-(1-2*M/r)','1,1':'1/(1-2*M/r)','2,2':'r^2','3,3':'r^2*sin(th)^2'}},
+ Kerr:{x:['t','r','th','ph'],p:[0,6,1.2,0],M:1,a:.8,g:{'0,0':'-(1-2*M*r/(r^2+a^2*cos(th)^2))','0,3':'-2*M*a*r*sin(th)^2/(r^2+a^2*cos(th)^2)','1,1':'(r^2+a^2*cos(th)^2)/(r^2-2*M*r+a^2)','2,2':'r^2+a^2*cos(th)^2','3,3':'(r^2+a^2+2*M*a^2*r*sin(th)^2/(r^2+a^2*cos(th)^2))*sin(th)^2'}},
+ 'Universo in espansione':{x:['t','r','th','ph'],p:[1,1,1.2,0],M:1,a:.6667,g:{'0,0':'-1','1,1':'t^(2*a)','2,2':'t^(2*a)*r^2','3,3':'t^(2*a)*r^2*sin(th)^2'}},
+ 'Cunicolo di Ellis':{x:['t','l','th','ph'],p:[0,.5,1.2,0],M:1,a:1,g:{'0,0':'-1','1,1':'1','2,2':'l^2+a^2','3,3':'(l^2+a^2)*sin(th)^2'}},
+ Sfera:{x:['th','ph'],p:[1.2,0],M:1,a:1,g:{'0,0':'a^2','1,1':'a^2*sin(th)^2'}},
+ 'Piano iperbolico':{x:['x','y'],p:[0,1.5],M:1,a:1,g:{'0,0':'a^2/y^2','1,1':'a^2/y^2'}},
+ 'Piano polare':{x:['r','th'],p:[2,.5],M:1,a:1,g:{'0,0':'1','1,1':'r^2'}}};
+let S=JSON.parse(JSON.stringify(PRE.Schwarzschild)),nome='Schwarzschild';
+const lt={th:'\\theta',ph:'\\varphi'},tx=c=>lt[c]||c,num=v=>{if(Math.abs(v)<1e-10)return'0';const a=Math.abs(v),q=a<1e-3||a>=1e5?v.toExponential(3).replace(/e([+-]\d+)/,(_,e)=>`\\cdot10^{${+e}}`):String(+v.toPrecision(5));return q.replace('.','{,}').replace('-','-')},K=(t,d=true)=>katex.renderToString(t,{displayMode:d,throwOnError:false});
+const matr=M=>'\\begin{pmatrix}'+M.map(r=>r.map(num).join('&')).join('\\\\')+'\\end{pmatrix}';
+function form(){$('pre').innerHTML=Object.keys(PRE).map(k=>`<button type="button" aria-pressed="${k===nome}">${k}</button>`).join('');[...$('pre').children].forEach(b=>b.onclick=()=>{nome=b.textContent;S=JSON.parse(JSON.stringify(PRE[nome]));form()});
+  $('ocoo').innerHTML=S.x.map((c,i)=>`<label>${K(tx(c),false)}<input id="op${i}" type="text" inputmode="decimal" value="${String(S.p[i]).replace('.',',')}"></label>`).join('')+['M','a'].map(k=>`<label>${K(k,false)}<input id="op${k}" type="text" inputmode="decimal" value="${String(S[k]).replace('.',',')}"></label>`).join('');
+  const n=S.x.length;let q='';for(let i=0;i<n;i++)for(let j=i;j<n;j++)q+=`<label>${K(`g_{${tx(S.x[i])}${tx(S.x[j])}}`,false)}<input id="og${i}${j}" type="text" spellcheck="false" autocapitalize="off" value=""></label>`;$('ogm').innerHTML=q;for(let i=0;i<n;i++)for(let j=i;j<n;j++){const e=$('og'+i+j);e.value=S.g[i+','+j]||'0';e.oninput=()=>{S.g[i+','+j]=e.value;va()}}
+  S.x.forEach((c,i)=>$('op'+i).oninput=e=>{S.p[i]=+e.target.value.replace(',','.');va()});for(const k of['M','a'])$('op'+k).oninput=e=>{S[k]=+e.target.value.replace(',','.');va()};va()}
+function va(){const n=S.x.length,V={M:J(n,S.M),a:J(n,S.a)};S.x.forEach((c,i)=>{V[c]=J(n,S.p[i]);V[c].g[i]=1});try{const G=Array.from({length:n},()=>[]);for(let i=0;i<n;i++)for(let j=i;j<n;j++){try{G[i][j]=G[j][i]=calcola(S.g[i+','+j]||'0',V,n)}catch(e){throw new Error(`Casella g(${S.x[i]}, ${S.x[j]}): ${e.message}.`)}if(!isFinite(G[i][j].v)||G[i][j].g.some(x=>!isFinite(x)))throw new Error(`Casella g(${S.x[i]}, ${S.x[j]}): in questo punto non è un numero finito.`)}
+  const o=geometria(G),z=M=>M.flat().every(x=>Math.abs(x)<1e-9),ga=[],ri=[];for(let k=0;k<n;k++)for(let i=0;i<n;i++)for(let j=i;j<n;j++)if(Math.abs(o.Ga[k][i][j])>1e-10)ga.push(`\\Gamma^{${tx(S.x[k])}}{}_{${tx(S.x[i])}${tx(S.x[j])}}=${num(o.Ga[k][i][j])}`);
+  const cp=[];for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)cp.push([a,b]);cp.forEach((p,i)=>cp.forEach((q,j)=>{if(j>=i){const v=o.Rd[p[0]][p[1]][q[0]][q[1]];if(Math.abs(v)>1e-10)ri.push(`R_{${[...p,...q].map(c=>tx(S.x[c])).join(' ')}}=${num(v)}`)}}));
+  const L=a=>a.length?'<div class="el">'+a.map(t=>'<span>'+K(t,false)+'</span>').join('')+'</div>':'<p>Tutti zero.</p>';
+  const sg=n===4?(z(o.Ei)?'<b>Einstein è zero: è una soluzione nel vuoto.</b>'+(z(o.Ric)&&Math.abs(o.K)>1e-12?' Ricci è nullo ma Riemann no: qui c\'è solo Weyl, cioè marea.':' Ed è anche piatta.'):`Einstein non è zero: per avere questa geometria serve materia. ${o.g[0].slice(1).every(x=>Math.abs(x)<1e-12)?`Densità di energia per chi è fermo: ${K('8\\pi G\\rho/c^2='+num(o.Ei[0][0]/-o.g[0][0]),false)}${o.Ei[0][0]/-o.g[0][0]<-1e-12?', <b>negativa</b>: materia che nessuno ha mai visto.':'.'}`:''}`):(Math.abs(o.R)<1e-9?'<b>Curvatura zero: è un piano, anche se i Γ non sono nulli.</b>':`Curvatura di Gauss ${K('K=R/2='+num(o.R/2),false)}. In due dimensioni il tensore di Einstein è sempre zero.`);
+  $('oout').innerHTML=`<p>${sg}</p><h3>La metrica in questo punto</h3>${K('g='+matr(o.g))}<h3>Simboli di Christoffel</h3>${L(ga)}<h3>Riemann, componenti non nulle</h3>${L(ri)}<h3>Ricci e scalare</h3>${K('R_{\\mu\\nu}='+matr(o.Ric))}${K('R='+num(o.R))}<h3>Einstein</h3>${K('G_{\\mu\\nu}='+matr(o.Ei))}<h3>Kretschmann</h3>${K('R_{\\alpha\\beta\\gamma\\delta}R^{\\alpha\\beta\\gamma\\delta}='+num(o.K))}`;$('oerr').textContent=''}catch(e){$('oerr').textContent=e.message}}
+window.apriOfficina=()=>{if(!$('pre').children.length)form()};
+}
