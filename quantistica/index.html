@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Quantistica 1:1</title>
+<meta name="claude:search" content="Corso interattivo di meccanica quantistica in italiano: dal corpo nero a bra e ket, spazi di Hilbert, spin, Schrödinger, atomo di idrogeno, simmetrie e gruppi, entanglement, Bell, radiazione di Hawking. Due percorsi, semplice e completo, con figure da trascinare, prove, domande ed esercizi risolti. Sfondo notturno, orbitali luminosi in tre dimensioni. Detto anche corso di fisica quantistica, quantum mechanics course.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="css/stile.css">
+</head><body>
+<header><a class="mar" href="#partenza">Quantistica 1:1</a><span id="dove"></span>
+<span class="seg due" role="group" aria-label="Percorso"><button type="button" data-via="sem">Semplice</button><button type="button" data-via="com">Completo</button></span><button id="fin" aria-expanded="false">Finestre</button><button id="mus" aria-pressed="false">Musica</button><input id="vol" type="range" min="0" max="1" step=".01" value=".6" aria-label="Volume della musica" hidden></header>
+<main>
+<section id="partenza"><div id="cop"><div id="cophero"></div><div class="tit"><h1>Quantistica 1:1</h1><p>Un viaggio guidato che parte da un forno acceso e arriva a un buco nero che evapora. In mezzo si costruisce, un pezzo alla volta, la teoria più precisa che abbiamo.</p><div class="seg"><a class="btn" data-inizia="sem" href="#nero">Percorso semplice</a><a class="btn sec" data-inizia="com" href="#nero">Percorso completo</a><a class="btn sec" id="ripr" href="#nero" hidden></a></div><small>Le tappe e le figure sono le stesse. «Semplice» spiega ogni parola, «Completo» ha formule e dimostrazioni. Puoi cambiare quando vuoi.<br>by Giuseppe Pecoraro</small></div></div>
+<div class="band"><div class="in"><h2>La mappa del viaggio</h2><p>In tutte le figure il colore indica la <b>fase</b> di un'ampiezza: che cosa sia lo scopri nella terza parte. Fino ad allora guardalo e basta.</p><div id="mappa"></div></div></div></section>
+<div id="qui-parti"></div>
+<section id="officina" hidden><div class="band"><div class="in"><h1>Officina di bra e ket</h1><p>Un sistema a due stati, con i conti fatti per te. Scrivi numeri complessi come <b>1</b>, <b>-0,5</b>, <b>i</b>, <b>1+2i</b>. Lo stato viene normalizzato da solo.</p><div class="off"><div id="offin"></div><div id="offout" aria-live="polite"></div></div></div></div></section>
+<section id="esercizi" hidden><div class="band"><div class="in"><h1>Esercizi</h1><p>Scrivi il numero, anche con la virgola: è accettato uno scarto del 2%. Se ti blocchi, apri la soluzione un passo alla volta o prova con la figura. Le risposte giuste restano segnate in questo browser.</p><p id="punti" aria-live="polite"></p><div id="prog"><i></i></div><div id="exs"></div></div></div></section>
+<section id="storia" hidden><div class="band"><div class="in"><h1>Un po' di storia</h1><p>Sessantasei anni da Kirchhoff alle matrici di Heisenberg, poi altri cento per capire fino in fondo che cosa si era trovato.</p><div id="anni" style="margin-top:32px"></div></div></div></section>
+<section id="parole" hidden><div class="band"><div class="in"><h1>Le parole</h1><p>Tutte le parole e i simboli del corso, nell'ordine in cui compaiono. Il titolo porta alla lezione che li spiega.</p><label for="cercap">Cerca una parola</label><input id="cercap" type="text" autocomplete="off"><div class="fasi" id="lpar"></div></div></div></section>
+<section id="libri" hidden><div class="band"><div class="in"><h1>I libri</h1><p>Il corso segue la notazione di Dirac con il prodotto scalare <b>antilineare nel bra</b>, come tutti i testi di fisica: $\braket{\phi|a\psi}=a\braket{\phi|\psi}$ e $\braket{a\phi|\psi}=a^*\braket{\phi|\psi}$. In molti testi di matematica è il contrario. La trasformata di Fourier è quella simmetrica, con $1/\sqrt{2\pi\hbar}$ davanti a entrambe.</p><div class="lib" id="lib"></div></div></div></section>
+</main>
+<footer id="passo" hidden><a class="btn sec" id="ind">Indietro</a><div><span id="qui"></span><div class="bar"><i></i></div></div><a class="btn" id="ava">Avanti</a></footer>
+<div id="menu" hidden></div><div id="deck"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="js/aiuti.js"></script>
+<script src="js/motore.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/fig-nero.js"></script>
+<script src="js/fig-quanti.js"></script>
+<script src="js/fig-lingua.js"></script>
+<script src="js/fig-spin.js"></script>
+<script src="js/fig-tempo.js"></script>
+<script src="js/fig-simm.js"></script>
+<script src="js/fig-intreccio.js"></script>
+<script src="js/parole.js"></script>
+<script src="js/lez-nero.js"></script>
+<script src="js/lez-quanti.js"></script>
+<script src="js/lez-lingua.js"></script>
+<script src="js/lez-misura.js"></script>
+<script src="js/lez-tempo.js"></script>
+<script src="js/lez-simm.js"></script>
+<script src="js/lez-intreccio.js"></script>
+<script src="js/laboratorio.js"></script>
+<script src="js/musica.js"></script>
+<script src="js/avvio.js"></script>
+</body></html>
