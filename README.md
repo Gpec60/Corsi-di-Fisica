@@ -7,6 +7,7 @@ Corsi interattivi di fisica, una cartella per corso.
 | Relatività 1:1 | [`relativita/`](relativita/) | disponibile |
 | Quantistica 1:1 | [`quantistica/`](quantistica/) | prima versione |
 | Meccanica analitica 1:1 | [`meccanica/`](meccanica/) | prima versione |
+| Elettromagnetismo 1:1 | [`elettromagnetismo/`](elettromagnetismo/) | prima versione |
 
 ## Come aprire un corso
 
