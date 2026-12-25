@@ -16,6 +16,8 @@ Per cominciare c'è [`sommario/`](sommario/), la mappa che lega tutti i corsi e 
 | Caos e complessità 1:1 | [`caos/`](caos/) | prima versione |
 | Matematica per la fisica 1:1 | [`matematica/`](matematica/) | prima versione |
 
+C'è anche un corso che non è di fisica: [`snella/`](snella/), **Produzione snella 1:1**, con la voce in tutte le lezioni. Si apre da `snella/index.html`.
+
 ## Come aprire un corso
 
 Ogni corso è una pagina web. Scarica il repository (pulsante **Code**, poi **Download ZIP**), estrai la cartella e apri con il browser `sommario/index.html`: da lì si aprono tutti i corsi. Puoi anche aprire direttamente `index.html` nella cartella di un corso. Serve la connessione a internet per i caratteri e le formule.
