@@ -19,6 +19,12 @@ Per cominciare c'è [`sommario/`](sommario/), la mappa che lega tutti i corsi e 
 
 C'è anche un corso che non è di fisica: [`snella/`](snella/), **Produzione snella 1:1**, con la voce in tutte le lezioni. Si apre da `snella/index.html`.
 
+A parte, fuori dal sommario, c'è [`digestione/`](digestione/), **Digestione 1:1**, sulla fisiologia dell'apparato digerente. Si apre da `digestione/index.html`.
+
 ## Come aprire un corso
 
 Ogni corso è una pagina web. Scarica il repository (pulsante **Code**, poi **Download ZIP**), estrai la cartella e apri con il browser `sommario/index.html`: da lì si aprono tutti i corsi. Puoi anche aprire direttamente `index.html` nella cartella di un corso. Serve la connessione a internet per i caratteri e le formule.
+
+## File pronti da inviare
+
+- [Digestione 1:1](https://github.com/Gpec60/Corsi-di-Fisica/raw/main/scarica/Digestione-1-1.zip): il corso intero in un solo file. Il link fa partire subito lo scaricamento; poi si estrae lo zip e si apre il file con il browser.

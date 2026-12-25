@@ -96,7 +96,7 @@
     if (d.filo) { filo = +d.filo; mostraFilo(); }
   });
   if (modo === 'file') $('online').hidden = false;
-  $('conto').textContent = `${DISP.length} corsi, ${DISP.reduce((s, k) => s + conta(k), 0)} tappe, ${K.length - DISP.length} corsi in arrivo.`;
+  $('conto').textContent = `${DISP.length} corsi, ${DISP.reduce((s, k) => s + conta(k), 0)} tappe, ${(n => n ? n === 1 ? 'un corso in arrivo' : n + ' corsi in arrivo' : 'mappa completa')(K.length - DISP.length)}.`;
   const daCorso = () => K.find(k => CORSI[k].d && location.hash.slice(1) === (CORSI[k].g || CORSI[k].d)); // arrivando da un corso (#quantistica) si apre la sua scheda
   addEventListener('hashchange', () => { const k = daCorso(); if (k) scheda(k); });
   scelto = daCorso() || DISP.find(k => !fatti[k]) || 'MAT'; new ResizeObserver(misura).observe(box); misura(); scheda(scelto); ordine(); mostraFilo(); cerca(); requestAnimationFrame(gira);
