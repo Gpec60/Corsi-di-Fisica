@@ -9,6 +9,7 @@ Per cominciare c'è [`sommario/`](sommario/), la mappa che lega tutti i corsi e 
 | Relatività 1:1 | [`relativita/`](relativita/) | disponibile |
 | Quantistica 1:1 | [`quantistica/`](quantistica/) | prima versione |
 | Meccanica analitica 1:1 | [`meccanica/`](meccanica/) | prima versione |
+| Meccanica dei solidi 1:1 | [`solidi/`](solidi/) | prima versione |
 | Elettromagnetismo 1:1 | [`elettromagnetismo/`](elettromagnetismo/) | prima versione |
 | Termodinamica 1:1 | [`termodinamica/`](termodinamica/) | prima versione |
 | Cosmologia 1:1 | [`cosmologia/`](cosmologia/) | prima versione |

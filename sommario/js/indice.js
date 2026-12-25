@@ -1,6 +1,14 @@
 // Indice di tutte le tappe, ricavato dalle pagine dei corsi con indice.js: [parte, id, [[id tappa, titolo], …]]
 'use strict';
 const INDICE = {
+  SOL: [
+    ["Da zero", "zero", [["molla", "Tutto è una molla"], ["area", "Non conta la forza, conta dove si appoggia"], ["allunga", "L'allungamento giusto da guardare"], ["leva", "La forza e il suo braccio"]]],
+    ["Lo sforzo", "sforzo", [["taglio", "Tagliare con l'immaginazione"], ["cauchy", "Tre facce bastano per tutte"], ["mohr", "Girare il quadrato"], ["principali", "La posizione in cui tutto è semplice"], ["frange", "Vedere la forza"], ["equilibrio", "Ogni fetta deve stare in piedi"], ["colonna", "Perché non ci sono montagne di cento chilometri"]]],
+    ["La deformazione", "deforma", [["gradiente", "Allungare e girare"], ["piccole", "Quando il cambiamento è piccolo"], ["hooke", "Tira in alto, si stringe di fianco"], ["energia", "L'energia nascosta in una molla"], ["cristallo", "Rigido da una parte, tenero dall'altra"], ["onde", "Il suono che un liquido non può avere"], ["sisma", "Una radiografia della Terra"]]],
+    ["Le strutture", "strutture", [["flessione", "Metà tira, metà spinge"], ["sezione", "La forma vale più del peso"], ["linea", "Otto volte per il doppio"], ["torsione", "Torcere"], ["tralicci", "Il triangolo non si storce"], ["eulero", "Cedere all'improvviso"], ["caldaia", "Perché la salsiccia si apre per il lungo"], ["vibrare", "Ogni trave ha la sua voce"]]],
+    ["La rottura", "rottura", [["trazione", "Chi avvisa e chi no"], ["vonmises", "Un solo numero per sapere se cede"], ["dislocazioni", "I metalli sono teneri perché sono sbagliati"], ["foro", "Il foro che pesa per tre"], ["crepa", "Quanto è lunga una crepa pericolosa"], ["fatica", "Rompersi per insistenza"], ["scorrimento", "Anche le montagne scorrono"]]],
+    ["Calcolare e progettare", "calcolo", [["minimo", "La natura sceglie la valle più bassa"], ["elementi", "Tagliare il problema a quadretti"], ["ottimo", "Lascia che la forma si trovi da sola"], ["hertz", "Una ruota tocca in un'unghia"], ["ashby", "Di che cosa lo faccio?"]]],
+    ["Oltre", "oltre", [["gomma", "Il palloncino piccolo gonfia quello grande"], ["caldo", "Tensioni che nessuno ha messo"], ["auxetici", "Tirarlo e vederlo ingrassare"], ["difetti", "I difetti sono curvatura"], ["pesa", "Lo sforzo curva lo spazio"]]]],
   MAT: [
     ["Da zero", "zero", [["macchina", "Una macchina che trasforma numeri"], ["cerchio", "Un giro è un'onda"], ["numeroe", "Un numero che si nasconde nella crescita"], ["limite", "Avvicinarsi quanto si vuole"]]],
     ["Analisi", "analisi", [["derivata", "Da vicino tutto è dritto"], ["integrale", "Raccogliere strada facendo"], ["taylor", "Indovinare tutto da un punto"], ["complessi", "Numeri che girano"], ["gradiente", "Da che parte si sale"], ["vincolo", "Il massimo che ti è permesso"], ["risonanza", "Spingere un'altalena"], ["residui", "Il buco vale più della strada"]]],

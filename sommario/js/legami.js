@@ -10,10 +10,11 @@ const CORSI = {
     che: 'Un solo numero, l\'azione, decide ogni movimento. Da qui le simmetrie, la massa secondo Landau, le mappe di Hamilton.',
     qui: 'È il primo corso di fisica perché insegna la lingua di tutti gli altri. Azione, simmetria e hamiltoniana torneranno nei campi, nello spaziotempo e nei quanti.',
     solo: 'La parte «Da zero» ripassa velocità, forza ed energia. Non serve altro.', m: [['analisi', 'Analisi'], ['vincolo', 'Moltiplicatori di Lagrange']]},
-  SOL: {n: 'Meccanica dei solidi', c: '#c9b8a6', arrivo: 1,
-    che: 'Come un corpo si tende, si piega, vibra e si rompe.',
+  SOL: {n: 'Meccanica dei solidi', c: '#c9b8a6', u: '5AgEmbaLA1wxNmvk8vX5gE', f: 'Meccanica dei solidi 1-1.html', d: 'solidi',
+    che: 'Come un corpo si tende, si piega, vibra e si rompe. E come si progetta perché non succeda.',
     qui: 'Dopo la meccanica: dalle palline legate da molle si passa alla materia continua. Prima della relatività, perché lo sforzo in un solido è il tensore più facile da toccare con mano.',
-    m: [['tensori', 'Duali e tensori'], ['sforzo', 'Il tensore degli sforzi']]},
+    solo: 'La parte «Da zero» parte da una molla, da una suola e da una leva. Si può seguire come corso di sola resistenza dei materiali.',
+    m: [['tensori', 'Duali e tensori'], ['sforzo', 'Il tensore degli sforzi'], ['autovettori', 'Autovettori']]},
   FLU: {n: 'Fluidodinamica', c: '#5cc8f2', arrivo: 1,
     che: 'Acqua e aria in movimento: correnti, vortici, turbolenza.',
     qui: 'Dopo i solidi: anche un fluido è materia continua, ma scorre. Prima del caos, che nasce proprio da una pentola d\'aria scaldata da sotto.',
@@ -51,7 +52,7 @@ const ORDINE = ['MAT', 'MEC', 'SOL', 'FLU', 'CAO', 'ELE', 'REL', 'TER', 'QUA', '
 // [da, a, che cosa passa di mano, tappa di partenza, tappa di arrivo, 1 = linea sempre disegnata]
 const LEGAMI = [
   ['MAT', 'MEC', 'Derivare e sommare pezzetti: con questo si scrivono le equazioni del moto.', 'integrale', 'azione1', 1],
-  ['MAT', 'SOL', 'Una macchina che riceve la direzione di un taglio e restituisce una forza: lo sforzo è un tensore.', 'sforzo', ''],
+  ['MAT', 'SOL', 'Una macchina che riceve la direzione di un taglio e restituisce una forza: lo sforzo è un tensore.', 'sforzo', 'cauchy'],
   ['MAT', 'FLU', 'I vortici che stanno dentro si contano camminando sul bordo.', 'stokes', ''],
   ['MAT', 'CAO', 'Autovalori e autovettori dicono se un equilibrio tiene o cede.', 'autovettori', 'equilibri'],
   ['MAT', 'ELE', 'Il teorema di Stokes è già metà delle equazioni di Maxwell.', 'stokes', 'maxwell'],
@@ -60,9 +61,10 @@ const LEGAMI = [
   ['MAT', 'QUA', 'Vettori con infinite componenti: è la casa degli stati quantistici.', 'proiezioni', 'hilbert'],
   ['MAT', 'PAR', 'Comporre famiglie di stati mette ordine nello zoo delle particelle.', 'comporre', 'zoo'],
   ['MAT', 'COS', 'Scomporre in onde: così si leggono le macchie del cielo.', 'fourier', 'spettro'],
-  ['MEC', 'SOL', 'Tante palline legate da molle, sempre più fitte, diventano un corpo continuo.', 'campo', '', 1],
+  ['MEC', 'SOL', 'Tante palline legate da molle, sempre più fitte, diventano un corpo continuo.', 'campo', 'equilibrio', 1],
   ['SOL', 'FLU', 'Stessa idea di materia continua, ma che scorre invece di resistere.', '', '', 1],
-  ['SOL', 'REL', 'Lo sforzo dentro un solido, con in più energia e moto, è quello che curva lo spazio.', '', 'equazioni'],
+  ['SOL', 'REL', 'Lo sforzo dentro un solido, con in più energia e moto, è quello che curva lo spazio.', 'pesa', 'equazioni'],
+  ['SOL', 'TER', 'Un elastico tira perché le sue catene cercano il disordine, non perché gli atomi si attirano.', 'gomma', 'gomma'],
   ['FLU', 'CAO', 'L\'aria scaldata da sotto comincia a girare. Tre equazioni la raccontano, e disegnano una farfalla.', '', 'convezione', 1],
   ['MEC', 'CAO', 'Il pendolo doppio: regole precise e futuro imprevedibile.', 'doppio', 'doppio', 1],
   ['MEC', 'ELE', 'La forza che dipende dalla velocità, e la freccia A che la descrive.', 'magnetismo', 'gauge', 1],
@@ -89,6 +91,7 @@ const FILI = [
   ['La strada migliore', 'Un bagnino, un sasso, un elettrone: chi decide la strada?', [
     ['MEC', 'fermat', 'La luce sceglie il percorso più rapido, come un buon bagnino.'],
     ['MEC', 'azione1', 'Anche un sasso lanciato in aria ha un voto da rendere minimo: l\'azione.'],
+    ['SOL', 'minimo', 'Un righello sotto un peso si ferma dove l\'energia totale è la più bassa.'],
     ['MEC', 'relativistica', 'Con Einstein l\'azione diventa il tempo segnato dall\'orologio di chi viaggia.'],
     ['REL', 'geodetiche', 'Nello spaziotempo curvo un corpo libero segue la strada più dritta che c\'è.'],
     ['QUA', 'cammini', 'La particella non sceglie: percorre tutte le strade, e le frecce si sommano.'],
@@ -112,6 +115,7 @@ const FILI = [
   ['La molla che regge tutto', 'La cosa più umile della fisica, e la ritrovi in fondo a ogni teoria.', [
     ['MEC', 'piccole', 'Vicino al fondo di una valle tutto si comporta come una molla.'],
     ['MEC', 'campo', 'Tante palline legate diventano una corda, e una corda è già un campo.'],
+    ['SOL', 'hooke', 'Un pezzo di materia è una molla in ogni direzione: tiri in alto, e si stringe di fianco.'],
     ['TER', 'cristallo', 'Un solido è fatto di molle. Einstein ci mette i quanti e spiega il diamante.'],
     ['QUA', 'oscillatore', 'I livelli della molla quantistica sono gradini tutti uguali.'],
     ['PAR', 'materasso', 'Una molla in ogni punto dello spazio: ecco un campo quantistico.'],
@@ -141,6 +145,7 @@ const FILI = [
   ['Lo spazio curvo', 'Portare una freccia a fare un giro. Se torna diversa, c\'è una forza.', [
     ['MAT', 'curvatura', 'La formica che scopre di vivere su una sfera senza uscire di casa.'],
     ['MAT', 'olonomia', 'La freccia che non hai mai girato torna girata.'],
+    ['SOL', 'difetti', 'Togli uno spicchio a un foglio di esagoni: diventa un cono, e la freccia se ne accorge.'],
     ['REL', 'riemann', 'La stessa cosa, punto per punto: il tensore di Riemann.'],
     ['REL', 'equazioni', 'La materia dice allo spazio come curvarsi.'],
     ['ELE', 'aharonov', 'Anche la freccia di un elettrone gira, attorno a un campo che non tocca.'],
@@ -163,3 +168,9 @@ const TRAGUARDI = [
   ['Fino al bosone di Higgs', 'Che cosa serve per capire di che cosa siamo fatti.', {MAT: ['vettori', 'hilbert', 'gruppi'], MEC: ['azione', 'simmetrie', 'oscillare'], ELE: ['cambia', 'onde', 'luce'], REL: ['luce1', 'ristretta'], QUA: ['quanti', 'lingua', 'misura', 'tempo', 'simmetrie'], PAR: ['zero', 'campi', 'dirac', 'feynman', 'forte', 'debole', 'oltre']}],
   ['Fino al Big Bang', 'Per raccontare l\'universo dall\'inizio.', {MAT: ['analisi'], MEC: ['simmetrie'], REL: ['ristretta', 'generale', 'stelle'], TER: ['caso', 'quanti'], PAR: ['zero', 'campi'], COS: ['espande', 'dinamica', 'buio', 'oscura', 'caldo', 'suono', 'inizio']}],
   ['Fino al caos', 'Farfalle, frattali e stormi, con la meccanica che serve.', {MAT: ['analisi', 'vettori'], MEC: ['oscillare', 'hamilton', 'oltre'], FLU: [], TER: ['caso', 'materia'], CAO: ['zero', 'ordine', 'nascita', 'strani', 'conserva', 'frattali', 'complessi']}]];
+
+// Corsi fuori dalla fisica: un posto a parte, senza legami con la mappa. cart = cartella accanto a questa nella copia senza internet, parti = [nome, id, quante tappe]
+const ALTRI = [{k: 'SNE', n: 'Produzione snella', c: '#ffd23f', u: '2bELS1tH67SrswvxLEe7Qt', cart: 'Produzione snella 1-1/Apri il corso.html', d: 'snella',
+  che: 'Come si lavora senza sprechi: il ritmo del cliente, il pezzo singolo contro il lotto, il cartellino, i cambi rapidi, la qualità alla fonte.',
+  come: 'Le lezioni sono raccontate a voce, e la voce si può spegnere. Tredici tappe sono giochi di gruppo, da fare in aula. Non serve sapere niente prima, e della fisica non ha bisogno.',
+  parti: [['Prima di cominciare', 'aula', 2], ['Da zero', 'zero', 3], ['Le idee', 'idee', 8], ['Il flusso', 'flusso', 13], ['Tirare, non spingere', 'tirare', 10], ['La qualità alla fonte', 'qualita', 10], ['La stabilità', 'stabilita', 7], ['Migliorare ogni giorno', 'migliorare', 8], ['Oltre la fabbrica', 'oltre', 7], ['Palestra', 'palestra', 4]]}];

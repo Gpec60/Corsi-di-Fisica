@@ -1,0 +1,30 @@
+// Dizionario: le parole del percorso semplice, nell'ordine in cui si incontrano. Nei testi {{chiave}} o {{chiave|parola}} apre la spiegazione.
+'use strict';
+for (const [k, n, d, w] of [
+  ['forza', 'Forza', 'Una spinta o un tiro, con una direzione. Si misura in newton: un chilo pesa quasi 10 newton.', 'molla'],
+  ['rigidezza', 'Rigidezza', 'Quanta forza serve per ogni metro di allungamento. Dipende dal materiale e anche dalla forma del pezzo.', 'molla'],
+  ['sforzoparola', 'Sforzo, σ', 'La forza che due parti di un solido si scambiano attraverso un taglio immaginario, divisa per l\'area del taglio.', 'area'],
+  ['pascal', 'Pascal e megapascal', 'Il pascal è un newton su un metro quadrato. Il megapascal, un milione di pascal, è un newton su un millimetro quadrato: circa il peso di un etto.', 'area'],
+  ['deformazione', 'Deformazione, ε', 'Quanto cambia una lunghezza, divisa per la lunghezza stessa. Non ha unità di misura.', 'allunga'],
+  ['young', 'Modulo di Young, E', 'Lo sforzo diviso per la deformazione: quanto è rigida una sostanza, qualunque forma abbia.', 'allunga'],
+  ['momento', 'Momento', 'Forza per braccio: quanto una forza fa girare intorno a un punto.', 'leva'],
+  ['normale', 'Sforzo normale', 'La parte dello sforzo perpendicolare al taglio: tira o preme.', 'taglio'],
+  ['taglioparola', 'Sforzo di taglio, τ', 'La parte dello sforzo che sta nel piano del taglio: fa scivolare una faccia sull\'altra.', 'taglio'],
+  ['tensore', 'Tensore', 'Una tabella di numeri che è in realtà una macchina: metti una direzione, esce una forza. Se giri gli assi i numeri cambiano, la macchina no.', 'cauchy'],
+  ['principali', 'Sforzi principali', 'Gli sforzi sulle facce dove non c\'è scivolamento. In ogni punto ci sono sempre tre direzioni così, perpendicolari fra loro.', 'mohr'],
+  ['poisson', 'Coefficiente di Poisson, ν', 'Di quanto si stringe un pezzo di lato mentre lo allunghi. Per la gomma 0,5, per i metalli circa 0,3, per il sughero quasi zero.', 'hooke'],
+  ['inerzia', 'Momento d\'inerzia della sezione, I', 'Quanto è efficace la forma di una sezione contro la flessione. Il materiale lontano dal centro conta con il quadrato della distanza.', 'sezione'],
+  ['flessionep', 'Flessione', 'Piegare. Una faccia si allunga, l\'altra si accorcia, e in mezzo c\'è uno strato che resta uguale.', 'flessione'],
+  ['neutro', 'Asse neutro', 'Lo strato di una trave piegata che non è né tirato né schiacciato.', 'flessione'],
+  ['snellezza', 'Snellezza', 'Quanto una colonna è lunga rispetto alla sua grossezza. Quelle snelle cedono di lato molto prima di schiacciarsi.', 'eulero'],
+  ['snervamento', 'Snervamento', 'Lo sforzo oltre il quale un metallo non torna più alla forma di prima.', 'trazione'],
+  ['plastico', 'Deformazione plastica', 'La deformazione che resta quando togli la forza.', 'trazione'],
+  ['duttile', 'Duttile e fragile', 'Duttile è un materiale che si deforma molto prima di rompersi. Fragile è uno che si rompe senza avvisare.', 'trazione'],
+  ['dislocazione', 'Dislocazione', 'Un difetto di un cristallo: una mezza fila di atomi in più. Scorrendo, sposta il cristallo un passo alla volta.', 'dislocazioni'],
+  ['concentrazione', 'Concentrazione degli sforzi', 'Quante volte lo sforzo vicino a un foro o a uno spigolo supera quello medio.', 'foro'],
+  ['tenacita', 'Tenacità', 'Quanto un materiale resiste al propagarsi di una crepa. Non è la stessa cosa della resistenza.', 'crepa'],
+  ['fatica', 'Fatica', 'Rompersi dopo tante ripetizioni di uno sforzo che, una volta sola, non farebbe niente.', 'fatica'],
+  ['viscosita', 'Scorrimento viscoso', 'La lenta deformazione di un solido sotto uno sforzo costante, più veloce a caldo.', 'scorrimento'],
+  ['maglia', 'Maglia, elementi finiti', 'Dividere un pezzo in tanti pezzetti semplici, collegati ai nodi, e far fare i conti al computer.', 'elementi'],
+  ['auxetico', 'Auxetico', 'Un materiale che quando lo tiri si allarga anche di lato: coefficiente di Poisson negativo.', 'auxetici']
+]) parola(k, n, d, w);
