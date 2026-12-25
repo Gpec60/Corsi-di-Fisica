@@ -2,6 +2,8 @@
 
 Corsi interattivi di fisica, una cartella per corso.
 
+Per cominciare c'è [`sommario/`](sommario/), la mappa che lega tutti i corsi e mostra in che ordine seguirli.
+
 | Corso | Cartella | Stato |
 | --- | --- | --- |
 | Relatività 1:1 | [`relativita/`](relativita/) | disponibile |
@@ -16,4 +18,4 @@ Corsi interattivi di fisica, una cartella per corso.
 
 ## Come aprire un corso
 
-Ogni corso è una pagina web. Scarica il repository (pulsante **Code**, poi **Download ZIP**), estrai la cartella e apri `index.html` nella cartella del corso con il browser. Serve la connessione a internet per i caratteri e le formule.
+Ogni corso è una pagina web. Scarica il repository (pulsante **Code**, poi **Download ZIP**), estrai la cartella e apri con il browser `sommario/index.html`: da lì si aprono tutti i corsi. Puoi anche aprire direttamente `index.html` nella cartella di un corso. Serve la connessione a internet per i caratteri e le formule.

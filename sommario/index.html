@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="it" data-link="cartelle"><head><meta charset="utf-8">
+<title>Fisica 1:1, la mappa</title>
+<meta name="claude:search" content="Sommario in italiano dei corsi interattivi Fisica 1:1: matematica, meccanica analitica, caos, elettromagnetismo, relatività, termodinamica, quantistica, particelle, cosmologia. Una mappa animata su fondo notturno mostra in che ordine seguirli e che cosa passa da un corso all'altro. Contiene percorsi per traguardo, idee seguite da un corso all'altro e l'indice di tutte le tappe con ricerca. Detto anche indice generale, piano di studi.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Albert+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/stile.css">
+</head><body>
+<main>
+<section class="cima"><div class="in">
+<div class="testa"><div><h1>Fisica 1:1</h1><p>Tutti i corsi, nell'ordine in cui uno prepara l'altro. Tocca un corso per vedere che cosa riceve e che cosa apre.</p></div><small><span id="conto"></span><br>by Giuseppe Pecoraro</small></div>
+<div class="scena"><div id="campo"><canvas id="mappa" role="img" aria-label="La mappa dei corsi. Ogni corso è un cerchio con un disegno animato; le linee vanno dal corso che prepara a quello che segue."></canvas></div><section id="scheda" aria-label="Il corso scelto" aria-live="polite"></section></div>
+</div></section>
+<section class="band su"><div class="in"><h2>L'ordine</h2><p>Dall'alto in basso ogni corso trova già pronto quello che gli serve. Ma ognuno sta in piedi anche da solo: se ne vuoi uno e basta, aprilo e comincia. Se hai un traguardo, scegli qui sotto e restano soltanto le parti che servono.</p>
+<div class="seg" id="mete" role="group" aria-label="Traguardo"></div><p id="frase" aria-live="polite"></p><ol id="passi"></ol></div></section>
+<section class="band"><div class="in"><h2>I fili che li attraversano</h2><p>Certe idee non stanno in un corso solo. Scegline una e seguila: ogni nodo è una tappa vera, e si apre.</p>
+<div class="seg" id="fili" role="group" aria-label="Filo"></div><div id="filo"></div></div></section>
+<section class="band su"><div class="in"><h2>Tutte le tappe</h2><p>L'indice completo. Cerca una parola, per esempio «luce», «spin» o «entropia».</p>
+<label for="cerca">Cerca nei titoli</label><input id="cerca" type="text" autocomplete="off"><p id="quante" aria-live="polite"></p><div id="indice"></div></div></section>
+</main>
+<footer><div class="in">«Finito» e il traguardo scelto restano segnati soltanto in questo browser.</div></footer>
+<script src="js/indice.js"></script>
+<script src="js/legami.js"></script>
+<script src="js/emblemi.js"></script>
+<script src="js/avvio.js"></script>
+</body></html>
