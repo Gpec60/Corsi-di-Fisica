@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Caos e complessità 1:1</title>
+<meta name="claude:search" content="Corso interattivo di caos, frattali e sistemi complessi in italiano: mappa logistica, attrattore di Lorenz, effetto farfalla, pendolo doppio, tre corpi, insieme di Mandelbrot, stormi, valanghe, sincronia, macchie di Turing. Percorso semplice e completo, figure da trascinare, domande, esercizi e soluzioni svolte. Copertina: una nube di punti luminosi che disegna attrattori in tre dimensioni.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Albert+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="css/stile.css">
+</head><body>
+<header><a class="mar" href="#partenza">Caos e complessità 1:1</a><span id="dove"></span>
+<span class="seg due" role="group" aria-label="Percorso"><button type="button" data-via="sem">Semplice</button><button type="button" data-via="com">Completo</button></span><button id="fin" type="button" aria-expanded="false">Finestre</button></header>
+<main>
+<section id="partenza"><div id="cop"><canvas id="copertina" role="img" aria-label="Una nube di migliaia di punti luminosi scorre lungo un attrattore in tre dimensioni. Ogni tanto la regola cambia e la nube prende un'altra forma. Il dito fa girare la scena."></canvas><div id="epoca"></div><div class="tit"><h1>Caos e complessità 1:1</h1><p>Regole semplici, futuri imprevedibili: dal pendolo doppio alla farfalla di Lorenz, dai frattali agli stormi. Trascina per girare intorno, tocca la nube per lasciarci cadere una goccia.</p><div class="seg"><a class="btn" data-inizia="sem" href="#zero">Parti da zero</a><a class="btn sec" data-inizia="com" href="#ordine">Percorso completo</a><a class="btn sec" id="ripr" href="#zero" hidden></a></div><small>«Da zero» spiega ogni parola. «Completo» ha le formule e le dimostrazioni. Puoi cambiare quando vuoi.<br>by Giuseppe Pecoraro</small></div></div>
+<div class="band"><div class="in"><h2>La mappa del viaggio</h2><div id="mappa"></div></div></div></section>
+<div id="qui-le-parti" hidden></div>
+</main>
+<footer id="passo" hidden><a class="btn sec" id="ind">Indietro</a><div><span id="qui"></span><div class="bar"><i></i></div></div><a class="btn" id="ava">Avanti</a></footer>
+<div id="menu" hidden></div><div id="deck"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="js/motore.js"></script>
+<script src="js/scena.js"></script>
+<script src="js/parte0.js"></script>
+<script src="js/parte1.js"></script>
+<script src="js/parte2.js"></script>
+<script src="js/parte3.js"></script>
+<script src="js/parte4.js"></script>
+<script src="js/parte5.js"></script>
+<script src="js/parte6.js"></script>
+<script src="js/parole.js"></script>
+<script src="js/monta.js"></script>
+<script src="js/consulta.js"></script>
+<script src="js/avvio.js"></script>
+</body></html>
