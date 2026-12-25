@@ -8,6 +8,11 @@ Corsi interattivi di fisica, una cartella per corso.
 | Quantistica 1:1 | [`quantistica/`](quantistica/) | prima versione |
 | Meccanica analitica 1:1 | [`meccanica/`](meccanica/) | prima versione |
 | Elettromagnetismo 1:1 | [`elettromagnetismo/`](elettromagnetismo/) | prima versione |
+| Termodinamica 1:1 | [`termodinamica/`](termodinamica/) | prima versione |
+| Cosmologia 1:1 | [`cosmologia/`](cosmologia/) | prima versione |
+| Campi e particelle 1:1 | [`particelle/`](particelle/) | prima versione |
+| Caos e complessità 1:1 | [`caos/`](caos/) | prima versione |
+| Matematica per la fisica 1:1 | [`matematica/`](matematica/) | prima versione |
 
 ## Come aprire un corso
 
