@@ -79,7 +79,7 @@ L({id: 'stomaco', parte: 'digestione', t: 'Lo stomaco e il suo acido', f: 'parie
 <h3>Pepsina</h3><p>Il <b>pepsinogeno</b> è uno zimogeno, attivato dall'<b>acido</b>. La pepsina è un'endopeptidasi, inattivata in modo irreversibile a pH sopra 7,2.</p>
 <h3>Difesa e danno</h3><p>Muco più bicarbonato: pH 2 nel lume, circa 7 sulle cellule. <b>Aspirina e FANS</b>, acidi biliari ed etanolo rompono la barriera. L'acido rientra, i mastociti liberano istamina, il tessuto si gonfia e può andare in ischemia: ulcera.</p>
 <h3>Due malattie da confrontare</h3><ul><li><b>Gastrinoma</b>: gastrina altissima, acido <b>altissimo</b>.</li><li><b>Anemia perniciosa</b>: parietali distrutte, acido <b>assente</b>, gastrina altissima (manca il freno) e niente fattore intrinseco, quindi carenza di B₁₂.</li></ul>
-<div class="occhio"><h3>Occhio agli appunti</h3><p>La cellula parietale produce il fattore <b>intrinseco</b> (non «estrinseco»: quello è la vitamina B₁₂ stessa). La somatostatina viene dalle cellule <b>D</b>, non «T».</p></div>`,
+<div class="occhio"><h3>Occhio agli appunti</h3><p>La cellula parietale produce il fattore <b>intrinseco</b> (non «estrinseco», che era il vecchio nome del fattore contenuto nel cibo). La somatostatina viene dalle cellule <b>D</b>, non «T».</p></div>`,
   k: ['Parietale: HCl e fattore intrinseco.', 'M₃ e CCK₂ con calcio, H₂ con cAMP.', 'Omeprazolo blocca la pompa H⁺/K⁺.'],
   q: [['Il fattore intrinseco è prodotto da…', ['cellule parietali', 'cellule principali', 'cellule G', 'cellule D'], 'Serve ad assorbire la vitamina B₁₂ nell\'ileo.'],
     ['Che cosa trasforma il pepsinogeno in pepsina?', ['L\'acido dello stomaco', 'L\'enteropeptidasi', 'La tripsina', 'La gastrina'], 'L\'enteropeptidasi attiva invece il tripsinogeno.'],
