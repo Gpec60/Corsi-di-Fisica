@@ -24,7 +24,7 @@ const K = {bg: '#0a1216', ink: '#f3f6f4', dim: '#b9c8cd', line: '#4a626c', oro: 
 const PI = Math.PI, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), vic = (a, b, e = .02) => Math.abs(a - b) <= e;
 const T = (g, s, x, y, c = K.ink, a = 'left', z = 14) => { g.fillStyle = c; g.font = z + 'px "Albert Sans",system-ui,sans-serif'; g.textAlign = a;
   // le scritte lunghe restano dentro la figura
-  if (s.length > 5 && g._pr && !g.getTransform().e) { const W = g.canvas.clientWidth, n = g.measureText(s).width; if (n > W - 8) { z *= (W - 8) / n; g.font = z + 'px "Albert Sans",system-ui,sans-serif'; } const m = Math.min(n, W - 8), l = a === 'left' ? 0 : a === 'right' ? m : m / 2; x = clamp(x, l + 4, W - m + l - 4); }
+  if (s.length > 5 && g._pr && !g.getTransform().e) { const W = g._w || g.canvas.clientWidth, n = g.measureText(s).width; if (n > W - 8) { z *= (W - 8) / n; g.font = z + 'px "Albert Sans",system-ui,sans-serif'; } const m = Math.min(n, W - 8), l = a === 'left' ? 0 : a === 'right' ? m : m / 2; x = clamp(x, l + 4, W - m + l - 4); }
   g.fillText(s, x, y); };
 const Ln = (g, P, c, w = 1.5, dash = []) => { g.beginPath(); P.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.strokeStyle = c; g.lineWidth = w; g.lineJoin = 'round'; g.setLineDash(dash); g.stroke(); g.setLineDash([]); };
 const Pol = (g, P, c) => { g.beginPath(); P.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fillStyle = c; g.fill(); };
@@ -64,23 +64,27 @@ function mountFig(el, name, o = {}) {
   if (F.init) F.init(s);
   const gd = o.fl ? null : F.g, sf = o.fl ? null : F.sf;
   if (gd && gd[0][1] && !gd[0][1].cmd && !o.set) for (const k in gd[0][1]) { s[k] = copia(gd[0][1][k]); if (F.ch) F.ch(s, k); }
-  el.innerHTML = (gd ? '<div class="guida"><p aria-live="polite"><span></span></p><button type="button" class="btn"></button></div>' : '')
+  const pe = o.fl ? '' : '</div><div class="dx">'; // a sinistra la figura, a destra comandi e risultati
+  el.innerHTML = (o.fl ? '' : '<div class="sx">') + (gd ? '<div class="guida"><p aria-live="polite"><span></span></p><button type="button" class="btn"></button></div>' : '')
+    + `<canvas style="${o.fl ? `height:${o.h || F.h}px` : `--h:${F.h}`}" role="img" aria-label="${F.nome || 'Figura interattiva'}"></canvas>`
+    + pe
     + (F.s || []).map(([k, q]) => `<div class="seg" data-k="${k}">${q.map(([v, n]) => `<button type="button" data-v="${v}">${n}</button>`).join('')}</div>`).join('')
-    + `<canvas style="height:${o.h || F.h}px" role="img" aria-label="${F.nome || 'Figura interattiva'}"></canvas>`
     + (F.b ? `<div class="seg cmd">${F.b.map(([k, n]) => `<button type="button" data-b="${k}">${n}</button>`).join('')}</div>` : '')
     + (F.c || []).map(c => `<label><span class="row"><span>${c[1]}</span><span class="v"></span></span><input type="range" id="f-${id}-${c[0]}" min="${c[2]}" max="${c[3]}" step="${c[4]}" value="${s[c[0]]}"></label>`).join('')
     + (F.dice ? `<p class="tocco">${F.dice}</p>` : '') + '<div class="out"></div>'
     + (sf ? '<div class="sfida"><h3>Fallo tu</h3><p aria-live="polite"></p><button type="button" class="btn sec" hidden>Un\'altra prova</button></div>' : '')
-    + (o.fl ? '' : '<button type="button" class="stacca">Stacca in finestra</button>');
+    + (o.fl ? '' : '<button type="button" class="stacca">Stacca in finestra</button></div>');
   const cv = el.querySelector('canvas'), out = el.querySelector('.out'), R = [...el.querySelectorAll('input')], V = [...el.querySelectorAll('.v')];
   let last = 0, nsf = 0, fatta = false;
   const f = {name, s, cv, anim: F.anim,
     draw(t = performance.now() / 1e3) {
       if (f.fz) t = f.fz; t -= f.sal || 0;
-      const w = cv.clientWidth, h = cv.clientHeight, k = Math.min(2, devicePixelRatio || 1);
-      if (!w || !h) return;
-      if (cv.width !== Math.round(w * k) || cv.height !== Math.round(h * k)) { cv.width = Math.round(w * k); cv.height = Math.round(h * k); }
-      const g = cv.getContext('2d'); g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, w, h); g._pr = [];
+      const cw = cv.clientWidth, ch = cv.clientHeight, dpr = Math.min(2, devicePixelRatio || 1);
+      if (!cw || !ch) return;
+      if (cv.width !== Math.round(cw * dpr) || cv.height !== Math.round(ch * dpr)) { cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr); }
+      // ogni figura è disegnata per la sua altezza: in una finestra bassa si rimpicciolisce tutta, invece di ammucchiare le scritte
+      const z = f.z = Math.min(Math.max(1, cw / 800), ch / (F.hm || F.h)), w = cw / z, h = ch / z, k = dpr * z;
+      const g = cv.getContext('2d'); g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, w, h); g._pr = []; g._w = w;
       F.d(g, w, h, s, t);
       if (F.live && t - last > .2) { last = t; const x = F.o(s); if (x !== f.txt) out.innerHTML = f.txt = x; prova(); }
     },
@@ -125,12 +129,12 @@ function mountFig(el, name, o = {}) {
   });
   if (F.m) {
     cv.style.touchAction = 'pan-y'; cv.style.cursor = 'grab'; let giu = false;
-    const ev = (e, p) => { const r = cv.getBoundingClientRect(); if (F.m(s, e.clientX - r.left, e.clientY - r.top, r.width, r.height, p)) f.up(); };
+    const ev = (e, p) => { const r = cv.getBoundingClientRect(); if (F.m(s, (e.clientX - r.left) / f.z, (e.clientY - r.top) / f.z, r.width / f.z, r.height / f.z, p)) f.up(); };
     cv.onpointerdown = e => { tocca(); giu = true; cv.setPointerCapture(e.pointerId); ev(e, 0); };
     cv.onpointermove = e => giu && ev(e, 1);
     cv.onpointercancel = cv.onpointerup = () => { giu = false; if (F.lascia) { F.lascia(s); f.up(); } };
     // sul telefono: se si è preso un oggetto la pagina non scorre
-    cv.addEventListener('touchstart', e => { const r = cv.getBoundingClientRect(), q = e.touches[0]; if ((cv.getContext('2d')._pr || []).some(p => Math.hypot(p[0] - q.clientX + r.left, p[1] - q.clientY + r.top) < 36)) e.preventDefault(); }, {passive: false});
+    cv.addEventListener('touchstart', e => { const r = cv.getBoundingClientRect(), q = e.touches[0]; if ((cv.getContext('2d')._pr || []).some(p => Math.hypot(p[0] * f.z - q.clientX + r.left, p[1] * f.z - q.clientY + r.top) < 36)) e.preventDefault(); }, {passive: false});
   }
   const st = el.querySelector('.stacca');
   if (st) st.onclick = () => apri(name, Object.fromEntries((F.c || []).concat(F.s || []).map(c => [c[0], s[c[0]]])));

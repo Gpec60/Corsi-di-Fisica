@@ -8,7 +8,7 @@
   let via = leggi('snella-via', 'sem'), TAPPE = [], ora = null; const viste = leggi('snella-viste', {});
   const nomeParte = id => PARTI.find(p => p[0] === id)[1];
   const mappa = () => {
-    $('mappa').innerHTML = PARTI.filter(p => TAPPE.some(t => t.p === p[0])).map(([id, n]) => `<div><h3><a href="#${id}">${n}</a></h3><ol>${TAPPE.filter(t => t.p === id && !t.apre).map(t => `<li><a href="#${t.id}" class="${viste[t.id] ? 'fatta' : ''}${gio(t.id) ? ' gio' : ''}">${t.n}</a></li>`).join('')}</ol></div>`).join('') + `<div><h3>Per esercitarsi e consultare</h3><ol>${LAB.map(([id, n]) => `<li><a href="#${id}">${n}</a></li>`).join('')}</ol></div>`;
+    $('mappa').innerHTML = PARTI.filter(p => TAPPE.some(t => t.p === p[0])).map(([id, n]) => `<div data-p="${id}"><h3><a href="#${id}">${n}</a></h3><ol>${TAPPE.filter(t => t.p === id && !t.apre).map(t => `<li><a href="#${t.id}" class="${viste[t.id] ? 'fatta' : ''}${gio(t.id) ? ' gio' : ''}">${t.n}</a></li>`).join('')}</ol></div>`).join('') + `<div><h3>Per esercitarsi e consultare</h3><ol>${LAB.map(([id, n]) => `<li><a href="#${id}">${n}</a></li>`).join('')}</ol></div>`;
     const u = TAPPE.find(t => t.id === viste.ultima); $('ripr').hidden = !u; if (u) { $('ripr').href = '#' + u.id; $('ripr').textContent = 'Riprendi: ' + u.n; }
   };
   const montate = new Set(), monta = root => tutti('figure[data-f]', root).forEach(f => { if (!montate.has(f)) { montate.add(f); mountFig(f, f.dataset.f); } });

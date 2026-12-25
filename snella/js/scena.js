@@ -3,15 +3,29 @@
 // colori con un significato fisso in tutto il corso: a = pezzi, b = flusso, ac = tempo e ritmo, no = spreco e difetto, si = valore
 Object.assign(K, {a: '#ff9f43', b: '#5cc8ff', ac: '#ffd23f', no: '#ff6b5e', si: '#6fdca0', leg: '#c98b52'});
 const conA = (c, a) => { const n = parseInt(c.slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; };
-const fondo = (g, w, h, c = '#10252d') => { const G = g.createLinearGradient(0, 0, 0, h); G.addColorStop(0, c); G.addColorStop(1, '#0a1216'); g.fillStyle = G; g.fillRect(0, 0, w, h); };
+const mesc = (a, b, u) => { const p = c => parseInt(c.slice(1), 16), x = p(a), y = p(b), q = k => Math.round((x >> k & 255) * (1 - u) + (y >> k & 255) * u); return '#' + (1 << 24 | q(16) << 16 | q(8) << 8 | q(0)).toString(16).slice(1); };
+// lo schermo di una figura: scuro, con una punta del colore della parte e una quadrettatura appena visibile
+const fondo = (g, w, h, c = '#10252d') => { const G = g.createLinearGradient(0, 0, 0, h); G.addColorStop(0, mesc('#1b313b', c, .3)); G.addColorStop(1, mesc('#101e25', c, .12)); g.fillStyle = G; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(255,255,255,.028)'; for (let x = 40; x < w; x += 40) g.fillRect(x, 0, 1, h); for (let y = 40; y < h; y += 40) g.fillRect(0, y, w, 1); };
 const Rq = (g, x, y, w, h, c, r = 4, bordo) => { g.beginPath(); g.roundRect(x, y, Math.max(0, w), Math.max(0, h), Math.min(r, Math.max(0, w) / 2, Math.max(0, h) / 2)); if (c) { g.fillStyle = c; g.fill(); } if (bordo) { g.strokeStyle = bordo; g.lineWidth = 1.5; g.stroke(); } };
 const Luce = (g, x, y, r, c, a = .8) => { const G = g.createRadialGradient(x, y, 0, x, y, r); G.addColorStop(0, conA(c, a)); G.addColorStop(1, conA(c, 0)); Dot(g, x, y, r, G); };
 // etichetta su fondo scuro, sempre dentro la figura
-const Eti = (g, s, x, y, c = K.ink, a = 'left', z = 14) => { g.font = z + 'px "Albert Sans",system-ui,sans-serif'; const W = g.canvas.clientWidth, n = Math.min(g.measureText(s).width, W - 16); let l = a === 'left' ? x : a === 'right' ? x - n : x - n / 2; l = clamp(l, 8, Math.max(8, W - n - 8)); Rq(g, l - 6, y - z, n + 12, z + 7, 'rgba(6,14,18,.82)', 4); T(g, s, l, y, c, 'left', z); };
+const Eti = (g, s, x, y, c = K.ink, a = 'left', z = 14) => { g.font = z + 'px "Albert Sans",system-ui,sans-serif'; const W = g._w || g.canvas.clientWidth, n = Math.min(g.measureText(s).width, W - 16); let l = a === 'left' ? x : a === 'right' ? x - n : x - n / 2; l = clamp(l, 8, Math.max(8, W - n - 8)); Rq(g, l - 6, y - z, n + 12, z + 7, 'rgba(6,14,18,.82)', 4); T(g, s, l, y, c, 'left', z); };
 // una cassa vista da tre quarti
 const Cassa = (g, x, y, z, c = K.a) => { const q = z / 2, k = z * .28; Pol(g, [[x - q, y - q], [x - q + k, y - q - k], [x + q + k, y - q - k], [x + q, y - q]], '#ffffff'); Pol(g, [[x - q, y - q], [x - q + k, y - q - k], [x + q + k, y - q - k], [x + q, y - q]], conA(c, .72)); Pol(g, [[x + q, y - q], [x + q + k, y - q - k], [x + q + k, y + q - k], [x + q, y + q]], c); Pol(g, [[x + q, y - q], [x + q + k, y - q - k], [x + q + k, y + q - k], [x + q, y + q]], 'rgba(0,0,0,.42)'); g.fillStyle = c; g.fillRect(x - q, y - q, z, z); };
-const Omino = (g, x, y, z, c = K.b, casco = K.ac) => { Rq(g, x - z * .28, y - z * .62, z * .56, z * .62, c, z * .16); Dot(g, x, y - z * .8, z * .2, '#f1c9a5'); g.beginPath(); g.arc(x, y - z * .84, z * .22, PI, 0); g.fillStyle = casco; g.fill(); };
-const Macchina = (g, x, y, w, h, c, acceso) => { Rq(g, x - w / 2, y - h, w, h, '#27424d', 5, '#5d8290'); Rq(g, x - w * .32, y - h * .82, w * .64, h * .34, '#0a1216', 3); if (acceso) Rq(g, x - w * .32, y - h * .82, w * .64 * clamp(acceso, 0, 1), h * .34, conA(c, .85), 3); Dot(g, x + w * .36, y - h * .16, 3.5, acceso ? K.si : K.no); };
+// una persona al lavoro: scarpe, tuta con la banda chiara, braccia, testa e casco (o capelli)
+const Omino = (g, x, y, z, c = K.b, casco = K.ac) => {
+  const u = z / 100; g.beginPath(); g.ellipse(x, y + u, z * .3, z * .05, 0, 0, 7); g.fillStyle = 'rgba(0,0,0,.3)'; g.fill();
+  Rq(g, x - 17 * u, y - 30 * u, 15 * u, 30 * u, '#22333c', 4 * u); Rq(g, x + 2 * u, y - 30 * u, 15 * u, 30 * u, '#22333c', 4 * u);
+  Rq(g, x - 32 * u, y - 66 * u, 12 * u, 34 * u, mesc(c.length === 7 ? c : K.b, '#000000', .18), 6 * u); Rq(g, x + 20 * u, y - 66 * u, 12 * u, 34 * u, mesc(c.length === 7 ? c : K.b, '#000000', .18), 6 * u); Dot(g, x - 26 * u, y - 31 * u, 5.5 * u, '#eebf98'); Dot(g, x + 26 * u, y - 31 * u, 5.5 * u, '#eebf98');
+  Rq(g, x - 22 * u, y - 69 * u, 44 * u, 46 * u, c, 11 * u); Rq(g, x - 22 * u, y - 46 * u, 44 * u, 6 * u, 'rgba(255,255,255,.55)', 0);
+  Rq(g, x - 6 * u, y - 76 * u, 12 * u, 10 * u, '#dba982', 2 * u); Dot(g, x, y - 85 * u, 15 * u, '#f1c9a5'); g.beginPath(); g.arc(x, y - 88 * u, 16.5 * u, PI, 0); g.closePath(); g.fillStyle = casco; g.fill(); if (casco === K.ac || casco === '#fff') Rq(g, x - 20 * u, y - 90 * u, 40 * u, 4 * u, casco, 2 * u);
+};
+// una macchina: corpo chiaro con spigolo in luce, visore che si riempie mentre lavora, spia
+const Macchina = (g, x, y, w, h, c, acceso) => {
+  g.beginPath(); g.ellipse(x, y + 1, w * .56, Math.max(2, h * .04), 0, 0, 7); g.fillStyle = 'rgba(0,0,0,.35)'; g.fill();
+  const G = g.createLinearGradient(x - w / 2, 0, x + w / 2, 0); G.addColorStop(0, '#dfe7ea'); G.addColorStop(.7, '#b4c2c8'); G.addColorStop(1, '#8b9ca4'); Rq(g, x - w / 2, y - h, w, h, G, 5); Rq(g, x - w / 2, y - h * .2, w, h * .2, '#4b606a', 3);
+  Rq(g, x - w * .36, y - h * .86, w * .72, h * .42, '#0f1d24', 3); if (acceso) Rq(g, x - w * .36, y - h * .86, w * .72 * clamp(acceso, 0, 1), h * .42, conA(c, .9), 3); Rq(g, x - w * .36, y - h * .36, w * .3, Math.max(2, h * .05), c, 1); Dot(g, x + w * .3, y - h * .33, Math.max(2.5, w * .055), acceso ? '#1fa463' : K.no); Dot(g, x + w * .3, y - h * .33, Math.max(1, w * .02), '#ffffffaa');
+};
 // numeri a caso ripetibili
 const caso = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const gauss = r => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * PI * r());
