@@ -24,3 +24,7 @@ A parte, fuori dal sommario, c'è [`digestione/`](digestione/), **Digestione 1:1
 ## Come aprire un corso
 
 Ogni corso è una pagina web. Scarica il repository (pulsante **Code**, poi **Download ZIP**), estrai la cartella e apri con il browser `sommario/index.html`: da lì si aprono tutti i corsi. Puoi anche aprire direttamente `index.html` nella cartella di un corso. Serve la connessione a internet per i caratteri e le formule.
+
+## File pronti da inviare
+
+- [Digestione 1:1](https://github.com/Gpec60/Corsi-di-Fisica/raw/main/scarica/Digestione-1-1.zip): il corso intero in un solo file. Il link fa partire subito lo scaricamento; poi si estrae lo zip e si apre il file con il browser.
