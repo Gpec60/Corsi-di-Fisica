@@ -176,3 +176,5 @@ main>section>.band.les{border-top:0}
 .spento{opacity:.75}
 .nw{white-space:nowrap}@media(max-width:600px){.nw{white-space:normal}}@media(min-width:900px){#epoca{top:34%;right:3vw;max-width:min(270px,22vw);text-align:left}}
 @media(max-width:600px){#som span{display:none}header>button,#som{padding-left:9px!important;padding-right:9px!important}header button{white-space:nowrap;font-size:14px}#mdet{position:sticky;bottom:8px;z-index:3;box-shadow:0 0 0 1px #ffffff2e,0 -8px 24px #0009;background:#3a1620}#mban:not(:empty){position:sticky;top:var(--testa,96px);z-index:3;background:#2a1218;padding:8px;border-radius:8px;flex-wrap:nowrap;overflow-x:auto}#mban button{flex:none}}
+#ass .conv .seg{margin:0 0 14px}#ass .conv .seg button{text-align:left;font-size:15px;padding:8px 12px;min-height:40px}#ass .conv .dim{margin-bottom:6px}
+#ass .conv .seg .si{background:#2f6b3a;border-color:#8fd68f;color:#fff;opacity:1}#ass .conv .seg .no{background:#7a2230;border-color:#ff9d86;color:#fff}#ass .pro{flex-wrap:nowrap;overflow-x:auto;flex:none;padding-top:8px}#ass .pro button{flex:none}
