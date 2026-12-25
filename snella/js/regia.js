@@ -4,10 +4,10 @@
 const REGIA = {};
 {
   const pulito = s => s.replace(/\s+/g, ' ').trim(), impronta = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.codePointAt(0), 16777619); return (h >>> 0).toString(16).padStart(8, '0').slice(0, 4); };
-  const punto = s => /[.!?:;»]$/.test(s) ? s : s + '.';
+  const punto = s => /[.!?:;]$/.test(s) ? s : s + '.';
   // il testo di un pezzo di pagina, come va detto
   const detto = e => {
-    if (e.matches('.fo')) return punto(e.dataset.voce);
+    if (e.dataset.voce) return punto(e.dataset.voce);
     if (e.matches('table')) { const R = tutti('tr', e).map(r => [...r.children].map(c => pulito(c.textContent))), th = e.querySelector('th'); return (th ? R.slice(1) : R).map(r => punto(r[0] + (r.length > 1 ? ': ' + r.slice(1).filter(Boolean).join('; ') : ''))).join(' '); }
     return punto(pulito(e.textContent));
   };
@@ -15,19 +15,20 @@ const REGIA = {};
   REGIA.passi = (l, via) => {
     const B = $(l.id), T_ = l.com ? B.querySelector('.txt.' + (via === 'sem' ? 'fac' : 'com')) : B.querySelector('.txt'), P = [], tit = l.com ? (via === 'sem' ? l.t : l.tc || l.t) : l.t;
     P.push({el: B.querySelector('.lega'), testo: punto(tit) + ' ' + l.lega});
-    (FIG[l.f].g || []).forEach((q, i) => P.push({guida: i, testo: punto(pulito(q[0].replace(/<[^>]+>/g, '')))}));
+    const guida = () => (FIG[l.f].g || []).forEach((q, i) => P.push({guida: i, testo: punto(pulito(q[0].replace(/<[^>]+>/g, '')))})); if (!l.poi) guida();
     let tit3 = null; const agg = (el, extra = '') => { P.push({el, testo: (tit3 ? punto(pulito(tit3.textContent)) + ' ' : '') + extra + detto(el), tit: tit3}); tit3 = null; };
-    const gira = r => { for (const e of r.children) { if (e.matches('.dim,details,.scheda,.app')) continue; if (e.matches('h3')) { tit3 = e; continue; } if (e.matches('ul,ol')) { [...e.children].forEach(x => agg(x)); continue; } if (e.matches('.prova')) { const p = e.querySelector('p'); P.push({el: p, testo: 'Una domanda. ' + punto(pulito(p.textContent)), ultima: 1}); continue; } if (e.matches('div') && !e.matches('.fo')) { gira(e); continue; } agg(e); } };
-    gira(T_); const V = l.com ? via : 'uno';
+    const gira = r => { for (const e of r.children) { if (e.matches('.dim,details,.scheda,.app')) continue; if (e.matches('h3')) { tit3 = e; continue; } if (e.matches('ul,ol') && !e.dataset.voce) { [...e.children].forEach(x => agg(x)); continue; } if (e.matches('.prova')) { const p = e.querySelector('p'); P.push({el: p, testo: 'Una domanda. ' + punto(pulito(p.textContent)), ultima: 1}); continue; } if (e.matches('div,aside') && !e.matches('.fo')) { gira(e); continue; } agg(e); } };
+    gira(T_); if (l.poi) { guida(); gira(B.querySelector('.txt.dopo')); } const V = l.com ? via : 'uno';
     P.forEach((p, i) => { p.testo = p.testo.replace(/([.:;!?»])\./g, '$1'); p.chiave = `${l.id}-${V}-${String(i).padStart(2, '0')}-${impronta(p.testo)}`; }); return P;
   };
   const VEL = [.85, 1, 1.15, 1.3];
   let S = null; // lezione in corso
   const ic = {via: '<path d="M7 4v16l13-8z"/>', fer: '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>', ind: '<path d="M19 5v14l-9-7zM5 5h3v14H5z"/>', ava: '<path d="M5 5v14l9-7zM16 5h3v14h-3z"/>', voce: '<path d="M4 9v6h4l5 4V5L8 9zM15.5 8.2a5 5 0 0 1 0 7.6l1 1.2a6.6 6.6 0 0 0 0-10z"/>', zitta: '<path d="M4 9v6h4l5 4V5L8 9zM16 9.4 17.4 8l2 2 2-2L22.8 9.4l-2 2 2 2-1.4 1.4-2-2-2 2L16 13.4l2-2z"/>', capo: '<path d="M12 5a7 7 0 1 1-6.7 5H2l4.5-5L11 10H7.4A5 5 0 1 0 12 7z"/>'}, svg = k => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor">${ic[k]}</svg>`;
-  const tempo = p => 900 + p.testo.length * 62;
+  const tempo = p => 900 + p.testo.length * 84;
   const fig = () => { const c = S.B.querySelector('figure canvas'); return c && c._f; };
   const conta = () => { if (!S) return; const n = S.P.length, i = S.i; S.L.querySelector('.bar i').style.width = (S.fine ? 100 : Math.max(0, i) / n * 100) + '%'; S.L.querySelector('.dv').textContent = i < 0 ? `${n} passi` : S.fine ? 'finito: rispondi alla domanda' : `passo ${i + 1} di ${n}`; const b = S.L.querySelector('[data-r=via]'); b.innerHTML = S.va ? svg('fer') + '<span>Ferma</span>' : svg('via') + `<span>${S.i < 0 || S.fine ? 'Avvia<i> la lezione</i>' : 'Riprendi'}</span>`; b.setAttribute('aria-pressed', !!S.va); };
-  const evid = () => { tutti('.leggo', S.B).forEach(e => e.classList.remove('leggo')); const p = S.P[S.i]; if (!p) return; const e = p.guida !== undefined ? S.B.querySelector('.guida') : p.el; if (!e) return; e.classList.add('leggo'); const r = e.getBoundingClientRect(), alto = innerWidth > 860 ? 90 : 130; if (r.top < alto || r.bottom > innerHeight - 90) scrollTo({top: scrollY + r.top - innerHeight * .3, behavior: still ? 'auto' : 'smooth'}); };
+  // porta in vista il passo che si legge, sotto la barra del lettore
+  const evid = () => { tutti('.leggo', S.B).forEach(e => e.classList.remove('leggo')); const p = S.P[S.i]; if (!p) return; const gu = p.guida !== undefined, e = gu ? S.B.querySelector('.guida') : p.el; if (!e) return; if (!e.matches('.lega')) e.classList.add('leggo'); if (e.matches('.lega')) { scrollTo({top: 0, behavior: still ? 'auto' : 'smooth'}); return; } const r = e.getBoundingClientRect(), alto = S.L.getBoundingClientRect().height + document.querySelector('header').offsetHeight + 12, giu = gu ? S.B.querySelector('figure canvas').getBoundingClientRect().bottom : r.bottom; if (r.top < alto || giu > innerHeight - 70) scrollTo({top: scrollY + r.top - (gu ? alto : innerHeight * .3), behavior: still ? 'auto' : 'smooth'}); };
   const spegni = () => { clearTimeout(S.tm); S.tm = 0; if (S.voce && window.VOCE) VOCE.annulla(); S.voce = 0; };
   const parti = () => {
     const p = S.P[S.i], mio = S, giro = ++S.giro, dopo = () => { if (S === mio && S.giro === giro && S.va) setTimeout(() => S === mio && S.giro === giro && S.va && vai(S.i + 1), 350); };
