@@ -15,9 +15,10 @@ const CORSI = {
     qui: 'Dopo la meccanica: dalle palline legate da molle si passa alla materia continua. Prima della relatività, perché lo sforzo in un solido è il tensore più facile da toccare con mano.',
     solo: 'La parte «Da zero» parte da una molla, da una suola e da una leva. Si può seguire come corso di sola resistenza dei materiali.',
     m: [['tensori', 'Duali e tensori'], ['sforzo', 'Il tensore degli sforzi'], ['autovettori', 'Autovettori']]},
-  FLU: {n: 'Fluidodinamica', c: '#5cc8f2', arrivo: 1,
-    che: 'Acqua e aria in movimento: correnti, vortici, turbolenza.',
+  FLU: {n: 'Fluidodinamica', c: '#5cc8f2', u: 'C3bYQmCcjfTMsQnoEGVtRt', f: 'Fluidodinamica 1-1.html', d: 'fluidi',
+    che: 'Acqua e aria: perché si galleggia, perché un aereo vola, come nascono vortici e turbolenza.',
     qui: 'Dopo i solidi: anche un fluido è materia continua, ma scorre. Prima del caos, che nasce proprio da una pentola d\'aria scaldata da sotto.',
+    solo: 'La parte «Da zero» comincia dall\'aria che ti spinge e dal pollice sul tubo. Da lì arriva un passo alla volta al volo degli aerei.',
     m: [['gradiente', 'Gradiente'], ['stokes', 'Teorema di Stokes']]},
   CAO: {n: 'Caos e complessità', c: '#ff7f93', u: 'EM1SvBvircKUDLGXSEDxsn', f: 'Caos e complessità 1-1.html', d: 'caos',
     che: 'Regole semplici, futuro imprevedibile. Farfalle, frattali, stormi, macchie di leopardo.',
@@ -53,7 +54,7 @@ const ORDINE = ['MAT', 'MEC', 'SOL', 'FLU', 'CAO', 'ELE', 'REL', 'TER', 'QUA', '
 const LEGAMI = [
   ['MAT', 'MEC', 'Derivare e sommare pezzetti: con questo si scrivono le equazioni del moto.', 'integrale', 'azione1', 1],
   ['MAT', 'SOL', 'Una macchina che riceve la direzione di un taglio e restituisce una forza: lo sforzo è un tensore.', 'sforzo', 'cauchy'],
-  ['MAT', 'FLU', 'I vortici che stanno dentro si contano camminando sul bordo.', 'stokes', ''],
+  ['MAT', 'FLU', 'I vortici che stanno dentro si contano camminando sul bordo.', 'stokes', 'ruota'],
   ['MAT', 'CAO', 'Autovalori e autovettori dicono se un equilibrio tiene o cede.', 'autovettori', 'equilibri'],
   ['MAT', 'ELE', 'Il teorema di Stokes è già metà delle equazioni di Maxwell.', 'stokes', 'maxwell'],
   ['MAT', 'REL', 'Sentire la curvatura da dentro: la formica che misura un cerchio diventa il tensore di Riemann.', 'curvatura', 'riemann'],
@@ -62,10 +63,14 @@ const LEGAMI = [
   ['MAT', 'PAR', 'Comporre famiglie di stati mette ordine nello zoo delle particelle.', 'comporre', 'zoo'],
   ['MAT', 'COS', 'Scomporre in onde: così si leggono le macchie del cielo.', 'fourier', 'spettro'],
   ['MEC', 'SOL', 'Tante palline legate da molle, sempre più fitte, diventano un corpo continuo.', 'campo', 'equilibrio', 1],
-  ['SOL', 'FLU', 'Stessa idea di materia continua, ma che scorre invece di resistere.', '', '', 1],
+  ['SOL', 'FLU', 'Stessa idea di materia continua, ma che scorre invece di resistere.', 'cauchy', 'viscosita', 1],
+  ['MEC', 'FLU', 'Vortici che si spingono a vicenda: le loro posizioni seguono le equazioni di Hamilton.', 'liouville', 'anelli'],
+  ['FLU', 'TER', 'Vortici dentro vortici, sempre più piccoli: lo stesso disegno a ogni distanza.', 'cascata', 'scala'],
+  ['FLU', 'REL', 'Un fiume più veloce del suono ha un punto di non ritorno. Con la luce al posto del suono è un orizzonte.', 'sordo', 'coni'],
+  ['FLU', 'QUA', 'Un liquido che scorre senza attrito, e in un anello gira per sempre. La spiegazione è quantistica.', 'superfluido', 'stati'],
   ['SOL', 'REL', 'Lo sforzo dentro un solido, con in più energia e moto, è quello che curva lo spazio.', 'pesa', 'equazioni'],
   ['SOL', 'TER', 'Un elastico tira perché le sue catene cercano il disordine, non perché gli atomi si attirano.', 'gomma', 'gomma'],
-  ['FLU', 'CAO', 'L\'aria scaldata da sotto comincia a girare. Tre equazioni la raccontano, e disegnano una farfalla.', '', 'convezione', 1],
+  ['FLU', 'CAO', 'L\'aria scaldata da sotto comincia a girare. Tre equazioni la raccontano, e disegnano una farfalla.', 'convezione', 'convezione', 1],
   ['MEC', 'CAO', 'Il pendolo doppio: regole precise e futuro imprevedibile.', 'doppio', 'doppio', 1],
   ['MEC', 'ELE', 'La forza che dipende dalla velocità, e la freccia A che la descrive.', 'magnetismo', 'gauge', 1],
   ['MEC', 'TER', 'Una goccia di stati che scorre senza comprimersi. Contare i modi vuol dire misurarla.', 'liouville', 'fasi', 1],
@@ -136,6 +141,7 @@ const FILI = [
     ['QUA', 'hawking', 'Anche un buco nero ha la sua curva di Planck.']]],
   ['Il buco nero', 'Il viaggio da cui è partito tutto, tappa per tappa.', [
     ['MEC', 'keplero', 'Un pianeta che va avanti e indietro in una valle.'],
+    ['FLU', 'sordo', 'Pesci in un fiume che corre più del suono: chi passa quel punto non si fa più sentire.'],
     ['REL', 'orbite', 'Con Einstein la valle cambia forma: vicino al centro non si torna più su.'],
     ['REL', 'coni', 'I coni di luce si inclinano. All\'orizzonte la luce che punta fuori resta ferma.'],
     ['REL', 'collasso', 'Per chi cade dura un attimo. Da lontano sembra non finire mai.'],
@@ -153,6 +159,7 @@ const FILI = [
     ['COS', 'curva', 'E l\'universo intero, che forma ha?']]],
   ['Il tempo e il caso', 'Le leggi non distinguono avanti e indietro. Noi sì. Che cosa succede in mezzo?', [
     ['MEC', 'liouville', 'L\'incertezza non sparisce da sola: la goccia conserva la sua area.'],
+    ['FLU', 'lento', 'In un liquido densissimo il colore che hai mescolato torna indietro.'],
     ['CAO', 'lyapunov', 'Ma la goccia si stira. Un numero dice fin dove si può prevedere.'],
     ['CAO', 'gatto', 'Un gatto diventa rumore, e dopo un po\' ricompare.'],
     ['TER', 'freccia', 'Un bicchiere rotto no: i modi di essere rotto sono troppi.'],
@@ -167,7 +174,7 @@ const TRAGUARDI = [
   ['Fino al buco nero', 'La strada più corta che arriva all\'orizzonte e alla radiazione di Hawking.', {MAT: ['tensori', 'geometria'], MEC: ['azione', 'simmetrie'], REL: ['ristretta', 'tensori', 'generale', 'stelle', 'viaggio'], TER: ['motore', 'caso', 'oltre'], QUA: ['nero', 'quanti', 'lingua', 'misura', 'intreccio']}],
   ['Fino al bosone di Higgs', 'Che cosa serve per capire di che cosa siamo fatti.', {MAT: ['vettori', 'hilbert', 'gruppi'], MEC: ['azione', 'simmetrie', 'oscillare'], ELE: ['cambia', 'onde', 'luce'], REL: ['luce1', 'ristretta'], QUA: ['quanti', 'lingua', 'misura', 'tempo', 'simmetrie'], PAR: ['zero', 'campi', 'dirac', 'feynman', 'forte', 'debole', 'oltre']}],
   ['Fino al Big Bang', 'Per raccontare l\'universo dall\'inizio.', {MAT: ['analisi'], MEC: ['simmetrie'], REL: ['ristretta', 'generale', 'stelle'], TER: ['caso', 'quanti'], PAR: ['zero', 'campi'], COS: ['espande', 'dinamica', 'buio', 'oscura', 'caldo', 'suono', 'inizio']}],
-  ['Fino al caos', 'Farfalle, frattali e stormi, con la meccanica che serve.', {MAT: ['analisi', 'vettori'], MEC: ['oscillare', 'hamilton', 'oltre'], FLU: [], TER: ['caso', 'materia'], CAO: ['zero', 'ordine', 'nascita', 'strani', 'conserva', 'frattali', 'complessi']}]];
+  ['Fino al caos', 'Farfalle, frattali e stormi, con la meccanica che serve.', {MAT: ['analisi', 'vettori'], MEC: ['oscillare', 'hamilton', 'oltre'], FLU: ['moto', 'vortici', 'turbolenza', 'oltre'], TER: ['caso', 'materia'], CAO: ['zero', 'ordine', 'nascita', 'strani', 'conserva', 'frattali', 'complessi']}]];
 
 // Corsi fuori dalla fisica: un posto a parte, senza legami con la mappa. cart = cartella accanto a questa nella copia senza internet, parti = [nome, id, quante tappe]
 const ALTRI = [{k: 'SNE', n: 'Produzione snella', c: '#ffd23f', u: '2bELS1tH67SrswvxLEe7Qt', cart: 'Produzione snella 1-1/Apri il corso.html', d: 'snella',

@@ -1,6 +1,15 @@
 // Indice di tutte le tappe, ricavato dalle pagine dei corsi con indice.js: [parte, id, [[id tappa, titolo], …]]
 'use strict';
 const INDICE = {
+  FLU: [
+    ["Da zero", "zero", [["spinta", "L'aria che ti spinge"], ["litro", "Quanto pesa un litro"], ["dito", "Il pollice sul tubo"], ["frecce", "Una freccia in ogni punto"]]],
+    ["I fluidi in quiete", "quiete", [["profondo", "Conta solo quanto sei sotto"], ["pascal", "Sollevare un'auto con una mano"], ["archimede", "Perché si galleggia"], ["nave", "Perché la nave non si rovescia"], ["atmosfera", "Viviamo in fondo a un oceano d'aria"], ["bolle", "La pelle dell'acqua"], ["capillare", "L'acqua che si arrampica"]]],
+    ["Descrivere il moto", "moto", [["ponte", "Dal ponte o dalla barca"], ["strozzo", "Niente si perde per strada"], ["stira", "Stirata, girata, spostata"], ["ruota", "Girare in tondo non è girare su se stessi"], ["componi", "Costruire una corrente"]]],
+    ["Il fluido perfetto", "ideale", [["curva", "L'acqua va da dove è più spinta"], ["bernoulli", "Chi corre, preme meno"], ["torricelli", "La botte con i fori"], ["cilindro", "Il ponte che non sente il fiume"], ["magnus", "Il tiro a effetto"], ["ala", "Perché un aereo vola"], ["onde", "L'onda passa, l'acqua resta"], ["kelvin", "Anatre e portaerei"]]],
+    ["Navier-Stokes", "viscoso", [["viscosita", "Strati che si trascinano"], ["navier", "L'equazione di tutto quello che scorre"], ["tubo", "La quarta potenza"], ["reynolds", "Il numero che decide tutto"], ["lento", "Il mondo dove il tempo torna indietro"], ["strato", "Un velo sottile che comanda"], ["stacca", "Quando l'aria molla la presa"], ["resistenza", "Le fossette della palla da golf"]]],
+    ["I vortici", "vortici", [["vasca", "Lo scarico della vasca"], ["anelli", "Gli anelli di fumo"], ["karman", "Perché i fili cantano"], ["riccioli", "Le nuvole a cavallone"], ["ciclone", "Il vento che non va dove dovrebbe"]]],
+    ["La turbolenza", "turbolenza", [["transizione", "Quando il filo si spezza"], ["stiramento", "Tirare un vortice"], ["cascata", "Vortici grandi hanno vortici piccoli"], ["duedim", "La macchia di Giove"], ["media", "Rinunciare al dettaglio"], ["galleria", "La tua galleria del vento"], ["millennio", "Un milione di dollari"]]],
+    ["Oltre", "oltre", [["suono", "Il bang dell'aereo"], ["ugello", "Allargare per accelerare"], ["convezione", "Il caldo che sale"], ["strani", "Ketchup e sabbie mobili"], ["superfluido", "Il liquido che non si ferma"], ["sordo", "Un buco nero in un fiume"]]]],
   SOL: [
     ["Da zero", "zero", [["molla", "Tutto è una molla"], ["area", "Non conta la forza, conta dove si appoggia"], ["allunga", "L'allungamento giusto da guardare"], ["leva", "La forza e il suo braccio"]]],
     ["Lo sforzo", "sforzo", [["taglio", "Tagliare con l'immaginazione"], ["cauchy", "Tre facce bastano per tutte"], ["mohr", "Girare il quadrato"], ["principali", "La posizione in cui tutto è semplice"], ["frange", "Vedere la forza"], ["equilibrio", "Ogni fetta deve stare in piedi"], ["colonna", "Perché non ci sono montagne di cento chilometri"]]],
