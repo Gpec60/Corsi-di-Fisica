@@ -15,7 +15,7 @@
   const passaggi = (L, verso) => L.map(l => { const o = l[verso], c = CORSI[o], a = l[3] && lez(l[0], l[3]), b = l[4] && lez(l[1], l[4]); return `<li><button type="button" data-vai="${o}" style="--c:${c.c}">${c.n}</button><p>${l[2]}</p>${a || b ? `<small>${a && b ? `Da ${a} a ${b}` : a ? `Da ${a}` : `Porta a ${b}`}</small>` : ''}</li>`; }).join('');
   function scheda(k) {
     scelto = k; const c = CORSI[k], P = LEGAMI.filter(l => l[1] === k), D = LEGAMI.filter(l => l[0] === k), e = $('scheda'); e.style.setProperty('--c', c.c);
-    e.innerHTML = `<h2>${c.n}</h2><p class="che">${c.che}</p>${c.arrivo ? '<p class="arr">Questo corso è in arrivo. Il suo posto è già qui.</p>' : `<div class="seg"><a class="btn" href="${url(k)}" target="_blank" rel="noopener">Apri il corso</a><button type="button" data-fatto="${k}" aria-pressed="${!!fatti[k]}">${fatti[k] ? 'Finito' : 'Segna come finito'}</button></div>`}
+    e.innerHTML = `<h2>${c.n}</h2><p class="che">${c.che}</p>${c.arrivo ? '<p class="arr">Questo corso è in arrivo. Il suo posto è già qui.</p>' : `<div class="seg"><a class="btn" href="${url(k)}" target="_blank" rel="noopener">Apri il corso</a><button type="button" data-fatto="${k}" aria-pressed="${!!fatti[k]}">${fatti[k] ? 'Finito' : 'Segna come finito'}</button></div>${modo === 'file' ? `<p class="rete"><a href="https://claude.ai/artifact/${c.u}" target="_blank" rel="noopener">Versione online</a>, la più aggiornata. Serve internet, e si apre solo con l'account Claude di chi l'ha creata.</p>` : ''}`}
       <h3>Perché sta qui</h3><p>${c.qui}</p>${c.solo ? `<h3>Se vuoi solo questo</h3><p>${c.solo}</p>` : ''}
       ${P.length ? `<h3>Che cosa riceve</h3><ul>${passaggi(P, 0)}</ul>` : ''}${D.length ? `<h3>Che cosa apre</h3><ul>${passaggi(D, 1)}</ul>` : ''}`;
     e.scrollTop = 0; tutti('.nodo').forEach(b => { const o = b.dataset.k, v = o === k || LEGAMI.some(l => (l[0] === k && l[1] === o) || (l[1] === k && l[0] === o)); b.setAttribute('aria-pressed', o === k); b.classList.toggle('via', !v); });
@@ -52,7 +52,7 @@
     }
   }
   let vista = true, prima = 0; new IntersectionObserver(e => vista = e[0].isIntersecting).observe(cv);
-  const gira = ms => { if (vista && !fermo.matches && ms - prima > 30) { prima = ms; disegna(ms / 1e3); } requestAnimationFrame(gira); };
+  const gira = ms => { if (!fermo.matches && ms - prima > 30) { prima = ms; if (vista) disegna(ms / 1e3); for (const q of quadri) if (q.v) q.fa(ms / 1e3); } requestAnimationFrame(gira); };
 
   // ---------- ordine e traguardi
   let meta = leggi('som-meta', 0); if (!TRAGUARDI[meta]) meta = 0;
@@ -73,6 +73,11 @@
     $('filo').innerHTML = `<div><h3>${n}</h3><p>${d}</p></div><ol>${L.map(([k, id, x]) => `<li style="--c:${CORSI[k].c}"><small>${CORSI[k].n}</small><a href="${url(k, id)}" target="_blank" rel="noopener">${NOMI[k][id]}</a><p>${x}</p></li>`).join('')}</ol>`;
   }
 
+  // ---------- fuori dalla fisica
+  const altro = (a, id) => (modo === 'file' ? encodeURI('../' + a.cart) : modo === 'cartelle' ? `../${a.d}/index.html` : 'https://claude.ai/artifact/' + a.u) + (id ? '#' + id : '');
+  $('altri').innerHTML = ALTRI.map(a => `<div class="altro" style="--c:${a.c}"><canvas data-e="${a.k}" aria-hidden="true"></canvas><div><h3>${a.n}</h3><p>${a.che}</p><p>${a.come}</p><a class="btn" href="${altro(a)}" target="_blank" rel="noopener">Apri il corso</a>${modo === 'file' ? `<p class="rete">Ha la voce registrata e sta in una cartella sua: per aprirlo da qui, copia «${a.cart.split('/')[0]}» accanto a questa cartella. Se sei in rete c'è anche la <a href="https://claude.ai/artifact/${a.u}" target="_blank" rel="noopener">versione online</a>, privata.</p>` : ''}</div><div class="parti">${a.parti.map(([n, id, q]) => `<a href="${altro(a, id)}" target="_blank" rel="noopener">${n}<span>${q}</span></a>`).join('')}</div></div>`).join('');
+  const quadri = tutti('canvas[data-e]').map(c => { const d = Math.min(2, devicePixelRatio || 1), q = {c, g: c.getContext('2d'), v: false}; c.width = c.height = 220 * d; q.g.setTransform(d, 0, 0, d, 110 * d, 110 * d); new IntersectionObserver(e => q.v = e[0].isIntersecting).observe(c); q.fa = t => { q.g.clearRect(-110, -110, 220, 220); EMB[c.dataset.e](q.g, 104, t); }; q.fa(1); return q; });
+
   // ---------- tutte le tappe
   $('indice').innerHTML = DISP.map(k => `<details data-c="${k}" style="--c:${CORSI[k].c}"><summary>${CORSI[k].n}<span>${conta(k)} tappe</span></summary><div class="col">${INDICE[k].map(([n, id, L]) => `<div><h4>${lez(k, id, n)}</h4><ul>${L.map(([i, t]) => `<li>${lez(k, i, t)}</li>`).join('')}</ul></div>`).join('')}</div></details>`).join('');
   const piano = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/’/g, '\'');
@@ -90,6 +95,7 @@
     if (d.meta) { meta = +d.meta; scrivi('som-meta', meta); ordine(); }
     if (d.filo) { filo = +d.filo; mostraFilo(); }
   });
+  if (modo === 'file') $('online').hidden = false;
   $('conto').textContent = `${DISP.length} corsi, ${DISP.reduce((s, k) => s + conta(k), 0)} tappe, ${K.length - DISP.length} corsi in arrivo.`;
   const daCorso = () => K.find(k => CORSI[k].d && location.hash.slice(1) === (CORSI[k].g || CORSI[k].d)); // arrivando da un corso (#quantistica) si apre la sua scheda
   addEventListener('hashchange', () => { const k = daCorso(); if (k) scheda(k); });

@@ -11,6 +11,10 @@ const TAU = 2 * Math.PI, EMB = (() => {
   const GAS = (() => { const R = caso(5); return Array.from({length: 26}, () => { const a = R() * TAU, v = .3 + R() * 1.1; return {f: R() * TAU, a, v, s: R()}; }); })();
   const COS_ = (() => { const R = caso(31); return Array.from({length: 90}, () => [R() * TAU, sqrt(R()), R()]); })();
   return {
+    SNE(g, r, t) { // un pezzo alla volta: quattro postazioni, ognuna aggiunge qualcosa
+      const L = r * 1.7, x0 = -L / 2, y = r * .32; linea(g, [[x0, y], [-x0, y]], '#ffd23f', 3, .8); for (let i = 0; i < 9; i++) punto(g, x0 + ((i / 9 + t * .06) % 1) * L, y + r * .1, r * .045, '#ffd23f', .7);
+      for (let s = 0; s < 4; s++) { const x = x0 + L * (s + .5) / 4, f = (t * .24 * 4 + 40) % 1, giu = f > .35 && f < .65 ? 1 : 0; linea(g, [[x, -r * .62], [x, -r * (giu ? .06 : .26)]], '#fff3bf', 3); punto(g, x, -r * .62, r * .08, '#ffd23f'); }
+      const f = t * .24 * 4, p = f % 1, m = p < .3 ? p / .3 * .5 : p < .7 ? .5 : .5 + (p - .7) / .3 * .5; for (let s = 0; s < 4; s++) { const x = x0 + L * (s + m) / 4, n = s + (p > .5 ? 1 : 0), q = r * .11; g.globalAlpha = 1; g.fillStyle = '#ff8a3d'; g.fillRect(x - q, y - q * 2, q * 2, q * 2 - 2); if (n > 1) { g.fillStyle = '#7fd4ff'; g.fillRect(x - q, y - q * 2.6, q * 2, q * .6); } if (n > 2) punto(g, x, y - q, q * .5, '#fff'); if (n > 3) punto(g, x, y - q * 3, q * .45, '#8be36b'); } },
     MAT(g, r, t) { // fibrazione di Hopf in proiezione stereografica
       const T = .45, ct = cos(T), st = sin(T), W = t * .12;
       for (let k = 0; k < 3; k++) for (let j = 0; j < 10; j++) {
