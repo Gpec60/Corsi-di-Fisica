@@ -18,7 +18,10 @@ label{display:block}.row{display:flex;justify-content:space-between;gap:12px}.ro
 header{position:sticky;top:0;z-index:9;background:#110a22;border-bottom:1px solid #33244f;display:flex;align-items:center;gap:8px;padding:8px max(2.5vw,12px)}
 .mar{font:400 21px/1 "Young Serif",Palatino,Georgia,serif;white-space:nowrap;color:var(--ink);text-decoration:none;padding:12px 0}
 #dove{flex:1;color:var(--dim);font-size:15px;padding-left:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#vol{width:80px}#vol[hidden]{display:none}
-@media(max-width:640px){header{flex-wrap:wrap}.mar{flex:1 0 100%;padding:4px 0}#dove{display:none}header button{flex:1;padding:0 6px;font-size:15px}}
+#som{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;color:var(--ink);font-size:16px;text-decoration:none;white-space:nowrap}#som:hover{color:var(--ac)}#som svg{flex:none}#som i{font-style:normal}#som span{display:inline-block}#som span::first-letter{text-transform:uppercase}
+@media(max-width:900px){#som i{display:none}}
+@media(max-width:640px){header{flex-wrap:wrap}.mar{flex:1 0 calc(100% - 106px);padding:4px 0}#som{padding:0 6px;margin-right:-4px}#dove{display:none}header button{flex:1;padding:0 6px;font-size:15px}}
+@media(max-width:380px){.mar{flex-basis:calc(100% - 60px)}#som span{display:none}}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:8px;background:var(--hot);color:#2a0800;font-weight:600;text-decoration:none;white-space:nowrap}.btn.sec{background:#2a1a48;color:var(--ink);border:1px solid var(--line)}.btn[hidden]{display:none}
 #cop{position:relative;height:calc(100vh - 62px);max-height:860px;min-height:540px;overflow:hidden;background:#000}#cophero{position:absolute;inset:0}#cophero canvas{height:100%!important;min-height:0}
 #cop .tit{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:36px;max-width:620px;text-shadow:0 1px 10px #000,0 0 30px #000}#cop h1{font-size:clamp(28px,9.6vw,84px)}#cop p{font-size:19px}#cop .btn{text-shadow:none;white-space:normal;height:auto;max-width:100%}#cop small{display:block;margin-top:16px}

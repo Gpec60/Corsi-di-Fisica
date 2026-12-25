@@ -1,0 +1,35 @@
+:root{color-scheme:dark;--bg:#0b0a16;--su:#151329;--ink:#f4f3f8;--dim:#bdb8cf;--line:#35314f;--c:#ffd978}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Albert Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+h1,h2,h3,h4,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{font-family:"Marcellus",Palatino,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,58px)}h2{font-size:clamp(30px,3.6vw,42px)}h3{font-size:25px}small{font-size:14.5px;color:var(--dim)}a{color:inherit;text-decoration-color:color-mix(in srgb,var(--c) 70%,transparent);text-underline-offset:3px}a:hover{color:var(--c)}
+button,input{font:inherit;font-size:16px;color:var(--ink);background:#211e3b;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 16px}button{cursor:pointer}button:hover{border-color:var(--c)}
+button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#17130a}:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:8px;background:var(--c);color:#17130a;font-weight:600;text-decoration:none}.btn:hover{color:#000;filter:brightness(1.12)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.in{max-width:1320px;margin:auto}.band{padding:clamp(44px,6vw,88px) max(4vw,16px)}.band.su{background:var(--su)}.band>.in>p{max-width:68ch;margin-top:14px;color:var(--dim)}
+
+.cima{padding:clamp(22px,3vw,36px) max(4vw,16px) 0;background:var(--bg)}.testa{display:flex;flex-wrap:wrap;align-items:end;gap:10px 40px}.testa div{flex:1 1 340px}.testa p{max-width:62ch;margin-top:8px;color:var(--dim)}.testa small{flex:none}
+.scena{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;margin-top:14px;padding-bottom:36px}
+#campo{position:relative;height:clamp(560px,76vh,720px)}#mappa{position:absolute;inset:0;width:100%;height:100%}
+.nodo{position:absolute;transform:translateX(-50%);background:none;border:0;padding:0 2px 4px;border-radius:12px;text-align:center;line-height:1.15;font-size:15.5px;font-weight:500;color:var(--ink);text-shadow:0 0 6px var(--bg),0 0 6px var(--bg),0 0 10px var(--bg);transition:opacity .25s}.nodo small{display:block;font-size:13.5px;margin-top:2px}.nodo[aria-pressed=true]{background:none;color:var(--c)}.nodo:hover{color:var(--c)}.nodo.via{opacity:.62}
+#scheda{height:clamp(560px,76vh,720px);overflow-y:auto;background:var(--su);border-radius:14px;padding:24px;scrollbar-color:var(--line) transparent}#scheda h2{font-size:32px;color:var(--c)}#scheda .che{margin:8px 0 16px}#scheda h3{font-size:21px;margin:24px 0 6px}#scheda li{padding:12px 0;border-top:1px solid var(--line)}#scheda li p{margin-top:2px}#scheda li button{background:none;border:0;padding:0;min-height:32px;color:var(--c);font-weight:600}#scheda li button:hover{text-decoration:underline}#scheda .arr{color:var(--c)}
+@media(max-width:999px){.scena{grid-template-columns:minmax(0,1fr)}#scheda{height:auto;margin:0 calc(-1*max(4vw,16px));border-radius:0;padding:28px max(4vw,16px)}.scena{padding-bottom:0}}
+@media(max-width:660px){#campo{height:960px}.nodo{font-size:14.5px}}
+
+#mete,#fili{margin-top:24px}#frase{margin-top:18px!important;color:var(--ink)!important}
+#passi{margin-top:26px}#passi li{display:grid;grid-template-columns:56px minmax(0,1.15fr) minmax(0,1fr) 120px;gap:8px 28px;padding:26px 0;border-top:1px solid var(--line);align-items:start}
+.num{font:400 44px/1 "Marcellus",Palatino,Georgia,serif;color:var(--c)}#passi p{margin-top:6px;color:var(--dim)}#passi .mat{color:var(--ink);font-size:16px}#passi h3 small{font-family:"Albert Sans",system-ui,sans-serif}
+.parti{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(180px,100%),1fr));gap:0 20px}.parti a{display:flex;justify-content:space-between;gap:10px;padding:8px 0;text-decoration:none;border-bottom:1px solid var(--line)}.parti span{color:var(--c)}.fa{display:grid;gap:8px}.fa button{padding:0 8px}
+@media(max-width:999px){#passi li{grid-template-columns:44px minmax(0,1fr)}.parti,.fa{grid-column:2}.fa{display:flex}.num{font-size:36px}}
+@media(max-width:560px){#passi li{grid-template-columns:32px minmax(0,1fr);gap:8px 12px}.num{font-size:29px}.parti,.fa{grid-column:1/-1}}
+
+#filo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:28px 56px;margin-top:36px}#filo h3{font-size:clamp(30px,3.4vw,40px)}#filo>div p{margin-top:12px;color:var(--dim);max-width:44ch}
+#filo li{position:relative;padding:0 0 30px 40px}#filo li::before{content:"";position:absolute;left:4px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:0 0 18px var(--c);z-index:1}#filo li:not(:last-child)::after{content:"";position:absolute;left:11px;top:14px;bottom:-8px;width:2px;background:var(--line)}#filo li:last-child{padding-bottom:0}#filo small{display:block;color:var(--c);line-height:1.6}#filo li a{font:400 24px/1.15 "Marcellus",Palatino,Georgia,serif;text-decoration-thickness:1px}#filo li p{margin-top:4px;color:var(--dim)}
+@media(max-width:760px){#filo{grid-template-columns:minmax(0,1fr)}}
+
+label{display:block;margin:26px 0 6px}#cerca{width:min(100%,460px)}#quante{min-height:1.6em;margin-top:8px!important}
+details{border-top:1px solid var(--line)}summary{cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;font:400 25px/1.2 "Marcellus",Palatino,Georgia,serif;list-style:none}summary::-webkit-details-marker{display:none}summary:hover,details[open]>summary{color:var(--c)}summary span{font:400 15px "Albert Sans",system-ui,sans-serif;color:var(--dim);white-space:nowrap}
+.col{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:28px 40px;padding:8px 0 36px}.col h4{font-size:17px;margin-bottom:6px}.col h4 a{color:var(--c);text-decoration:none}.col li a{display:block;padding:7px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--dim)}.col a:hover{color:var(--c)}[hidden]{display:none!important}
+footer{padding:28px max(4vw,16px) 48px;color:var(--dim);font-size:15px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
