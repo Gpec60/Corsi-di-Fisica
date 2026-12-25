@@ -1,6 +1,8 @@
 // Mappa, scheda del corso scelto, ordine, fili, elenco completo
 'use strict';
 {
+  // nella copia pubblica i corsi non ancora caricati restano «in arrivo», senza collegamenti
+  if (document.documentElement.dataset.link === 'cartelle') for (const k of ORDINE) if (CORSI[k].privato) { CORSI[k].arrivo = 1; for (const l of LEGAMI) { if (l[0] === k) l[3] = ''; if (l[1] === k) l[4] = ''; } for (const f of FILI) f[2] = f[2].filter(x => x[0] !== k); }
   const $ = i => document.getElementById(i), tutti = (s, e = document) => [...e.querySelectorAll(s)], K = Object.keys(CORSI), DISP = ORDINE.filter(k => !CORSI[k].arrivo);
   const leggi = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }, scrivi = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* senza memoria funziona lo stesso */ } };
   const modo = document.documentElement.dataset.link; // web = claude.ai, file = copia senza internet, cartelle = repository
