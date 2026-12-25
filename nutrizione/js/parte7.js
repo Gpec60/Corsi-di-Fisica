@@ -35,7 +35,7 @@ L({id: 'elettroliti', parte: 'acqua', t: 'Sodio, potassio, cloro e pH', f: 'ph',
 <h3>Potassio</h3><p><b>Ipokaliemia</b> da diarrea, diuretici, scarso apporto: debolezza muscolare, apatia, alterazioni del cuore. Per bocca è poco tossico, perché si assorbe piano e il rene lo elimina. Per <b>endovena</b> in fretta può fermare il cuore.</p>
 <h3>Sodio</h3><p>In un adulto di 65 kg circa 4 moli, di cui 1,5 nell'<b>osso</b>. L'<b>aldosterone</b> lo trattiene scambiandolo con K⁺ e H⁺.</p>
 <h3>pH del sangue</h3><p class="fo">pH = 6,1 + log [HCO₃⁻] / (0,03 · pCO₂)</p><p>Tamponi fuori dalla cellula: <b>bicarbonato</b> (il principale), fosfato, proteine. Dentro: emoglobina e proteine. Il <b>polmone</b> corregge in minuti eliminando CO₂, il <b>rene</b> in ore o giorni regolando HCO₃⁻ e H⁺.</p>
-<div class="occhio"><h3>Occhio agli appunti</h3><p>Il pH del sangue arterioso nei libri è <b>7,35-7,45</b> (dispensa: 7,33-7,43). Il tampone è il <b>bicarbonato</b>, non il carbonato. Il sodio intracellulare è di solito <b>10-15 mmol/L</b> (dispensa: 2). Il solfato è SO₄²⁻, con due cariche.</p></div>`,
+<div class="occhio"><h3>Occhio agli appunti</h3><p>Il pH normale del sangue arterioso è <b>7,35-7,45</b> (dispensa: 7,33-7,43). Il tampone è il <b>bicarbonato</b>, non il carbonato. Il sodio intracellulare è di solito <b>10-15 mmol/L</b> (dispensa: 2). Il solfato è SO₄²⁻, con due cariche.</p></div>`,
   k: ['Na⁺ fuori 145, K⁺ dentro 150.', 'Polmone in minuti, rene in giorni.', 'Vomito alcalosi, diarrea acidosi.'],
   q: [['Il principale catione intracellulare è…', ['il potassio', 'il sodio', 'il calcio', 'il cloro'], 'Circa 150 mmol/L.'],
     ['Il principale anione extracellulare è…', ['il cloruro', 'il bicarbonato', 'il fosfato', 'il solfato'], '100-110 mmol/L.'],

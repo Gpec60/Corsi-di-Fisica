@@ -58,3 +58,4 @@ table{border-collapse:collapse;width:100%;margin:14px 0;font-size:16px;line-heig
 @media print{.testa,#passo,.fisst~*,.btn{display:none!important}body{background:#fff;font-size:12px}.fisst section{break-inside:avoid}}
 figure:has([data-k=m] [data-v=g][aria-pressed=true]) :is(.cmd,.tocco){display:none}.np{display:inline-block;background:var(--ink);color:#fff;border-radius:6px;padding:0 8px;margin-right:8px;font-size:14px;font-weight:700}
 @media(max-width:640px){.aper .gran{padding:14px}.punti,.punti tbody,.punti tr,.punti th,.punti td{display:block;border:0;min-width:0;width:auto}.punti thead{display:none}.punti tr{border-bottom:1px solid var(--linea,#c9d6c4);padding:12px 14px}.punti th,.punti td{padding:2px 0;height:auto}.punti td::before{content:attr(data-t);color:var(--dim)}}
+.punti .fonte{font-size:15px}
