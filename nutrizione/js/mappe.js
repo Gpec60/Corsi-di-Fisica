@@ -1,0 +1,39 @@
+// Mappe mentali: si aprono ramo per ramo, oppure si ricostruiscono a memoria
+'use strict';
+PAG.mappe = (m, quale) => {
+  if (!MAPPE[quale]) quale = 'regole';
+  const COL = ['#c93225', '#2f8a3c', '#3c4fa8', '#a65400', '#8a2f9e'], esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  let modo = 'e', aperti_ = new Set([0]), scelto = null, messi = {}, preso = null, banco = [], errori = 0;
+  m.innerHTML = `<section class="fascia prima"><div class="in"><h1>Mappe mentali</h1><p>Prima esplora: tocca un ramo per aprirlo e una foglia per leggerla. Poi ricostruisci a memoria.</p><div class="seg">${PARTI.map(p => `<a class="btn sec" href="#mappe-${p[0]}"${p[0] === quale ? ' aria-current="page"' : ''}>${p[1]}</a>`).join('')}</div><div class="seg" id="mmod"><button type="button" data-o="e">Esplora</button><button type="button" data-o="r">Ricostruisci</button><button type="button" id="mtut"></button></div><div id="mban"></div><div id="mtela"></div><div id="mdet" aria-live="polite"></div></div></section>`;
+  const M = MAPPE[quale], R_ = M.slice(1), chiave = (i, j) => i + '-' + j, lg = document.createElement('canvas').getContext('2d'), mis = (s, z, b) => { lg.font = `${b ? 700 : 500} ${z}px Figtree,system-ui,sans-serif`; return lg.measureText(s).width; };
+  const foglia = k => { const [i, j] = k.split('-'); return R_[i][1][j]; }, dice = h => $('mdet').innerHTML = chi(h);
+  function disegna() {
+    const W = $('mtela').clientWidth || 900, st = W < 820, H1 = 46, H2 = 40, g = 10, N = [], F = [], ap = i => modo === 'r' || aperti_.has(i), alt = i => ap(i) ? Math.max(H1, R_[i][1].length * (H2 + g) - g) : H1;
+    const nodo = (x, y, w, h, t, c, k, cls, on) => { const sc = scelto === k || preso === k; N.push(`<g data-n="${k}" tabindex="0" role="button" aria-label="${t === '?' ? 'Casella vuota' : esc(t)}"${cls === 'r' && modo === 'e' ? ` aria-expanded="${on}"` : ''}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${cls === 'f' ? 8 : 14}" fill="${cls === 'f' ? '#fff' : c}" stroke="${sc ? '#231330' : c}" stroke-width="${sc ? 3.5 : 2}"${t === '?' ? ' stroke-dasharray="6 5"' : ''}/><text x="${x + w / 2}" y="${y + h / 2 + 5.5}" text-anchor="middle" fill="${cls === 'f' ? '#231330' : '#fff'}" font-size="${cls === 'c' ? 19 : 16}" font-weight="${cls === 'f' ? 500 : 700}">${esc(t)}</text></g>`); };
+    const filo = (x, y, X, Y, c, l) => F.push(`<path d="M${x} ${y}C${(x + X) / 2} ${y} ${(x + X) / 2} ${Y} ${X} ${Y}" fill="none" stroke="${c}" stroke-width="${l}"/>`), eti = (i, j) => modo === 'r' && !messi[chiave(i, j)] ? '?' : R_[i][1][j][0], fw = Math.max(...R_.flatMap(r => r[1].map(f => mis(f[0], 16) + 28)), 90), rw = Math.max(...R_.map(r => mis(r[0], 16, 1) + 32)), cw = mis(M[0], 19, 1) + 44; let tot, L_;
+    if (st) {
+      L_ = W; const x0 = 12, xr = 34, xf = 62, yc = 38, P = []; let y = 80; R_.forEach((r, i) => { P.push([i, y]); y += H1 + g; if (ap(i)) r[1].forEach((f, j) => { P.push([i, y, j]); y += H2 + g; }); y += 8; }); let ur = yc;
+      for (const [i, yy, j] of P) { const c = COL[i % 5]; if (j === undefined) { F.push(`<path d="M${x0 + 10} ${yc}V${yy + H1 / 2 - 8}Q${x0 + 10} ${yy + H1 / 2} ${xr} ${yy + H1 / 2}" fill="none" stroke="${c}" stroke-width="3"/>`); ur = yy + H1; } else F.push(`<path d="M${xr + 12} ${ur}V${yy + H2 / 2 - 8}Q${xr + 12} ${yy + H2 / 2} ${xf} ${yy + H2 / 2}" fill="none" stroke="${c}" stroke-width="2"/>`); }
+      nodo(x0, 14, cw, 48, M[0], '#231330', 'c', 'c'); for (const [i, yy, j] of P) j === undefined ? nodo(xr, yy, mis(R_[i][0], 16, 1) + 32, H1, R_[i][0], COL[i % 5], 'r' + i, 'r', ap(i)) : nodo(xf, yy, Math.min(W - xf - 10, mis(eti(i, j), 16) + (eti(i, j) === '?' ? 90 : 28)), H2, eti(i, j), COL[i % 5], chiave(i, j), 'f'); tot = y;
+    } else {
+      const dx = [], sx = []; let a = 0, b = 0; R_.forEach((r, i) => { const h = r[1].length; if (a <= b) { dx.push(i); a += h; } else { sx.push(i); b += h; } }); const somma = Z => Z.reduce((s, i) => s + alt(i) + 30, -30); tot = Math.max(somma(dx), somma(sx), 300) + 50; const gap = clamp((W - cw - 2 * rw - 2 * fw - 24) / 4, 34, 110); L_ = Math.max(W, cw + 2 * rw + 2 * fw + 4 * gap + 24); const X = L_ / 2, yc = tot / 2;
+      for (const [Z, v] of [[dx, 1], [sx, -1]]) { let y = (tot - somma(Z)) / 2; for (const i of Z) { const h = alt(i), ym = y + h / 2, c = COL[i % 5], xr = v > 0 ? X + cw / 2 + gap : X - cw / 2 - gap - rw; filo(X + v * cw / 2, yc, v > 0 ? xr : xr + rw, ym, c, 5); nodo(xr, ym - H1 / 2, rw, H1, R_[i][0], c, 'r' + i, 'r', ap(i)); if (ap(i)) R_[i][1].forEach((f, j) => { const yy = ym - (R_[i][1].length * (H2 + g) - g) / 2 + j * (H2 + g), xf = v > 0 ? xr + rw + gap : xr - gap - fw; filo(v > 0 ? xr + rw : xr, ym, v > 0 ? xf : xf + fw, yy + H2 / 2, c, 2.5); nodo(xf, yy, fw, H2, eti(i, j), c, chiave(i, j), 'f'); }); y += h + 30; } } nodo(X - cw / 2, yc - 30, cw, 60, M[0], '#231330', 'c', 'c');
+    }
+    const fu = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.n : 0; $('mtela').innerHTML = `<svg width="${L_}" height="${tot}" viewBox="0 0 ${L_} ${tot}" role="group" aria-label="Mappa: ${esc(M[0])}">${F.join('')}${N.join('')}</svg>`; if (fu) { const e = $('mtela').querySelector(`[data-n="${fu}"]`); if (e) e.focus({preventScroll: true}); }
+    tutti('#mmod [data-o]').forEach(x => x.setAttribute('aria-pressed', x.dataset.o === modo)); $('mtut').textContent = modo === 'r' ? 'Ricomincia' : aperti_.size === R_.length ? 'Chiudi i rami' : 'Apri tutti i rami';
+    $('mban').innerHTML = modo === 'r' ? banco.map(k => `<button type="button" data-b="${k}" aria-pressed="${preso === k}">${esc(foglia(k)[0])}</button>`).join('') : '';
+  }
+  function apri(o) { modo = o; scelto = preso = null; messi = {}; errori = 0; aperti_ = new Set([0]); banco = modo === 'r' ? mesc(R_.flatMap((r, i) => r[1].map((_, j) => chiave(i, j)))) : []; dice(modo === 'r' ? '<p>Scegli una voce qui sopra, poi tocca una casella vuota nel ramo giusto.</p>' : '<p>Tocca un ramo per aprirlo, una foglia per la spiegazione.</p>'); disegna(); }
+  function tocca(k) {
+    if (k === 'c') return; if (k[0] === 'r') { const i = +k.slice(1); if (modo === 'e') { aperti_.has(i) ? aperti_.delete(i) : aperti_.add(i); disegna(); } return; }
+    if (modo === 'e' || messi[k]) { const f = foglia(k); scelto = k; dice(`<p><b>${f[0]}</b>. ${f[1]}</p><p><a href="#${f[2]}">Vai alla lezione</a></p>`); disegna(); return; }
+    if (!preso) { dice('<p>Prima scegli una voce dall\'elenco sopra la mappa.</p>'); return; }
+    const ramo = k.split('-')[0], f = foglia(preso); if (preso.split('-')[0] !== ramo) { errori++; dice(`<p><b>${f[0]}</b> non sta in «${R_[ramo][0]}». Riprova.</p>`); return; }
+    messi[preso] = 1; banco = banco.filter(x => x !== preso); scelto = preso; preso = null; dice(banco.length ? `<p><b>${f[0]}</b>. ${f[1]}</p>` : `<p><b>Mappa completa</b>, con ${errori === 0 ? 'nessun errore' : errori === 1 ? 'un errore' : errori + ' errori'}. ${errori > 3 ? 'Riguardala in «Esplora» e riprova domani.' : 'Riprova fra qualche giorno, senza guardarla prima.'}</p>`); disegna();
+  }
+  $('mmod').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.o) apri(b.dataset.o); else if (modo === 'r') apri('r'); else { aperti_ = aperti_.size === R_.length ? new Set() : new Set(R_.keys()); disegna(); } };
+  $('mban').onclick = e => { const b = e.target.closest('[data-b]'); if (b) { preso = preso === b.dataset.b ? null : b.dataset.b; disegna(); } };
+  $('mtela').onclick = e => { const n = e.target.closest('[data-n]'); if (n) tocca(n.dataset.n); };
+  $('mtela').onkeydown = e => { const n = e.target.closest('[data-n]'); if (n && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tocca(n.dataset.n); } };
+  let lw = 0; new ResizeObserver(() => { const t = $('mtela'); if (!t) return; const w = t.clientWidth; if (w && w !== lw) { lw = w; disegna(); } }).observe($('mtela')); apri('e');
+};
