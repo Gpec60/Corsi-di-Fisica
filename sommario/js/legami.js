@@ -27,7 +27,7 @@ const CORSI = {
   ELE: {n: 'Elettromagnetismo', c: '#46d9c4', u: 'QQjteYL1Gd7WMyzBwBDiRp', f: 'Elettromagnetismo 1-1.html', d: 'elettromagnetismo',
     che: 'Da un palloncino strofinato alle quattro equazioni di Maxwell, e alla luce.',
     qui: 'È la prima teoria in cui il protagonista è un campo. E lascia aperta una domanda: la luce va a c, ma rispetto a che cosa? La risposta è il corso dopo.',
-    solo: 'La parte «Da zero» costruisce cariche, frecce, pendenze e flusso.', m: [['gradiente', 'Gradiente'], ['stokes', 'Teorema di Stokes'], ['complessi', 'Numeri complessi']]},
+    solo: 'La parte «Da zero» costruisce cariche, frecce, pendenze e flusso.', m: [['gradiente', 'Gradiente'], ['stokes', 'Teorema di Stokes'], ['numeri', 'Numeri complessi']]},
   REL: {n: 'Relatività', c: '#ffb13d', u: 'PHdbgQqN8ieGU1j1gsMpyT', f: 'Relatività 1-1.html', d: 'corso', g: 'relativita',
     che: 'Lo spazio e il tempo si mescolano, poi si curvano. Tensori, equazioni di Einstein, stelle, e il viaggio nel buco nero.',
     qui: 'Nasce dalla domanda lasciata da Maxwell. Finisce davanti a un buco nero, che avrà ancora qualcosa da dire quando arriveranno il calore e i quanti.',
@@ -39,7 +39,7 @@ const CORSI = {
   QUA: {n: 'Quantistica', c: '#8fa2ff', u: 'DVh7z4JjzMzM279pj8Bpyh', f: 'Quantistica 1-1.html', d: 'quantistica',
     che: 'Dal colore di un forno all\'atomo, allo spin, all\'intreccio, fino al buco nero che evapora.',
     qui: 'Riprende il corpo nero proprio dove la termodinamica lo consegna. Usa la meccanica di Hamilton, le onde di Maxwell e le simmetrie.',
-    solo: 'Il percorso «Semplice» spiega ogni parola. Le frecce che si sommano sono l\'unico attrezzo, e le costruisce lui.', m: [['complessi', 'Numeri complessi'], ['vettori', 'Spazi vettoriali'], ['hilbert', 'Spazi di Hilbert']]},
+    solo: 'Il percorso «Semplice» spiega ogni parola. Le frecce che si sommano sono l\'unico attrezzo, e le costruisce lui.', m: [['numeri', 'Numeri complessi'], ['vettori', 'Spazi vettoriali'], ['hilbert', 'Spazi di Hilbert']]},
   PAR: {n: 'Campi e particelle', c: '#d58bff', u: 'PuhmCbt72csoENntvN1UtN', f: 'Campi e particelle 1-1.html', d: 'particelle',
     che: 'Quanti e relatività insieme: antimateria, diagrammi di Feynman, quark, bosone di Higgs.',
     qui: 'È il punto dove tutto si incontra. Serve la relatività ristretta, serve la quantistica, e la molla della meccanica diventa il mattone di ogni campo.',
@@ -172,7 +172,7 @@ const FILI = [
 const TRAGUARDI = [
   ['Tutto, in ordine', 'Il viaggio completo. Un corso alla volta, dall\'alto in basso.', null],
   ['Fino al buco nero', 'La strada più corta che arriva all\'orizzonte e alla radiazione di Hawking.', {MAT: ['tensori', 'geometria'], MEC: ['azione', 'simmetrie'], REL: ['ristretta', 'tensori', 'generale', 'stelle', 'viaggio'], TER: ['motore', 'caso', 'oltre'], QUA: ['nero', 'quanti', 'lingua', 'misura', 'intreccio']}],
-  ['Fino al bosone di Higgs', 'Che cosa serve per capire di che cosa siamo fatti.', {MAT: ['vettori', 'hilbert', 'gruppi'], MEC: ['azione', 'simmetrie', 'oscillare'], ELE: ['cambia', 'onde', 'luce'], REL: ['luce1', 'ristretta'], QUA: ['quanti', 'lingua', 'misura', 'tempo', 'simmetrie'], PAR: ['zero', 'campi', 'dirac', 'feynman', 'forte', 'debole', 'oltre']}],
+  ['Fino al bosone di Higgs', 'Che cosa serve per capire di che cosa siamo fatti.', {MAT: ['numeri', 'vettori', 'hilbert', 'gruppi'], MEC: ['azione', 'simmetrie', 'oscillare'], ELE: ['cambia', 'onde', 'luce'], REL: ['luce1', 'ristretta'], QUA: ['quanti', 'lingua', 'misura', 'tempo', 'simmetrie'], PAR: ['zero', 'campi', 'dirac', 'feynman', 'forte', 'debole', 'oltre']}],
   ['Fino al Big Bang', 'Per raccontare l\'universo dall\'inizio.', {MAT: ['analisi'], MEC: ['simmetrie'], REL: ['ristretta', 'generale', 'stelle'], TER: ['caso', 'quanti'], PAR: ['zero', 'campi'], COS: ['espande', 'dinamica', 'buio', 'oscura', 'caldo', 'suono', 'inizio']}],
   ['Fino al caos', 'Farfalle, frattali e stormi, con la meccanica che serve.', {MAT: ['analisi', 'vettori'], MEC: ['oscillare', 'hamilton', 'oltre'], FLU: ['moto', 'vortici', 'turbolenza', 'oltre'], TER: ['caso', 'materia'], CAO: ['zero', 'ordine', 'nascita', 'strani', 'conserva', 'frattali', 'complessi']}]];
 
