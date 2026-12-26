@@ -164,4 +164,6 @@ const smonta = c => { if (c && c._f) { live.delete(c._f); vis.unobserve(c); size
 
 // ---------- lezioni: L({id, parte, t titolo, f figura, lega, q domanda, sem testo semplice, com testo completo})
 const LEZ = [], DIZ = {}, L = l => LEZ.push(l), R = String.raw;
+// riscrive i campi di una lezione già definita (testi nuovi, esempi, esercizi)
+const RIF = (id, o) => { const l = LEZ.find(x => x.id === id); if (!l) throw Error('RIF: manca la lezione ' + id); Object.assign(l, o); };
 const parola = (k, nome, def, dove) => DIZ[k] = {nome, def, dove};

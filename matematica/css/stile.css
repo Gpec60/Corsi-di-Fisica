@@ -129,3 +129,11 @@ main>section>.band.les{border-top:0}
 /* mappa degli attrezzi */
 .attr{display:grid;gap:0;margin-top:1.4rem}.attr>div{display:grid;grid-template-columns:minmax(190px,1fr) 2.4fr;gap:.4rem 1.6rem;padding:1rem 0;border-top:1px solid rgba(255,255,255,.16)}.attr small{display:block;opacity:.75;margin-top:.15rem}.attr ul{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}.attr li{display:grid;grid-template-columns:9.5rem 1fr;gap:.8rem}.attr li b{font-weight:400;opacity:.7}
 @media(max-width:640px){.attr>div{grid-template-columns:1fr}.attr li{grid-template-columns:1fr;gap:0}}
+
+/* esempi svolti ed esercizi dentro le lezioni */
+.es{margin:26px 0;padding:4px 0 4px 20px;border-left:3px solid var(--part)}.es h3{margin:.2em 0 .4em;color:var(--part)}.es p{margin:.5em 0}.es ol{padding-left:1.3em}.es li{margin:.45em 0}
+.esl{background:#ffffff10;border-radius:8px;padding:16px 18px;margin:28px 0 0}.esl>h3{margin:0 0 .2em;color:var(--part)}
+.ex1{border-top:1px solid var(--line);padding:14px 0 10px}.ex1:first-of-type{border-top:0}.ex1>p:first-child{margin:0 0 10px;max-width:none}.ex1 form{max-width:460px}.ex1 .r{min-height:1.4em;margin:8px 0 0}.ex1 .pss{margin-top:6px;min-height:40px}.ex1.ok .r{color:#bfe3c0}
+.ex1 .passi{margin:8px 0 0}
+.passaggi{margin:.6em 0;padding-left:1.3em}.passaggi li{margin:.4em 0}
+#numeri{--part:#e3ef8a}#numeri .band{background:#2c3608}
