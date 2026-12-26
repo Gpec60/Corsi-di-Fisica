@@ -36,13 +36,15 @@ main>section[hidden]{display:none}
 .open{padding-bottom:0}.open .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:end}
 .open ol{margin:0;padding:0;list-style:none;columns:2;column-gap:28px}.open li a{display:block;padding:8px 0;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);break-inside:avoid}.open li a:hover{color:var(--part)}
 .les .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 48px;align-items:start}
-.les h2{grid-column:1/-1}.les figure{position:sticky;top:76px;max-height:calc(100vh - 140px);overflow:auto}
+.les h2{grid-column:1/-1}.les figure{position:sticky;top:76px;max-height:calc(100vh - 156px);overflow:auto}
+/* figura sempre nella colonna sinistra, testo, esempi ed esercizi sempre nella destra: niente scorre sotto la figura fissa */
+.les .in>figure{grid-column:1;grid-row:3/span 2}.les .in>.txt,.les .in>.lega~.txt{grid-column:2}
 figure{margin:0}figure canvas{display:block;width:100%;border-radius:6px;background:#06060d}
 figure .say{min-height:1.6em;margin:12px 0 6px;font-size:18px;max-width:none}
 figure .ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px}figure .seg{margin:8px 0;grid-column:1/-1}
 .txt>:first-child{margin-top:0}
 .conto{background:#ffffff0d;border-radius:8px;padding:16px 18px;margin:18px 0 0}.conto h3{margin:0 0 .4em}.conto p{margin:.5em 0}
-@media(max-width:860px){.open .in,.les .in{grid-template-columns:minmax(0,1fr)}.les figure{position:static;max-height:none}}
+@media(max-width:860px){.open .in,.les .in{grid-template-columns:minmax(0,1fr)}.les figure{position:static;max-height:none}.les .in>figure,.les .in>.txt,.les .in>.lega~.txt{grid-column:auto;grid-row:auto}}
 @media(max-width:480px){.open ol{columns:1}figure .ctl{grid-template-columns:minmax(0,1fr)}}
 .T{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:12px 0}.T button{padding:0 2px;font-size:15px}.T .z{color:#747988}
 
